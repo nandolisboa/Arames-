@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verificar pacote-fonte aprovado
         run: |
-          echo '289de58b7007e2d658dc48da78296042d108d0b2ddceb06b78c19f24a88a471e  modelo-aprovado-src.zip' | sha256sum -c
+          echo 'ef4f9e726f37eef89f0bc2339bcaea893b3afcf4266aae1568f4d70e46295122  modelo-aprovado-src.zip' | sha256sum -c
       - name: Preparar projeto oficial e substituir somente o código-fonte
         run: |
           mkdir app
