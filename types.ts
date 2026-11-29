@@ -2,8 +2,8 @@ export type OperatorName = 'Fernando' | 'Angelo' | 'Denerval';
 export type GaugeType = '3,8' | '4,2' | '5,0' | '6,0';
 export type PackageKind = 'PACOTE' | 'AMARRADO' | 'CAIXA' | 'M.LIVRE';
 export type WeightSource = 'ETIQUETA' | 'BALANCA' | 'AMBOS';
-export type DateFilter = 'all' | 'today' | 'month';
-export type AppTab = 'production' | 'coils';
+export type DateFilter = 'month' | 'today';
+export type AppTab = 'production' | 'history' | 'coils';
 
 export interface AppProfile {
   display_name: string;
@@ -21,6 +21,7 @@ export interface ProductionRow {
   units: number;
   total_pieces: number;
   created_at: string;
+  created_by?: string;
 }
 
 export interface CoilRow {
@@ -34,6 +35,10 @@ export interface CoilRow {
   invoice_number: string | null;
   invoice_series: string | null;
   created_at: string;
+  machine_number?: number;
+  installed_on?: string;
+  finished_on?: string | null;
+  is_finalized?: boolean;
 }
 
 export type GoalTargets = Record<OperatorName, number>;

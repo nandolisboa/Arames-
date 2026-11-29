@@ -1,17 +1,20 @@
 import type { RealtimeChannel, Session, User } from '@supabase/supabase-js';
-import { ClipboardList, Disc, Moon, Sun, Target } from 'lucide-react';
+import { ClipboardList, Disc, History, Target } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ARAMES_LOGO_DATA_URL } from './assets/logo';
 import { CoilsPanel } from './components/CoilsPanel';
 import { GoalProgress } from './components/GoalProgress';
 import { LoginScreen } from './components/LoginScreen';
+import { MonthlyHistoryPanel } from './components/MonthlyHistoryPanel';
 import { ProductionPanel } from './components/ProductionPanel';
 import {
   DEFAULT_GOALS,
   MESSAGES,
   OPERATORS,
   fmtDate,
+  fmtMonthYear,
   rowDate,
+  today,
 } from './constants';
 import { supabase } from './lib/supabase';
 import type {
@@ -32,14 +35,10 @@ export default function App() {
   const [productionLoadError, setProductionLoadError] = useState('');
 
   const [activeTab, setActiveTab] = useState<AppTab>('production');
+  const [currentMonth, setCurrentMonth] = useState<string>(() =>
+    today().slice(0, 7)
+  );
   const [goalsOpen, setGoalsOpen] = useState(false);
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    try {
-      return localStorage.getItem('arames_theme') === 'dark' ? 'dark' : 'light';
-    } catch {
-      return 'light';
-    }
-  });
   const [allRows, setAllRows] = useState<ProductionRow[]>([]);
   const [loadingRows, setLoadingRows] = useState(false);
   const [goalTargets, setGoalTargets] = useState<GoalTargets>({
@@ -82,16 +81,12 @@ export default function App() {
   const canSeeCoils = readAll;
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
+    document.documentElement.classList.remove('dark');
     try {
-      localStorage.setItem('arames_theme', theme);
+      localStorage.removeItem('arames_theme');
     } catch {
       // ignore storage errors
     }
-  }, [theme]);
-
-  const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   }, []);
 
   const notify = useCallback((msg: string) => {
@@ -101,6 +96,35 @@ export default function App() {
       setToastMsg('');
     }, 2600);
   }, []);
+
+  useEffect(() => {
+    const syncMonthRollover = () => {
+      const nextMonth = today().slice(0, 7);
+      setCurrentMonth((prevMonth) => {
+        if (nextMonth !== prevMonth) {
+          notify(
+            `Virada do mês: os registros de ${fmtMonthYear(prevMonth)} agora aparecem no Histórico mensal, calculados a partir dos lançamentos existentes.`
+          );
+          return nextMonth;
+        }
+        return prevMonth;
+      });
+    };
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') syncMonthRollover();
+    };
+
+    window.addEventListener('focus', syncMonthRollover);
+    document.addEventListener('visibilitychange', handleVisibility);
+    const intervalId = window.setInterval(syncMonthRollover, 60_000);
+
+    return () => {
+      window.removeEventListener('focus', syncMonthRollover);
+      document.removeEventListener('visibilitychange', handleVisibility);
+      window.clearInterval(intervalId);
+    };
+  }, [notify]);
 
   const stopProductionRealtime = useCallback(() => {
     if (reloadTimerRef.current) {
@@ -123,28 +147,33 @@ export default function App() {
     setOnlineOperators(new Set());
   }, []);
 
-  const loadGoals = useCallback(async (activeProfile: AppProfile) => {
-    if (!activeProfile) return;
-    const { data, error } = await supabase
-      .from('monthly_goals')
-      .select('operator,target');
-    if (error) {
-      console.warn('Monthly goal settings unavailable', error);
-      setGoalTargets({ ...DEFAULT_GOALS });
-      return;
-    }
-    const nextGoals: GoalTargets = { ...DEFAULT_GOALS };
-    for (const row of data || []) {
-      if (
-        OPERATORS.includes(row.operator as OperatorName) &&
-        Number.isSafeInteger(Number(row.target)) &&
-        Number(row.target) > 0
-      ) {
-        nextGoals[row.operator as OperatorName] = Number(row.target);
+  const loadGoals = useCallback(
+    async (activeProfile: AppProfile) => {
+      if (!activeProfile) return;
+      try {
+        const { data, error } = await supabase
+          .from('monthly_goals')
+          .select('operator,target');
+        if (error) throw error;
+        const nextGoals: GoalTargets = { ...DEFAULT_GOALS };
+        for (const row of data || []) {
+          if (
+            OPERATORS.includes(row.operator as OperatorName) &&
+            Number.isSafeInteger(Number(row.target)) &&
+            Number(row.target) > 0
+          ) {
+            nextGoals[row.operator as OperatorName] = Number(row.target);
+          }
+        }
+        setGoalTargets(nextGoals);
+      } catch (error) {
+        console.warn('Monthly goal settings unavailable', error);
+        setGoalTargets({ ...DEFAULT_GOALS });
+        notify('Não foi possível carregar as metas personalizadas; usando metas padrão.');
       }
-    }
-    setGoalTargets(nextGoals);
-  }, []);
+    },
+    [notify]
+  );
 
   const loadRows = useCallback(async () => {
     setLoadingRows(true);
@@ -154,13 +183,7 @@ export default function App() {
       let offset = 0;
       const records: ProductionRow[] = [];
 
-      const countResult = await supabase
-        .from('productions')
-        .select('id', { count: 'exact', head: true });
-      if (countResult.error) throw countResult.error;
-
-      const totalVisible = countResult.count || 0;
-      while (offset < totalVisible) {
+      while (true) {
         const { data, error } = await supabase
           .from('productions')
           .select(
@@ -169,21 +192,22 @@ export default function App() {
           .order('production_date', { ascending: false })
           .order('created_at', { ascending: false })
           .order('id', { ascending: false })
-          .range(offset, Math.min(offset + batchSize, totalVisible) - 1);
+          .range(offset, offset + batchSize - 1);
 
         if (error) throw error;
-        if (!data?.length) {
-          throw new Error(
-            'A paginação das produções parou antes do fim. Tente atualizar a tela.'
-          );
-        }
-        records.push(...(data as ProductionRow[]));
-        offset += data.length;
+        const batch = (data as ProductionRow[]) || [];
+        records.push(...batch);
+        if (batch.length < batchSize) break;
+        offset += batch.length;
       }
 
       setAllRows(
         records.map((r) => ({
           ...r,
+          total_pieces:
+            r.total_pieces == null || !Number.isFinite(Number(r.total_pieces))
+              ? Number(r.pieces_per_unit || 0) * Number(r.units || 0)
+              : Number(r.total_pieces),
           production_date: rowDate(r.production_date),
         }))
       );
@@ -219,7 +243,7 @@ export default function App() {
       const { data, error } = await supabase
         .from('coils')
         .select(
-          'id,gauge,manufacturer,weight_kg,weight_label_kg,weight_scale_kg,weight_source,invoice_number,invoice_series,created_at'
+          'id,gauge,manufacturer,weight_kg,weight_label_kg,weight_scale_kg,weight_source,invoice_number,invoice_series,created_at,machine_number,installed_on,finished_on,is_finalized'
         )
         .order('created_at', { ascending: false });
 
@@ -664,12 +688,14 @@ export default function App() {
     weight_source: string;
     invoice_number: string;
     invoice_series: string | null;
+    machine_number: number;
+    installed_on: string;
   }): Promise<boolean> => {
     if (!isAdmin || !user) return false;
     try {
       const { data, error } = await supabase
         .from('coils')
-        .insert({ ...payload, created_by: user.id })
+        .insert({ ...payload, is_finalized: false, finished_on: null, created_by: user.id })
         .select('id');
       if (error) throw error;
       if (!data?.length) {
@@ -688,31 +714,38 @@ export default function App() {
     }
   };
 
-  const handleDeleteCoil = async (id: string | number) => {
-    if (!isAdmin) return;
+  const handleUpdateCoil = async (
+    id: string | number,
+    payload: Partial<CoilRow>
+  ): Promise<boolean> => {
+    if (!isAdmin || !user) return false;
     try {
       const { data, error } = await supabase
         .from('coils')
-        .delete()
+        .update(payload)
         .eq('id', id)
         .select('id');
       if (error) throw error;
       if (!data?.length) {
-        throw new Error('O banco não confirmou a exclusão.');
+        throw new Error('O banco não confirmou a alteração. Confira a permissão de administrador.');
       }
-      notify('Bobina apagada');
       coilsLoadedRef.current = false;
       setCoilsLoaded(false);
       await loadCoils(true);
+      return true;
     } catch (e) {
-      notify(
-        e instanceof Error ? e.message : 'Não foi possível apagar a bobina'
-      );
+      notify(e instanceof Error ? e.message : 'Não foi possível atualizar a bobina');
+      return false;
     }
   };
 
   const handleTabSwitch = (tab: AppTab) => {
-    const next = tab === 'coils' && canSeeCoils ? 'coils' : 'production';
+    const next: AppTab =
+      tab === 'coils' && canSeeCoils
+        ? 'coils'
+        : tab === 'history'
+          ? 'history'
+          : 'production';
     setActiveTab(next);
     if (next === 'coils') {
       void loadCoils();
@@ -753,6 +786,15 @@ export default function App() {
                 <ClipboardList aria-hidden="true" className="app-tab-icon" size={18} />
                 <span>Produção</span>
               </button>
+              <button
+                className={`app-tab${activeTab === 'history' && !goalsOpen ? ' active' : ''}`}
+                id="historyTab"
+                type="button"
+                onClick={() => handleTabSwitch('history')}
+              >
+                <History aria-hidden="true" className="app-tab-icon" size={18} />
+                <span>Histórico</span>
+              </button>
               {canSeeCoils && (
                 <button
                   className={`app-tab${activeTab === 'coils' && !goalsOpen ? ' active' : ''}`}
@@ -777,30 +819,6 @@ export default function App() {
 
             <div className="who">
               <button
-                aria-label={
-                  theme === 'dark'
-                    ? 'Mudar para modo claro'
-                    : 'Mudar para modo escuro'
-                }
-                className="btn secondary small theme-toggle-btn"
-                id="themeToggleBtn"
-                title={theme === 'dark' ? 'Modo claro' : 'Modo escuro'}
-                type="button"
-                onClick={toggleTheme}
-              >
-                {theme === 'dark' ? (
-                  <>
-                    <Sun aria-hidden="true" size={15} />
-                    <span className="theme-toggle-text">Claro</span>
-                  </>
-                ) : (
-                  <>
-                    <Moon aria-hidden="true" size={15} />
-                    <span className="theme-toggle-text">Escuro</span>
-                  </>
-                )}
-              </button>
-              <button
                 className="btn secondary small"
                 id="logoutBtn"
                 type="button"
@@ -813,6 +831,7 @@ export default function App() {
 
           <GoalProgress
             allRows={allRows}
+            currentMonth={currentMonth}
             goalTargets={goalTargets}
             isAdmin={isAdmin}
             open={goalsOpen}
@@ -830,13 +849,27 @@ export default function App() {
             coilsLoading={coilsLoading}
             isAdmin={isAdmin}
             visible={activeTab === 'coils' && canSeeCoils}
-            onDeleteCoil={handleDeleteCoil}
             onNotify={notify}
             onSaveCoil={handleSaveCoil}
+            onUpdateCoil={handleUpdateCoil}
+          />
+
+          <MonthlyHistoryPanel
+            allRows={allRows}
+            currentMonth={currentMonth}
+            goalTargets={goalTargets}
+            loadingRows={loadingRows}
+            loadError={productionLoadError}
+            profile={profile}
+            readAll={readAll}
+            visible={activeTab === 'history'}
+            onNotify={notify}
+            onRetryLoad={() => { void loadRows().catch(() => undefined); }}
           />
 
           <ProductionPanel
             allRows={allRows}
+            currentMonth={currentMonth}
             isAdmin={isAdmin}
             loadingRows={loadingRows}
             loadError={productionLoadError}
