@@ -35,6 +35,7 @@ end $$;
 
 -- A atualização fica disponível somente para master; leitura e cadastro continuam
 -- sujeitos às políticas já existentes.
+drop policy if exists "only master can update coils" on public.coils;
 create policy "only master can update coils"
   on public.coils for update to authenticated
   using (
