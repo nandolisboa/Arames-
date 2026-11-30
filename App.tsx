@@ -240,15 +240,23 @@ export default function App() {
     setCoilsError('');
 
     try {
-      const { data, error } = await supabase
-        .from('coils')
-        .select(
-          'id,gauge,manufacturer,weight_kg,weight_label_kg,weight_scale_kg,weight_source,invoice_number,invoice_series,created_at,machine_number,installed_on,finished_on,is_finalized'
-        )
-        .order('created_at', { ascending: false });
-
-      if (error) throw error;
-      setCoilRows((data as CoilRow[]) || []);
+      const records: CoilRow[] = [];
+      const pageSize = 1000;
+      for (let offset = 0; ; offset += pageSize) {
+        const { data, error } = await supabase
+          .from('coils')
+          .select(
+            'id,gauge,manufacturer,weight_kg,weight_label_kg,weight_scale_kg,weight_source,invoice_number,invoice_series,created_at,machine_number,installed_on,finished_on,is_finalized'
+          )
+          .order('created_at', { ascending: false })
+          .order('id', { ascending: false })
+          .range(offset, offset + pageSize - 1);
+        if (error) throw error;
+        const page = (data as CoilRow[]) || [];
+        records.push(...page);
+        if (page.length < pageSize) break;
+      }
+      setCoilRows(records);
       coilsLoadedRef.current = true;
       setCoilsLoaded(true);
       coilsLoadedAtRef.current = Date.now();
@@ -747,7 +755,7 @@ export default function App() {
           ? 'history'
           : 'production';
     setActiveTab(next);
-    if (next === 'coils') {
+    if (next === 'coils' || (next === 'history' && canSeeCoils)) {
       void loadCoils();
     }
   };
@@ -786,15 +794,6 @@ export default function App() {
                 <ClipboardList aria-hidden="true" className="app-tab-icon" size={18} />
                 <span>Produção</span>
               </button>
-              <button
-                className={`app-tab${activeTab === 'history' && !goalsOpen ? ' active' : ''}`}
-                id="historyTab"
-                type="button"
-                onClick={() => handleTabSwitch('history')}
-              >
-                <History aria-hidden="true" className="app-tab-icon" size={18} />
-                <span>Histórico</span>
-              </button>
               {canSeeCoils && (
                 <button
                   className={`app-tab${activeTab === 'coils' && !goalsOpen ? ' active' : ''}`}
@@ -814,6 +813,15 @@ export default function App() {
               >
                 <Target aria-hidden="true" className="app-tab-icon" size={18} />
                 <span>METAS</span>
+              </button>
+              <button
+                className={`app-tab${activeTab === 'history' && !goalsOpen ? ' active' : ''}`}
+                id="historyTab"
+                type="button"
+                onClick={() => handleTabSwitch('history')}
+              >
+                <History aria-hidden="true" className="app-tab-icon" size={18} />
+                <span>Histórico</span>
               </button>
             </nav>
 
@@ -856,15 +864,20 @@ export default function App() {
 
           <MonthlyHistoryPanel
             allRows={allRows}
+            coilRows={coilRows}
+            showCoils={canSeeCoils}
             currentMonth={currentMonth}
             goalTargets={goalTargets}
-            loadingRows={loadingRows}
-            loadError={productionLoadError}
+            loadingRows={loadingRows || (canSeeCoils && coilsLoading)}
+            loadError={productionLoadError || (canSeeCoils ? coilsError : '')}
             profile={profile}
             readAll={readAll}
             visible={activeTab === 'history'}
             onNotify={notify}
-            onRetryLoad={() => { void loadRows().catch(() => undefined); }}
+            onRetryLoad={() => {
+              void loadRows().catch(() => undefined);
+              if (canSeeCoils) void loadCoils(true);
+            }}
           />
 
           <ProductionPanel
