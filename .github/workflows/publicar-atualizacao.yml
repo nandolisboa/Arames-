@@ -21,7 +21,7 @@ jobs:
           path: melhorias
       - name: Verificar pacote-fonte aprovado
         run: |
-          echo 'ef4f9e726f37eef89f0bc2339bcaea893b3afcf4266aae1568f4d70e46295122  melhorias/modelo-aprovado-src.zip' | sha256sum -c
+          echo 'd2eb5219d9d125dc2fd76137f132b0c44ad2fbe6d170680600b673e5f9a4ba49  melhorias/modelo-aprovado-src.zip' | sha256sum -c
       - name: Restaurar base, aplicar sobreposições e depois o modelo aprovado
         run: |
           mkdir app
