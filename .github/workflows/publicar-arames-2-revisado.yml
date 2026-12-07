@@ -19,7 +19,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: nandolisboa/Arames-2.0
-          ref: e00fe574991322814085940fc194ec79862b143d
+          ref: 93ddf1d2bdb2858197a70674f5ffaf083aab1962
       - uses: actions/setup-node@v4
         with:
           node-version: 22
