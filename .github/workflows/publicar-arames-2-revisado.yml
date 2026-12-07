@@ -1,0 +1,66 @@
+name: Publicar Arames 2 revisado
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publicar-arames-2-revisado.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar versão revisada exata
+        uses: actions/checkout@v4
+        with:
+          repository: nandolisboa/Arames-2.0
+          ref: ebdd5cb5182da6617f6300b5c08ec52702f1d070
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Instalar dependências
+        run: bun install --frozen-lockfile
+      - name: Validar formatação, tipos e testes
+        run: |
+          bun run format:check
+          bun run lint
+          bun run test
+      - name: Compilar para o endereço oficial
+        run: bun run build --base /Arames-/
+      - name: Conferir endereço e ícones do app instalável
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from urllib.parse import urljoin, urlparse
+          d = Path('dist')
+          m = json.loads((d / 'manifest.webmanifest').read_text())
+          root = 'https://example.invalid/Arames-/'
+          for key in ('start_url', 'scope'):
+              assert urlparse(urljoin(root + 'manifest.webmanifest', m[key])).path == '/Arames-/', (key, m[key])
+          for icon in m['icons']:
+              path = urlparse(urljoin(root + 'manifest.webmanifest', icon['src'])).path
+              assert path.startswith('/Arames-/') and (d / path.removeprefix('/Arames-/')).is_file(), path
+          assert (d / 'index.html').is_file()
+          print('Manifesto e ícones conferidos no endereço /Arames-/')
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
