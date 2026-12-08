@@ -2,7 +2,6 @@ name: Publicar Arames 2 do WhatsApp
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/publicar-whatsapp-2.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,28 +15,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Conferir e extrair o arquivo recebido
-        run: |
-          echo '7882ba5ca1c899f5d61ca925a1ae3bb6e1a89108dcab9f160e81cdda25b3fd02  arames2-whatsapp-2026-12-08.zip' | sha256sum -c
-          unzip -q arames2-whatsapp-2026-12-08.zip -d source
-      - name: Ajustar somente os caminhos do aplicativo instalável
-        working-directory: source/Arames-2.0-main
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path('vite.config.ts')
-          text = p.read_text()
-          assert text.count('/Arames-2.0/') == 6
-          p.write_text(text.replace('/Arames-2.0/', '/Arames-/'))
-          PY
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
-      - name: Instalar, validar e compilar
-        working-directory: source/Arames-2.0-main
+      - name: Instalar, validar e compilar o código da raiz
         run: |
           bun install --frozen-lockfile
           bun run format:check
@@ -45,7 +29,6 @@ jobs:
           bun run test
           bun run build --base /Arames-/
       - name: Conferir endereço e ícones
-        working-directory: source/Arames-2.0-main
         run: |
           python3 - <<'PY'
           import json
@@ -65,7 +48,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: source/Arames-2.0-main/dist
+          path: dist
   deploy:
     needs: build
     runs-on: ubuntu-latest

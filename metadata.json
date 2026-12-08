@@ -1,0 +1,6 @@
+{
+  "name": "Produção de Estribos",
+  "description": "Sistema de controle de produção de estribos e cadastro de bobinas — Arames Brasil.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
