@@ -232,7 +232,7 @@ export function CoilsPanel({
       parts.push(`Mês: ${fmtMonthYear(coilMonthFilter)}`);
     }
     if (coilStatusFilter === 'active') {
-      parts.push('Status: Em uso');
+      parts.push('Status: Ativas');
     } else if (coilStatusFilter === 'finished') {
       parts.push('Status: Finalizadas');
     }
@@ -462,7 +462,7 @@ export function CoilsPanel({
             {(
               [
                 { value: 'all', label: 'Todas' },
-                { value: 'active', label: 'Em uso' },
+                { value: 'active', label: 'Ativas' },
                 { value: 'finished', label: 'Finalizadas' },
               ] as const
             ).map((opt) => (
@@ -585,7 +585,9 @@ export function CoilsPanel({
                                 <td>
                                   {c.installed_on
                                     ? fmtDate(c.installed_on)
-                                    : 'Não informado'}
+                                    : c.waiting_machine_4_or_5
+                                      ? 'Ainda não instalada'
+                                      : 'Não informado'}
                                 </td>
                                 <td>{c.finished_on ? fmtDate(c.finished_on) : '—'}</td>
                                 <td>
@@ -593,7 +595,9 @@ export function CoilsPanel({
                                     ? 'Não informado'
                                     : c.is_finalized
                                       ? 'Finalizada'
-                                      : 'Em uso'}
+                                      : c.waiting_machine_4_or_5 && !c.machine_number
+                                        ? 'Aguardando máquina 4 ou 5'
+                                        : 'Em uso'}
                                 </td>
                                 <td>
                                   <strong className={gaugeTextClass(c.gauge)}>
@@ -607,7 +611,7 @@ export function CoilsPanel({
                                 <td>{formatWeightSourceLabel(c.weight_source)}</td>
                                 {isAdmin && (
                                   <td className="saved-actions">
-                                    {!c.is_finalized && (
+                                    {!c.is_finalized && !c.waiting_machine_4_or_5 && (
                                       <button
                                         className="btn secondary small"
                                         type="button"
@@ -660,18 +664,21 @@ export function CoilsPanel({
                             <div className="mobile-record-bottom">
                               <div className="mobile-record-meta">
                                 <strong>
-                                  Máquina {c.machine_number || '—'} ·{' '}
                                   {c.is_finalized === undefined
                                     ? 'Não informado'
                                     : c.is_finalized
                                       ? 'Finalizada'
-                                      : 'Em uso'}
+                                      : c.waiting_machine_4_or_5 && !c.machine_number
+                                        ? 'Aguardando máquina 4 ou 5'
+                                        : `Máquina ${c.machine_number || '—'} · Em uso`}
                                 </strong>
                                 <span>
                                   Colocada:{' '}
                                   {c.installed_on
                                     ? fmtDate(c.installed_on)
-                                    : 'Não informado'}
+                                    : c.waiting_machine_4_or_5
+                                      ? 'Ainda não instalada'
+                                      : 'Não informado'}
                                 </span>
                                 <span>
                                   Acabou: {c.finished_on ? fmtDate(c.finished_on) : '—'}
@@ -688,7 +695,7 @@ export function CoilsPanel({
                               </div>
                               {isAdmin && (
                                 <div className="mobile-record-actions">
-                                  {!c.is_finalized && (
+                                  {!c.is_finalized && !c.waiting_machine_4_or_5 && (
                                     <button
                                       className="btn secondary small"
                                       type="button"
@@ -756,7 +763,7 @@ export function CoilsPanel({
         acceptLabel={pendingAction?.type === 'edit' ? 'Sim, salvar' : 'Sim, acabou'}
         message={
           pendingAction?.type === 'edit'
-            ? `Confirma a edição? Máquina ${pendingAction.payload.machine_number}, bobina ${pendingAction.payload.gauge} mm, ${pendingAction.payload.manufacturer}, NF ${pendingAction.payload.invoice_number}, colocada em ${fmtDate(pendingAction.payload.installed_on || '')}, ${pendingAction.payload.is_finalized ? `finalizada em ${fmtDate(pendingAction.payload.finished_on || '')}` : 'em uso'}.`
+            ? pendingAction.payload.waiting_machine_4_or_5 ? `Confirma a edição? Bobina ${pendingAction.payload.gauge} mm, ${pendingAction.payload.manufacturer}, NF ${pendingAction.payload.invoice_number}, aguardando máquina 4 ou 5.` : `Confirma a edição? Máquina ${pendingAction.payload.machine_number}, bobina ${pendingAction.payload.gauge} mm, ${pendingAction.payload.manufacturer}, NF ${pendingAction.payload.invoice_number}, colocada em ${fmtDate(pendingAction.payload.installed_on || '')}, ${pendingAction.payload.is_finalized ? `finalizada em ${fmtDate(pendingAction.payload.finished_on || '')}` : 'em uso'}.`
             : pendingAction?.type === 'finish'
               ? `Confirma que a bobina da máquina ${pendingAction.coil.machine_number || '—'} acabou? A data de hoje será registrada.`
               : ''

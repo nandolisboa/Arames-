@@ -82,6 +82,7 @@ function normalizeCoilRow(raw: RawCoilRow): CoilRow {
     installed_on: raw.installed_on,
     finished_on: raw.finished_on,
     is_finalized: raw.is_finalized,
+    waiting_machine_4_or_5: raw.waiting_machine_4_or_5,
   };
 }
 
@@ -247,7 +248,7 @@ export async function fetchCoils(): Promise<CoilRow[]> {
     const { data, error } = await supabase
       .from('coils')
       .select(
-        'id,gauge,manufacturer,weight_kg,weight_label_kg,weight_scale_kg,weight_source,invoice_number,invoice_series,created_at,created_by,machine_number,installed_on,finished_on,is_finalized'
+        'id,gauge,manufacturer,weight_kg,weight_label_kg,weight_scale_kg,weight_source,invoice_number,invoice_series,created_at,created_by,machine_number,installed_on,finished_on,is_finalized,waiting_machine_4_or_5'
       )
       .order('created_at', { ascending: false })
       .order('id', { ascending: false })

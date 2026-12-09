@@ -52,6 +52,7 @@ function getInitialCoilValues(editRequest: EditCoilRequest | null, todayStr: str
       invoiceNumber: '',
       invoiceSeries: '',
       machine: '',
+      waitingMachine: false,
       installedOn: todayStr,
       installedOnTouched: false,
       editingFinalized: false,
@@ -84,6 +85,7 @@ function getInitialCoilValues(editRequest: EditCoilRequest | null, todayStr: str
     invoiceNumber: coil.invoice_number || '',
     invoiceSeries: coil.invoice_series || '',
     machine: coil.machine_number ? String(coil.machine_number) : '',
+    waitingMachine: !!coil.waiting_machine_4_or_5,
     installedOn: coil.installed_on || '',
     installedOnTouched: true,
     editingFinalized: !!coil.is_finalized,
@@ -113,6 +115,7 @@ export function CoilForm({
   const [coilInvoiceNumber, setCoilInvoiceNumber] = useState(initial.invoiceNumber);
   const [coilInvoiceSeries, setCoilInvoiceSeries] = useState(initial.invoiceSeries);
   const [coilMachine, setCoilMachine] = useState(initial.machine);
+  const [waitingMachine, setWaitingMachine] = useState(initial.waitingMachine);
   const [installedOn, setInstalledOn] = useState(initial.installedOn);
   const [installedOnTouched, setInstalledOnTouched] = useState(
     initial.installedOnTouched
@@ -145,6 +148,7 @@ export function CoilForm({
     setCoilInvoiceNumber('');
     setCoilInvoiceSeries('');
     setCoilMachine('');
+    setWaitingMachine(false);
     setInstalledOn(nextToday);
     setInstalledOnTouched(false);
     setEditingFinalized(false);
@@ -166,6 +170,7 @@ export function CoilForm({
       invoiceNumber: string;
       invoiceSeries: string;
       machine: string;
+      waitingMachine: boolean;
       installedOn: string;
       editingFinalized: boolean;
       finishedOn: string;
@@ -179,6 +184,7 @@ export function CoilForm({
     invoiceNumber: overrides?.invoiceNumber ?? coilInvoiceNumber,
     invoiceSeries: overrides?.invoiceSeries ?? coilInvoiceSeries,
     machine: overrides?.machine ?? coilMachine,
+    waitingMachine: overrides?.waitingMachine ?? waitingMachine,
     installedOn: overrides?.installedOn ?? effectiveInstalledOn,
     isEditing: editingCoil !== null,
     editingFinalized: overrides?.editingFinalized ?? editingFinalized,
@@ -237,8 +243,9 @@ export function CoilForm({
       weight_source: coilSource,
       invoice_number: coilInvoiceNumber.trim(),
       invoice_series: coilInvoiceSeries.trim() || null,
-      machine_number: Number(coilMachine),
-      installed_on: effectiveInstalledOn,
+      machine_number: waitingMachine ? null : Number(coilMachine),
+      installed_on: waitingMachine ? null : effectiveInstalledOn,
+      waiting_machine_4_or_5: waitingMachine,
     };
 
     if (editingCoil) {
@@ -461,73 +468,53 @@ export function CoilForm({
           />
         </div>
 
-        <div
-          className={`field${fieldErrors.machine ? ' is-invalid' : ''}`}
-          data-error={fieldErrors.machine || undefined}
-        >
-          <label htmlFor="coilMachine">Máquina onde será colocada</label>
-          <select
-            ref={machineRef}
-            aria-invalid={fieldErrors.machine ? 'true' : undefined}
-            id="coilMachine"
-            value={coilMachine}
-            onChange={(e) => {
-              const val = e.target.value;
-              setCoilMachine(val);
-              checkField('machine', { machine: val });
-            }}
-          >
-            <option value="">Selecione o número</option>
-            {[1, 2, 3, 4, 5].map((number) => (
-              <option key={number} value={number}>
-                {number}
-              </option>
-            ))}
-          </select>
-        </div>
+        {!editingFinalized && (coilGauge === '5,0' || coilGauge === '6,0') && (
+          <label className="field" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <input type="checkbox" checked={waitingMachine} onChange={(e) => {
+              const checked = e.target.checked;
+              setWaitingMachine(checked);
+              if (checked) { setCoilMachine(''); setInstalledOn(''); setInstalledOnTouched(true); }
+              else { setInstalledOn(todayStr); setInstalledOnTouched(false); }
+              setFieldErrors((prev) => { const next = { ...prev }; delete next.machine; delete next.installedOn; return next; });
+            }} />
+            Aguardando máquina 4 ou 5
+          </label>
+        )}
 
-        <div
-          className={`field${fieldErrors.installedOn ? ' is-invalid' : ''}`}
-          data-error={fieldErrors.installedOn || undefined}
-        >
-          <label htmlFor="coilInstalledOn">Dia em que foi colocada</label>
-          <input
-            ref={installedOnRef}
-            aria-invalid={fieldErrors.installedOn ? 'true' : undefined}
-            id="coilInstalledOn"
-            max={todayStr}
-            type="date"
-            value={effectiveInstalledOn}
-            onChange={(e) => {
-              const val = e.target.value;
-              setInstalledOn(val);
-              setInstalledOnTouched(true);
-              checkField('installedOn', { installedOn: val });
-              if (editingCoil && editingFinalized) {
-                checkField('finishedOn', { installedOn: val });
-              }
-            }}
-          />
-        </div>
+        {!waitingMachine && (
+          <>
+            <div className={`field${fieldErrors.machine ? ' is-invalid' : ''}`} data-error={fieldErrors.machine || undefined}>
+              <label htmlFor="coilMachine">Máquina onde será colocada</label>
+              <select ref={machineRef} aria-invalid={fieldErrors.machine ? 'true' : undefined} id="coilMachine" value={coilMachine} onChange={(e) => {
+                const val = e.target.value;
+                setCoilMachine(val);
+                checkField('machine', { machine: val, waitingMachine: false });
+              }}>
+                <option value="">Selecione o número</option>
+                {[1, 2, 3, 4, 5].map((number) => <option key={number} value={number}>{number}</option>)}
+              </select>
+            </div>
+            <div className={`field${fieldErrors.installedOn ? ' is-invalid' : ''}`} data-error={fieldErrors.installedOn || undefined}>
+              <label htmlFor="coilInstalledOn">Dia em que foi colocada</label>
+              <input ref={installedOnRef} aria-invalid={fieldErrors.installedOn ? 'true' : undefined} id="coilInstalledOn" max={todayStr} type="date" value={effectiveInstalledOn} onChange={(e) => {
+                const val = e.target.value;
+                setInstalledOn(val);
+                setInstalledOnTouched(true);
+                checkField('installedOn', { installedOn: val, waitingMachine: false });
+                if (editingCoil && editingFinalized) checkField('finishedOn', { installedOn: val });
+              }} />
+            </div>
+          </>
+        )}
 
         {editingCoil && (
           <div className="field">
             <label htmlFor="coilEditStatus">Status da bobina</label>
-            <select
-              id="coilEditStatus"
-              value={editingFinalized ? 'finalizada' : 'em-uso'}
-              onChange={(e) => {
-                const finalized = e.target.value === 'finalizada';
-                setEditingFinalized(finalized);
-                if (!finalized) {
-                  setFieldErrors((prev) => {
-                    const next = { ...prev };
-                    delete next.finishedOn;
-                    return next;
-                  });
-                }
-              }}
-            >
+            <select id="coilEditStatus" value={editingFinalized ? 'finalizada' : 'em-uso'} onChange={(e) => {
+              const finalized = e.target.value === 'finalizada';
+              setEditingFinalized(finalized);
+              if (!finalized) setFieldErrors((prev) => { const next = { ...prev }; delete next.finishedOn; return next; });
+            }}>
               <option value="em-uso">Em uso</option>
               <option value="finalizada">Finalizada</option>
             </select>

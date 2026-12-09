@@ -92,6 +92,11 @@ describe('coil form validation', () => {
     expect(scaleOnlyValid.firstInvalid).toBeNull();
   });
 
+  it('allows a coil awaiting machine 4 or 5 without an installation date or machine assignment', () => {
+    const result = validateCoilForm({ ...baseCoil, machine: '', installedOn: '', waitingMachine: true }, today);
+    expect(result.firstInvalid).toBeNull();
+  });
+
   it('enforces finishedOn >= installedOn when editing a finalized coil', () => {
     const invalidFinish = validateCoilForm(
       {

@@ -52,6 +52,7 @@ export interface CoilRow {
   installed_on?: string | null;
   finished_on?: string | null;
   is_finalized?: boolean;
+  waiting_machine_4_or_5?: boolean;
 }
 
 export interface CoilCreatePayload {
@@ -63,8 +64,9 @@ export interface CoilCreatePayload {
   weight_source: WeightSource;
   invoice_number: string;
   invoice_series: string | null;
-  machine_number: number;
-  installed_on: string;
+  machine_number: number | null;
+  installed_on: string | null;
+  waiting_machine_4_or_5: boolean;
 }
 
 export type CoilUpdatePayload = Partial<Omit<CoilRow, 'id' | 'created_at'>>;

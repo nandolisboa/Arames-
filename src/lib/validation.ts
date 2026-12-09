@@ -83,6 +83,7 @@ export type CoilFieldId =
   | 'invoiceNumber'
   | 'invoiceSeries'
   | 'machine'
+  | 'waitingMachine'
   | 'installedOn'
   | 'finishedOn';
 
@@ -95,6 +96,7 @@ export interface CoilFormValues {
   invoiceNumber: string;
   invoiceSeries: string;
   machine: string;
+  waitingMachine?: boolean;
   installedOn: string;
   isEditing: boolean;
   editingFinalized: boolean;
@@ -142,10 +144,14 @@ export function validateCoilField(
     case 'invoiceSeries':
       return invoiceSeries.length <= 20 ? '' : 'Máximo de 20 caracteres.';
     case 'machine':
+      if (values.waitingMachine === true) return '';
       return ['1', '2', '3', '4', '5'].includes(values.machine)
         ? ''
         : 'Selecione a máquina.';
+    case 'waitingMachine':
+      return '';
     case 'installedOn':
+      if (values.waitingMachine === true) return '';
       return validDate(values.installedOn) && values.installedOn <= todayStr
         ? ''
         : 'Informe uma data válida até hoje.';
@@ -174,8 +180,8 @@ export function validateCoilForm(
     ...(source === 'BALANCA' || source === 'AMBOS' ? (['scaleWeight'] as const) : []),
     'invoiceNumber',
     'invoiceSeries',
-    'machine',
-    'installedOn',
+    'waitingMachine',
+    ...(values.waitingMachine !== true ? (['machine', 'installedOn'] as const) : []),
     ...(values.isEditing && values.editingFinalized ? (['finishedOn'] as const) : []),
   ];
 
