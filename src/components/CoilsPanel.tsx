@@ -90,7 +90,7 @@ export function CoilsPanel({
     | null
   >(null);
   const [coilSearch, setCoilSearch] = useState('');
-  const [coilMonthFilter, setCoilMonthFilter] = useState<string>(() => currentMonth);
+  const [coilMonthFilter, setCoilMonthFilter] = useState<string>('all');
   const [coilStatusFilter, setCoilStatusFilter] = useState<
     'all' | 'active' | 'finished'
   >('active');
