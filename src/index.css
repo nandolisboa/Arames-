@@ -3,55 +3,55 @@
 
 :root {
   color-scheme: light;
-  --bg: #46515d;
-  --card: #f9fbfd;
-  --surface-subtle: #f1f6f9;
-  --surface-muted: #e8eef3;
-  --surface-hover: #dce6ed;
-  --surface-header: #eff4f7;
-  --surface-switch: #dce5eb;
+  --bg: #f1f4f8;
+  --card: #ffffff;
+  --surface-subtle: #f8fafc;
+  --surface-muted: #f3f5f7;
+  --surface-hover: #eef1f5;
+  --surface-header: #f6f8fa;
+  --surface-switch: #e6eaee;
   --ink: #111827;
   --muted: #5b6472;
-  --line: #c3d0da;
-  --line-subtle: #dce5eb;
-  --line-strong: #aabac6;
+  --line: #dde2e7;
+  --line-subtle: #eceff3;
+  --line-strong: #cfd6dc;
   --input-bg: #ffffff;
   --input-border: #d5dce3;
   --btn-secondary-bg: #f4f6f8;
   --btn-secondary-border: #d5dbe1;
   --btn-secondary-hover: #eaeef2;
-  --btn-danger-bg: #eaf4ff;
-  --btn-danger-border: #b9d8f2;
-  --btn-danger-text: #155e94;
-  --btn-danger-hover: #dceeff;
+  --btn-danger-bg: #fff2f2;
+  --btn-danger-border: #f4cfcf;
+  --btn-danger-text: #c9141d;
+  --btn-danger-hover: #ffe4e4;
   --tab-text: #475569;
   --tab-hover-bg: rgba(255, 255, 255, 0.65);
   --nav-mobile-bg: rgba(255, 255, 255, 0.96);
   --backdrop: rgba(15, 23, 42, 0.45);
-  --invalid-bg: #effaf6;
-  --invalid-border: #35a982;
-  --invalid-text: #176b56;
+  --invalid-bg: #fffafa;
+  --invalid-border: #c62828;
+  --invalid-text: #b42318;
   --toast-bg: #111827;
   --toast-text: #ffffff;
   --preview-well: #525659;
   --goal-track-bg: #e8edf1;
   --goal-complete-bg: #111827;
   --gauge-38: #111827;
-  --gauge-42: #39a9a0;
+  --gauge-42: #dc2626;
   --gauge-50: #b45309;
   --gauge-60: #1d4ed8;
-  --blue: #57b8dc;
-  --accent: #16825d;
-  --red: #16825d;
-  --shadow: 0 8px 22px rgba(13, 30, 43, 0.12);
+  --blue: #e61923;
+  --accent: #e61923;
+  --red: #c9141d;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
   --brand-plate-bg: transparent;
   --config-well-bg: #f4f6f9;
   --seg-bg: #eef2f6;
   --seg-active-bg: #ffffff;
   --seg-active-border: #cbd5e1;
-  --closing-badge-bg: #e8fbf5;
-  --closing-badge-border: #b6ead8;
-  --closing-badge-text: #176b56;
+  --closing-badge-bg: #ecfdf5;
+  --closing-badge-border: #bbf7d0;
+  --closing-badge-text: #166534;
   --mlivre-border: #2563eb;
   --mlivre-text: #1d4ed8;
   --mlivre-accent-bg: #eff6ff;
@@ -72,41 +72,41 @@
 
 :root.dark {
   color-scheme: dark;
-  --bg: #202a34;
-  --card: #2d3945;
-  --surface-subtle: #34424f;
-  --surface-muted: #26323d;
-  --surface-hover: #3b4b59;
-  --surface-header: #33414d;
-  --surface-switch: #26323d;
+  --bg: #0f1115;
+  --card: #181b21;
+  --surface-subtle: #20242c;
+  --surface-muted: #13161b;
+  --surface-hover: #252a34;
+  --surface-header: #1d2129;
+  --surface-switch: #13161b;
   --ink: #f1f5f9;
   --muted: #9aa4b2;
-  --line: #465663;
-  --line-subtle: #394854;
-  --line-strong: #5b6d7b;
+  --line: #2b313c;
+  --line-subtle: #242a34;
+  --line-strong: #37404e;
   --input-bg: #12151a;
   --input-border: #323946;
   --btn-secondary-bg: #232832;
   --btn-secondary-border: #363e4d;
   --btn-secondary-hover: #2c323f;
-  --btn-danger-bg: #172b3c;
-  --btn-danger-border: #31516b;
-  --btn-danger-text: #b9defa;
-  --btn-danger-hover: #203c53;
+  --btn-danger-bg: #33181b;
+  --btn-danger-border: #6b252b;
+  --btn-danger-text: #fca5a5;
+  --btn-danger-hover: #471f23;
   --tab-text: #9aa4b2;
   --tab-hover-bg: rgba(255, 255, 255, 0.07);
   --nav-mobile-bg: rgba(24, 27, 33, 0.96);
   --backdrop: rgba(0, 0, 0, 0.72);
-  --invalid-bg: #132b2a;
-  --invalid-border: #4dd4ad;
-  --invalid-text: #9be8d0;
+  --invalid-bg: #2a1618;
+  --invalid-border: #ef4444;
+  --invalid-text: #fca5a5;
   --toast-bg: #f1f5f9;
   --toast-text: #111827;
   --preview-well: #111317;
   --goal-track-bg: #2a303b;
   --goal-complete-bg: #f1f5f9;
   --gauge-38: #f1f5f9;
-  --gauge-42: #5eead4;
+  --gauge-42: #f87171;
   --gauge-50: #fbbf24;
   --gauge-60: #60a5fa;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
@@ -165,7 +165,7 @@ button {
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 2px solid #1769aa;
+  outline: 2px solid #e61923;
   outline-offset: 2px;
 }
 
@@ -244,9 +244,9 @@ select:focus-visible {
 }
 
 .app-tab.active {
-  background: #1769aa;
+  background: #e61923;
   color: #fff;
-  box-shadow: 0 1px 2px rgba(23, 105, 170, 0.22);
+  box-shadow: 0 1px 2px rgba(230, 25, 35, 0.25);
 }
 
 .mobile-view-switch {
@@ -312,7 +312,7 @@ select:focus-visible {
   border-radius: 8px;
   padding: 10px 16px;
   min-height: 40px;
-  background: #1769aa;
+  background: #e61923;
   color: #fff;
   font-weight: 600;
   font-size: 14px;
@@ -323,7 +323,7 @@ select:focus-visible {
 }
 
 .btn:hover {
-  background: #125687;
+  background: #c9141d;
 }
 
 .btn:active:not(:disabled) {
@@ -410,8 +410,8 @@ input[type='date'] {
 input:focus,
 select:focus {
   outline: none;
-  border-color: #1769aa;
-  box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.18);
+  border-color: #e61923;
+  box-shadow: 0 0 0 3px rgba(230, 25, 35, 0.16);
 }
 
 .total {
@@ -577,8 +577,8 @@ select:focus {
 #formCard .field input:focus,
 #formCard .field select:focus {
   outline: none;
-  border-color: #1769aa;
-  box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.18);
+  border-color: #e61923;
+  box-shadow: 0 0 0 3px rgba(230, 25, 35, 0.16);
 }
 
 #formCard .field .total {
@@ -635,7 +635,7 @@ select:focus {
 #identityCard .field.is-invalid .segmented-group,
 #coilFormCard .field.is-invalid .segmented-group {
   border: 1px solid var(--invalid-border);
-  box-shadow: 0 0 0 2px rgba(22, 130, 93, 0.16);
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.16);
   background: var(--invalid-bg);
 }
 
@@ -815,7 +815,7 @@ select.print-operator-select {
 }
 
 .operator-toggle:focus-visible {
-  outline: 2px solid #1769aa;
+  outline: 2px solid #e61923;
   outline-offset: -2px;
 }
 
@@ -840,8 +840,8 @@ select.print-operator-select {
 }
 
 .operator-toggle[aria-expanded='true'] .operator-btn-label {
-  background: #1769aa;
-  border-color: #1769aa;
+  background: #e61923;
+  border-color: #e61923;
   color: #fff;
 }
 
@@ -966,7 +966,7 @@ select.print-operator-select {
   height: 8px;
   border-radius: 50%;
   margin-right: 8px;
-  background: #64748b;
+  background: #c53b3b;
 }
 
 .presence-dot.is-online {
@@ -1374,7 +1374,7 @@ select.coil-month-filter {
 .goal-fill {
   height: 100%;
   width: 0;
-  background: #1769aa;
+  background: #e61923;
   border-radius: 999px;
   transition: width 250ms ease;
 }
@@ -3033,64 +3033,4 @@ select.coil-month-filter {
   .offline-banner {
     display: none !important;
   }
-}
-
-/* Tema grafite, verde e azul-claro — acabamento da prévia */
-body {
-  background: radial-gradient(
-    ellipse at 50% -18%,
-    #687887 0%,
-    #46515d 54%,
-    #36414c 100%
-  );
-}
-:root.dark body {
-  background: radial-gradient(
-    ellipse at 50% -18%,
-    #3c4d5b 0%,
-    #202a34 58%,
-    #18212a 100%
-  );
-}
-.card,
-.top,
-.production-sidebar,
-.login-card,
-.login-top-bar .brand {
-  border-radius: 16px;
-  border-color: var(--line);
-  box-shadow:
-    0 10px 26px rgba(10, 24, 35, 0.14),
-    0 1px 2px rgba(10, 24, 35, 0.08);
-}
-.btn:not(.secondary):not(.danger) {
-  background: linear-gradient(135deg, #16825d, #20a877);
-  box-shadow: 0 3px 9px rgba(22, 130, 93, 0.22);
-}
-.btn:not(.secondary):not(.danger):hover {
-  background: linear-gradient(135deg, #116d4e, #16825d);
-}
-.app-tab.active,
-.operator-toggle[aria-expanded='true'] .operator-btn-label {
-  background: linear-gradient(135deg, #16825d, #20a877);
-}
-input:not([type='checkbox']),
-select,
-textarea {
-  border-radius: 10px;
-  border-color: var(--line-strong);
-}
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline-color: #65c8e8;
-}
-
-/* Recolore visualmente a marca na interface; o arquivo original e relatórios permanecem intactos. */
-.brand-logo {
-  filter: hue-rotate(145deg) saturate(0.95);
-}
-
-.login-top-bar .brand-logo {
-  filter: hue-rotate(145deg) saturate(0.95) contrast(1.04);
 }
