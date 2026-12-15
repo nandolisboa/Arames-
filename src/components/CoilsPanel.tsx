@@ -491,11 +491,6 @@ export function CoilsPanel({
                 ) : (
                   <div className="machine-status-empty">Sem bobina em uso</div>
                 )}
-                {isAdmin && (
-                  <span className="machine-status-hint">
-                    Toque para trocar material
-                  </span>
-                )}
               </button>
             ))}
           </div>
