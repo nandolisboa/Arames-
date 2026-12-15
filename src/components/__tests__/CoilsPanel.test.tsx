@@ -72,7 +72,7 @@ describe('CoilsPanel', () => {
       screen.getByRole('heading', { name: /Máquina 1 · trocar material/ })
     ).toBeTruthy();
     expect(screen.getByText('Não, vou trocar antes de acabar')).toBeTruthy();
-    expect(screen.getByText('Sim, acabou')).toBeTruthy();
+    expect(screen.getByLabelText('Sim, acabou')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
 
     // Filter to active ("Em uso")
