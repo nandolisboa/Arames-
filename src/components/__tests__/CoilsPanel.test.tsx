@@ -1,45 +1,45 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
-import type { CoilRow } from "../../types";
-import { CoilsPanel } from "../CoilsPanel";
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import type { CoilRow } from '../../types';
+import { CoilsPanel } from '../CoilsPanel';
 
 const SAMPLE_COILS: CoilRow[] = [
   {
-    id: "c1",
+    id: 'c1',
     machine_number: 1,
-    installed_on: "2026-11-15",
+    installed_on: '2026-11-15',
     finished_on: null,
     is_finalized: false,
-    gauge: "4,2",
-    manufacturer: "Gerdau",
-    invoice_number: "1001",
-    invoice_series: "1",
+    gauge: '4,2',
+    manufacturer: 'Gerdau',
+    invoice_number: '1001',
+    invoice_series: '1',
     weight_kg: 1200,
-    weight_source: "ETIQUETA",
+    weight_source: 'ETIQUETA',
     weight_label_kg: 1200,
     weight_scale_kg: null,
-    created_at: "2026-11-15T08:00:00Z",
+    created_at: '2026-11-15T08:00:00Z',
   },
   {
-    id: "c2",
+    id: 'c2',
     machine_number: 3,
-    installed_on: "2026-11-10",
-    finished_on: "2026-11-14",
+    installed_on: '2026-11-10',
+    finished_on: '2026-11-14',
     is_finalized: true,
-    gauge: "5,0",
-    manufacturer: "Belgo",
-    invoice_number: "998",
-    invoice_series: "1",
+    gauge: '5,0',
+    manufacturer: 'Belgo',
+    invoice_number: '998',
+    invoice_series: '1',
     weight_kg: 1100,
-    weight_source: "BALANCA",
+    weight_source: 'BALANCA',
     weight_label_kg: null,
     weight_scale_kg: 1100,
-    created_at: "2026-11-10T08:00:00Z",
+    created_at: '2026-11-10T08:00:00Z',
   },
 ];
 
-describe("CoilsPanel", () => {
-  it("displays active coil status for Machines 1-5 and filters coils by status", () => {
+describe('CoilsPanel', () => {
+  it('displays active coil status for Machines 1-5 and filters coils by status', () => {
     render(
       <CoilsPanel
         canSeeCoils
@@ -54,33 +54,27 @@ describe("CoilsPanel", () => {
         onNotify={vi.fn()}
         onSaveCoil={vi.fn(async () => true)}
         onUpdateCoil={vi.fn(async () => true)}
-      />,
+      />
     );
 
-    const statusGrid = screen.getByLabelText("Bobinas em uso por máquina");
-    expect(within(statusGrid).getByText("Máquina 1")).toBeTruthy();
-    expect(within(statusGrid).getByText("4,2 mm")).toBeTruthy();
-    expect(within(statusGrid).getByText("Gerdau")).toBeTruthy();
-    expect(within(statusGrid).getByText("Máquina 2")).toBeTruthy();
-    expect(within(statusGrid).getAllByText("Sem bobina em uso")).toHaveLength(
-      4,
-    );
+    const statusGrid = screen.getByLabelText('Bobinas em uso por máquina');
+    expect(within(statusGrid).getByText('Máquina 1')).toBeTruthy();
+    expect(within(statusGrid).getByText('4,2 mm')).toBeTruthy();
+    expect(within(statusGrid).getByText('Gerdau')).toBeTruthy();
+    expect(within(statusGrid).getByText('Máquina 2')).toBeTruthy();
+    expect(within(statusGrid).getAllByText('Sem bobina em uso')).toHaveLength(4);
 
     // Filter to active ("Em uso")
-    const filterGroup = screen.getByRole("group", {
-      name: "Filtrar bobinas por status",
+    const filterGroup = screen.getByRole('group', {
+      name: 'Filtrar bobinas por status',
     });
-    fireEvent.click(
-      within(filterGroup).getByRole("button", { name: "Em uso" }),
-    );
-    expect(screen.getByText("15/11/2026")).toBeTruthy();
-    expect(screen.queryByText("10/11/2026")).toBeNull();
+    fireEvent.click(within(filterGroup).getByRole('button', { name: 'Em uso' }));
+    expect(screen.getByText('15/11/2026')).toBeTruthy();
+    expect(screen.queryByText('10/11/2026')).toBeNull();
 
     // Filter to finished ("Finalizadas")
-    fireEvent.click(
-      within(filterGroup).getByRole("button", { name: "Finalizadas" }),
-    );
-    expect(screen.getByRole("button", { name: /14\/11\/2026/ })).toBeTruthy();
-    expect(screen.queryByRole("button", { name: /15\/11\/2026/ })).toBeNull();
+    fireEvent.click(within(filterGroup).getByRole('button', { name: 'Finalizadas' }));
+    expect(screen.getByRole('button', { name: /14\/11\/2026/ })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /15\/11\/2026/ })).toBeNull();
   });
 });
