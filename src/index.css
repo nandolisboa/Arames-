@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
@@ -143,7 +143,7 @@
 body {
   margin: 0;
   background: var(--bg);
-  font-family: 'Plus Jakarta Sans', Arial, Helvetica, sans-serif;
+  font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
   transition:
@@ -382,7 +382,7 @@ select:focus-visible {
   color: var(--muted);
 }
 
-input:not([type='checkbox']),
+input:not([type="checkbox"]),
 select {
   width: 100%;
   min-height: 42px;
@@ -402,8 +402,8 @@ input::placeholder {
   opacity: 0.85;
 }
 
-input[type='number'],
-input[type='date'] {
+input[type="number"],
+input[type="date"] {
   font-variant-numeric: tabular-nums;
 }
 
@@ -604,7 +604,7 @@ select:focus {
 }
 
 .total-value {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
   font-size: 15px;
   font-weight: 700;
@@ -839,7 +839,7 @@ select.print-operator-select {
   border-color: var(--line-strong);
 }
 
-.operator-toggle[aria-expanded='true'] .operator-btn-label {
+.operator-toggle[aria-expanded="true"] .operator-btn-label {
   background: #e61923;
   border-color: #e61923;
   color: #fff;
@@ -1124,13 +1124,13 @@ select.coil-month-filter {
   margin: 0;
 }
 
-.login-form input:not([type='checkbox']) {
+.login-form input:not([type="checkbox"]) {
   min-height: 46px;
   font-size: 15px;
   background: var(--surface-subtle);
 }
 
-.login-form input:not([type='checkbox']):focus {
+.login-form input:not([type="checkbox"]):focus {
   background: var(--input-bg);
 }
 
@@ -1151,7 +1151,7 @@ select.coil-month-filter {
   color: var(--ink);
 }
 
-.login-remember input[type='checkbox'] {
+.login-remember input[type="checkbox"] {
   width: 17px;
   height: 17px;
   min-height: 17px;
@@ -1739,7 +1739,7 @@ select.coil-month-filter {
     display: none !important;
   }
 
-  input:not([type='checkbox']),
+  input:not([type="checkbox"]),
   select {
     font-size: 16px;
     min-height: 44px;
@@ -1964,7 +1964,7 @@ select.coil-month-filter {
     padding: 18px 16px;
   }
 
-  .login-form input:not([type='checkbox']) {
+  .login-form input:not([type="checkbox"]) {
     font-size: 16px;
   }
 
@@ -2809,7 +2809,10 @@ select.coil-month-filter {
   border-color: var(--mlivre-border);
 }
 .production-sidebar.mlivre-active #identityCard input:focus,
-.production-sidebar.mlivre-active #formCard .field:not(.is-invalid) input:focus {
+.production-sidebar.mlivre-active
+  #formCard
+  .field:not(.is-invalid)
+  input:focus {
   border-color: var(--mlivre-border);
   box-shadow: 0 0 0 3px var(--mlivre-ring);
 }
