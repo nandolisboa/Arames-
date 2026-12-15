@@ -3284,3 +3284,67 @@ select.coil-month-filter {
     line-height: 1.25;
   }
 }
+
+/* Compact machine cards; keep status legible on phones. */
+.machine-status-grid {
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.machine-status-card {
+  gap: 3px;
+  padding: 7px 8px;
+  border-radius: 8px;
+}
+
+.machine-status-head {
+  gap: 4px;
+}
+
+.machine-status-title {
+  font-size: 11px;
+}
+
+.machine-status-state {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.machine-status-body {
+  gap: 4px;
+}
+
+.machine-status-body strong,
+.machine-status-maker,
+.machine-status-empty {
+  font-size: 11px;
+}
+
+@media (max-width: 520px) {
+  .machine-status-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .machine-status-card {
+    padding: 7px;
+  }
+
+  .machine-status-head {
+    gap: 3px;
+  }
+
+  .machine-status-title,
+  .machine-status-state {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
