@@ -500,38 +500,6 @@ export function CoilsPanel({
             ))}
           </div>
         )}
-        {coilsLoaded && !coilsLoading && !coilsError && (
-          <div
-            className="machine-admin-controls"
-            aria-label="Administração de máquinas"
-          >
-            {machineStatusError && <p role="alert">{machineStatusError}</p>}
-            {machineStatuses.map((status) => (
-              <div className="machine-admin-row" key={status.machine_number}>
-                <span>
-                  Máquina {status.machine_number}:{' '}
-                  {status.is_active ? 'Em funcionamento' : 'Máquina parada'}
-                </span>
-                {isAdmin && (
-                  <button
-                    aria-label={`${status.is_active ? 'Marcar máquina parada' : 'Marcar em funcionamento'}: máquina ${status.machine_number}`}
-                    className="btn secondary small"
-                    type="button"
-                    disabled={machineStatuses.length !== 5}
-                    onClick={() =>
-                      void onUpdateMachineStatus(
-                        status.machine_number,
-                        !status.is_active
-                      )
-                    }
-                  >
-                    {status.is_active ? 'Máquina parada' : 'Em funcionamento'}
-                  </button>
-                )}
-              </div>
-            ))}
-          </div>
-        )}
 
         <div className="production-filters-bar">
           <div className="field coil-search-field search-input-wrap">
@@ -848,7 +816,7 @@ export function CoilsPanel({
         onNotify={onNotify}
       />
 
-      {machineDialog && isAdmin && (
+      {machineDialog && (
         <dialog
           ref={machineDialogRef}
           aria-labelledby="machineDialogTitle"
@@ -873,6 +841,33 @@ export function CoilsPanel({
               </strong>
             </p>
           )}
+          {(() => {
+            const machineStatus = machineStatuses.find(
+              (status) => status.machine_number === machineDialog.machineNumber
+            );
+            const isActive = machineStatus?.is_active !== false;
+            return (
+              <section className="machine-status-dialog-section" aria-label="Status da máquina">
+                <p className="machine-status-dialog-current">
+                  Status atual: <strong>{isActive ? 'Em funcionamento' : 'Máquina parada'}</strong>
+                </p>
+                {machineStatusError && <p role="alert">{machineStatusError}</p>}
+                {isAdmin && (
+                  <button
+                    aria-label={`${isActive ? 'Marcar máquina parada' : 'Marcar em funcionamento'}: máquina ${machineDialog.machineNumber}`}
+                    className="btn secondary small machine-status-dialog-toggle"
+                    type="button"
+                    disabled={machineStatuses.length !== 5}
+                    onClick={() =>
+                      void onUpdateMachineStatus(machineDialog.machineNumber, !isActive)
+                    }
+                  >
+                    {isActive ? 'Máquina parada' : 'Em funcionamento'}
+                  </button>
+                )}
+              </section>
+            );
+          })()}
           {machineDialog.coil && (
             <fieldset className="machine-change-options">
               <legend>O material atual acabou?</legend>
