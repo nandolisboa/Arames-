@@ -847,9 +847,13 @@ export function CoilsPanel({
             );
             const isActive = machineStatus?.is_active !== false;
             return (
-              <section className="machine-status-dialog-section" aria-label="Status da máquina">
+              <section
+                className="machine-status-dialog-section"
+                aria-label="Status da máquina"
+              >
                 <p className="machine-status-dialog-current">
-                  Status atual: <strong>{isActive ? 'Em funcionamento' : 'Máquina parada'}</strong>
+                  Status atual:{' '}
+                  <strong>{isActive ? 'Em funcionamento' : 'Máquina parada'}</strong>
                 </p>
                 {machineStatusError && <p role="alert">{machineStatusError}</p>}
                 {isAdmin && (
