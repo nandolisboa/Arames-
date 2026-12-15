@@ -44,6 +44,12 @@ describe('CoilsPanel', () => {
       <CoilsPanel
         canSeeCoils
         coilRows={SAMPLE_COILS}
+        machineStatuses={[1, 2, 3, 4, 5].map((machine_number) => ({
+          machine_number,
+          is_active: true,
+        }))}
+        machineStatusError=""
+        onUpdateMachineStatus={vi.fn(async () => true)}
         coilsError=""
         coilsLoaded
         coilsLoading={false}
@@ -66,7 +72,9 @@ describe('CoilsPanel', () => {
 
     // The complete machine card opens the material-change screen.
     fireEvent.click(
-      within(statusGrid).getByRole('button', { name: /Máquina 1, em uso/ })
+      within(statusGrid).getByRole('button', {
+        name: /Máquina 1, em funcionamento, em uso/,
+      })
     );
     expect(
       screen.getByRole('heading', { name: /Máquina 1 · trocar material/ })

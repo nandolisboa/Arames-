@@ -54,6 +54,11 @@ export interface CoilRow {
   is_finalized?: boolean;
 }
 
+export interface MachineStatus {
+  machine_number: number;
+  is_active: boolean;
+}
+
 export interface CoilCreatePayload {
   gauge: GaugeType;
   manufacturer: string;

@@ -105,6 +105,9 @@ export default function App() {
 
   const {
     coilRows,
+    machineStatuses,
+    machineStatusError,
+    handleUpdateMachineStatus,
     coilsLoaded,
     coilsLoading,
     coilsError,
@@ -283,6 +286,9 @@ export default function App() {
               <CoilsPanel
                 canSeeCoils={canSeeCoils}
                 coilRows={coilRows}
+                machineStatuses={machineStatuses}
+                machineStatusError={machineStatusError}
+                onUpdateMachineStatus={handleUpdateMachineStatus}
                 coilsError={coilsError}
                 coilsLoaded={coilsLoaded}
                 coilsLoading={coilsLoading}

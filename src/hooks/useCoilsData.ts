@@ -1,12 +1,19 @@
 import type { User } from '@supabase/supabase-js';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { createCoilRecord, fetchCoils, updateCoilRecord } from '../lib/api';
+import {
+  createCoilRecord,
+  fetchCoils,
+  fetchMachineStatuses,
+  updateCoilRecord,
+  updateMachineStatus,
+} from '../lib/api';
 import { formatAppError } from '../lib/errors';
 import type {
   AppProfile,
   CoilCreatePayload,
   CoilRow,
   CoilUpdatePayload,
+  MachineStatus,
   RecordId,
 } from '../types';
 
@@ -20,6 +27,8 @@ interface UseCoilsDataOptions {
 
 export function useCoilsData({ user, profile, notify }: UseCoilsDataOptions) {
   const [coilRows, setCoilRows] = useState<CoilRow[]>([]);
+  const [machineStatuses, setMachineStatuses] = useState<MachineStatus[]>([]);
+  const [machineStatusError, setMachineStatusError] = useState('');
   const [coilsLoaded, setCoilsLoaded] = useState(false);
   const [coilsLoading, setCoilsLoading] = useState(false);
   const [coilsError, setCoilsError] = useState('');
@@ -56,6 +65,20 @@ export function useCoilsData({ user, profile, notify }: UseCoilsDataOptions) {
     try {
       const records = await fetchCoils();
       setCoilRows(records);
+      try {
+        const statuses = await fetchMachineStatuses();
+        setMachineStatuses(statuses);
+        setMachineStatusError(
+          statuses.length === 5
+            ? ''
+            : 'Status de máquinas incompleto; administração indisponível.'
+        );
+      } catch {
+        setMachineStatuses([]);
+        setMachineStatusError(
+          'Status compartilhado indisponível. Aplique a migração de máquinas para habilitar esta função.'
+        );
+      }
       coilsLoadedRef.current = true;
       setCoilsLoaded(true);
       coilsLoadedAtRef.current = Date.now();
@@ -72,6 +95,8 @@ export function useCoilsData({ user, profile, notify }: UseCoilsDataOptions) {
     coilsLoadedRef.current = false;
     setCoilsLoaded(false);
     setCoilsError('');
+    setMachineStatuses([]);
+    setMachineStatusError('');
     coilsLoadedAtRef.current = 0;
   }, []);
 
@@ -110,8 +135,26 @@ export function useCoilsData({ user, profile, notify }: UseCoilsDataOptions) {
     [isAdmin, loadCoils, notify, user]
   );
 
+  const handleUpdateMachineStatus = useCallback(
+    async (machineNumber: number, isActive: boolean) => {
+      if (profile?.role !== 'master' || !user) return false;
+      try {
+        await updateMachineStatus(machineNumber, isActive);
+        await loadCoils(true);
+        return true;
+      } catch (e) {
+        notify(formatAppError(e, 'Não foi possível atualizar o status da máquina'));
+        return false;
+      }
+    },
+    [loadCoils, notify, profile?.role, user]
+  );
+
   return {
     coilRows,
+    machineStatuses,
+    machineStatusError,
+    handleUpdateMachineStatus,
     coilsLoaded,
     coilsLoading,
     coilsError,

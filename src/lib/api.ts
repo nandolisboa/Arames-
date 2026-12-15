@@ -19,6 +19,7 @@ import type {
   ProductionSavePayload,
   RecordId,
   WeightSource,
+  MachineStatus,
 } from '../types';
 import type { Database } from './database.types';
 import { supabase } from './supabase';
@@ -237,6 +238,31 @@ export async function deleteProductionRecord(id: RecordId): Promise<void> {
   if (!data?.length) {
     throw new Error('O banco não confirmou a exclusão.');
   }
+}
+
+export async function fetchMachineStatuses(): Promise<MachineStatus[]> {
+  const { data, error } = await supabase
+    .from('machine_status')
+    .select('machine_number,is_active')
+    .order('machine_number');
+  if (error) throw error;
+  return (data ?? []) as MachineStatus[];
+}
+
+export async function updateMachineStatus(
+  machineNumber: number,
+  isActive: boolean
+): Promise<void> {
+  const { data, error } = await supabase
+    .from('machine_status')
+    .update({ is_active: isActive })
+    .eq('machine_number', machineNumber)
+    .select('machine_number');
+  if (error) throw error;
+  if (!data?.length)
+    throw new Error(
+      'O banco não confirmou o status da máquina. Verifique se a migração está aplicada e se sua conta é master.'
+    );
 }
 
 export async function fetchCoils(): Promise<CoilRow[]> {

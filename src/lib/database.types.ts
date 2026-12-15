@@ -9,6 +9,12 @@ import type {
 export interface Database {
   public: {
     Tables: {
+      machine_status: {
+        Row: { machine_number: number; is_active: boolean };
+        Insert: { machine_number: number; is_active?: boolean };
+        Update: { is_active?: boolean };
+        Relationships: [];
+      };
       app_profiles: {
         Row: {
           user_id: string;
