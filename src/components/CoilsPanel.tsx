@@ -799,7 +799,7 @@ export function CoilsPanel({
               onPageChange={setPage}
             />
           </div>
-        )}
+        ) : null}
       </section>
 
       <PdfPreviewDialog
