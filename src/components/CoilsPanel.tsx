@@ -1,5 +1,5 @@
-import { Search } from 'lucide-react';
-import { useMemo, useState, type ReactNode } from 'react';
+import { Search } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   COILS_PAGE_SIZE,
   coilReferenceDate,
@@ -7,21 +7,26 @@ import {
   fmtKg,
   fmtMonthYear,
   gaugeTextClass,
-} from '../constants';
-import { formatCoilWeights } from '../lib/coilWeights';
+} from "../constants";
+import { formatCoilWeights } from "../lib/coilWeights";
 import {
   createCoilsMonthlyPdfPreview,
   createCoilsPdfPreview,
   downloadCoilsPDF,
   formatWeightSourceLabel,
   type PdfPreviewData,
-} from '../lib/reports';
-import { filterCoilsBySearch } from '../lib/search';
-import type { CoilCreatePayload, CoilRow, CoilUpdatePayload, RecordId } from '../types';
-import { CoilForm, type EditCoilRequest } from './CoilForm';
-import { ConfirmDialog } from './ConfirmDialog';
-import { PaginationBar } from './PaginationBar';
-import { PdfPreviewDialog } from './PdfPreviewDialog';
+} from "../lib/reports";
+import { filterCoilsBySearch } from "../lib/search";
+import type {
+  CoilCreatePayload,
+  CoilRow,
+  CoilUpdatePayload,
+  RecordId,
+} from "../types";
+import { CoilForm, type EditCoilRequest } from "./CoilForm";
+import { ConfirmDialog } from "./ConfirmDialog";
+import { PaginationBar } from "./PaginationBar";
+import { PdfPreviewDialog } from "./PdfPreviewDialog";
 
 interface CoilsPanelProps {
   visible: boolean;
@@ -44,23 +49,23 @@ function coilListDate(c: CoilRow): string {
 
 function formatMobileCoilWeight(c: CoilRow): ReactNode {
   if (
-    c.weight_source === 'AMBOS' &&
+    c.weight_source === "AMBOS" &&
     c.weight_label_kg != null &&
     c.weight_scale_kg != null
   ) {
     return (
       <>
         {formatCoilWeights(c)
-          .split(' / ')
+          .split(" / ")
           .map((weight) => (
             <div key={weight}>
-              {weight.replace('Etiqueta:', 'Etiq.').replace('Balança:', 'Bal.')}
+              {weight.replace("Etiqueta:", "Etiq.").replace("Balança:", "Bal.")}
             </div>
           ))}
       </>
     );
   }
-  if (c.weight_source === 'AMBOS') {
+  if (c.weight_source === "AMBOS") {
     if (c.weight_label_kg != null) {
       return `Etiq. ${formatCoilWeights(c)}`;
     }
@@ -69,7 +74,7 @@ function formatMobileCoilWeight(c: CoilRow): ReactNode {
     }
     return formatCoilWeights(c);
   }
-  const prefix = c.weight_source === 'ETIQUETA' ? 'Etiq.' : 'Bal.';
+  const prefix = c.weight_source === "ETIQUETA" ? "Etiq." : "Bal.";
   return `${prefix} ${formatCoilWeights(c)}`;
 }
 
@@ -89,25 +94,29 @@ export function CoilsPanel({
 }: CoilsPanelProps) {
   const [editRequest, setEditRequest] = useState<EditCoilRequest | null>(null);
   const [pendingAction, setPendingAction] = useState<
-    | { type: 'finish'; coil: CoilRow }
-    | { type: 'assign'; coil: CoilRow; machineNumber: number }
-    | { type: 'edit'; coil: CoilRow; payload: CoilUpdatePayload }
+    | { type: "finish"; coil: CoilRow }
+    | { type: "edit"; coil: CoilRow; payload: CoilUpdatePayload }
     | null
   >(null);
-  const [selectingMachine, setSelectingMachine] = useState<number | null>(null);
-  const [selectedCoilId, setSelectedCoilId] = useState('');
-  const [coilSearch, setCoilSearch] = useState('');
-  const [coilMonthFilter, setCoilMonthFilter] = useState<string>('all');
+  const [machineDialog, setMachineDialog] = useState<{
+    machineNumber: number;
+    coil: CoilRow | null;
+  } | null>(null);
+  const [selectedCoilId, setSelectedCoilId] = useState("");
+  const [finishCurrentCoil, setFinishCurrentCoil] = useState(false);
+  const machineDialogRef = useRef<HTMLDialogElement>(null);
+  const [coilSearch, setCoilSearch] = useState("");
+  const [coilMonthFilter, setCoilMonthFilter] = useState<string>("all");
   const [coilStatusFilter, setCoilStatusFilter] = useState<
-    'all' | 'active' | 'finished'
-  >('active');
+    "all" | "active" | "finished"
+  >("active");
   const [reportMonth, setReportMonth] = useState<string>(() => currentMonth);
   const [page, setPage] = useState(0);
   const [expandedDays, setExpandedDays] = useState<Record<string, boolean>>({});
-  const [searchExpandedDays, setSearchExpandedDays] = useState<Record<string, boolean>>(
-    {}
-  );
-  const [mobileView, setMobileView] = useState<'form' | 'list'>('list');
+  const [searchExpandedDays, setSearchExpandedDays] = useState<
+    Record<string, boolean>
+  >({});
+  const [mobileView, setMobileView] = useState<"form" | "list">("list");
   const [formOpen, setFormOpen] = useState(false);
   const [exporting, setExporting] = useState(false);
 
@@ -132,17 +141,26 @@ export function CoilsPanel({
     const machines = [1, 2, 3, 4, 5] as const;
     return machines.map((machineNumber) => {
       const activeCoil = coilRows.find(
-        (c) => Number(c.machine_number) === machineNumber && c.is_finalized === false
+        (c) =>
+          Number(c.machine_number) === machineNumber &&
+          c.is_finalized === false,
       );
       return { machineNumber, coil: activeCoil ?? null };
     });
   }, [coilRows]);
+  useEffect(() => {
+    const dialog = machineDialogRef.current;
+    if (!dialog) return;
+    if (machineDialog && !dialog.open) dialog.showModal();
+    else if (!machineDialog && dialog.open) dialog.close();
+  }, [machineDialog]);
+
   const unassignedCoils = useMemo(
     () =>
       coilRows.filter(
-        (coil) => coil.is_finalized === false && coil.machine_number == null
+        (coil) => coil.is_finalized === false && coil.machine_number == null,
       ),
-    [coilRows]
+    [coilRows],
   );
 
   const availableMonths = useMemo(() => {
@@ -160,13 +178,15 @@ export function CoilsPanel({
 
   const filteredCoils = useMemo(() => {
     const byMonth =
-      coilMonthFilter === 'all'
+      coilMonthFilter === "all"
         ? coilRows
-        : coilRows.filter((c) => coilListDate(c).slice(0, 7) === coilMonthFilter);
+        : coilRows.filter(
+            (c) => coilListDate(c).slice(0, 7) === coilMonthFilter,
+          );
     const byStatus =
-      coilStatusFilter === 'active'
+      coilStatusFilter === "active"
         ? byMonth.filter((c) => c.is_finalized === false)
-        : coilStatusFilter === 'finished'
+        : coilStatusFilter === "finished"
           ? byMonth.filter((c) => c.is_finalized === true)
           : byMonth;
     return filterCoilsBySearch(byStatus, coilSearch);
@@ -175,7 +195,7 @@ export function CoilsPanel({
   const dayGroups = useMemo(() => {
     const map = new Map<string, CoilRow[]>();
     for (const c of filteredCoils) {
-      const day = coilListDate(c) || 'Sem data';
+      const day = coilListDate(c) || "Sem data";
       const list = map.get(day);
       if (list) list.push(c);
       else map.set(day, [c]);
@@ -195,9 +215,9 @@ export function CoilsPanel({
     () =>
       dayGroups.slice(
         currentPage * COILS_PAGE_SIZE,
-        (currentPage + 1) * COILS_PAGE_SIZE
+        (currentPage + 1) * COILS_PAGE_SIZE,
       ),
-    [dayGroups, currentPage]
+    [dayGroups, currentPage],
   );
 
   const hasSearch = coilSearch.trim().length > 0;
@@ -205,76 +225,62 @@ export function CoilsPanel({
   const requestFinish = (coil: CoilRow) => {
     if (!coil.installed_on) {
       onNotify(
-        'Edite a bobina e informe o dia em que foi colocada antes de finalizá-la.'
+        "Edite a bobina e informe o dia em que foi colocada antes de finalizá-la.",
       );
       return;
     }
-    setPendingAction({ type: 'finish', coil });
+    setPendingAction({ type: "finish", coil });
   };
 
   const startEdit = (coil: CoilRow) => {
     setFormOpen(true);
     setEditRequest((prev) => ({ coil, seq: (prev?.seq ?? 0) + 1 }));
-    setMobileView('form');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setMobileView("form");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const confirmPendingAction = async () => {
     const action = pendingAction;
     setPendingAction(null);
     if (!action) return;
-    if (action.type === 'finish') {
+    if (action.type === "finish") {
       const ok = await onUpdateCoil(action.coil.id, {
         is_finalized: true,
         finished_on: todayStr,
       });
-      if (ok) onNotify('Bobina marcada como finalizada');
-      return;
-    }
-    if (action.type === 'assign') {
-      const ok = await onUpdateCoil(action.coil.id, {
-        machine_number: action.machineNumber,
-        installed_on: todayStr,
-        is_finalized: false,
-        finished_on: null,
-      });
-      if (ok) {
-        onNotify(`Bobina colocada na máquina ${action.machineNumber}`);
-        setSelectingMachine(null);
-        setSelectedCoilId('');
-      }
+      if (ok) onNotify("Bobina marcada como finalizada");
       return;
     }
     const ok = await onUpdateCoil(action.coil.id, action.payload);
     if (ok) {
-      onNotify('Edição da bobina salva');
+      onNotify("Edição da bobina salva");
       setEditRequest(null);
       setFormOpen(false);
-      setMobileView('list');
+      setMobileView("list");
     }
   };
 
   const buildActiveFilterNote = (): string | undefined => {
     const parts: string[] = [];
-    if (coilMonthFilter !== 'all') {
+    if (coilMonthFilter !== "all") {
       parts.push(`Mês: ${fmtMonthYear(coilMonthFilter)}`);
     }
-    if (coilStatusFilter === 'active') {
-      parts.push('Status: Em uso');
-    } else if (coilStatusFilter === 'finished') {
-      parts.push('Status: Finalizadas');
+    if (coilStatusFilter === "active") {
+      parts.push("Status: Em uso");
+    } else if (coilStatusFilter === "finished") {
+      parts.push("Status: Finalizadas");
     }
     const trimmedQuery = coilSearch.trim();
     if (trimmedQuery) {
       parts.push(`Busca: "${trimmedQuery}"`);
     }
-    return parts.length ? parts.join(' • ') : undefined;
+    return parts.length ? parts.join(" • ") : undefined;
   };
 
   const handlePdf = (print: boolean) => {
     if (!canSeeCoils) return;
     if (!coilsLoaded) {
-      onNotify('Aguarde as bobinas carregarem antes de gerar o PDF.');
+      onNotify("Aguarde as bobinas carregarem antes de gerar o PDF.");
       return;
     }
     const filterNote = buildActiveFilterNote();
@@ -287,7 +293,7 @@ export function CoilsPanel({
         .finally(() => setExporting(false));
     } else {
       void downloadCoilsPDF(filteredCoils, onNotify, filterNote).finally(() =>
-        setExporting(false)
+        setExporting(false),
       );
     }
   };
@@ -295,7 +301,7 @@ export function CoilsPanel({
   const handleOpenMonthlyReport = () => {
     if (!canSeeCoils) return;
     if (!coilsLoaded) {
-      onNotify('Aguarde as bobinas carregarem antes de gerar o relatório.');
+      onNotify("Aguarde as bobinas carregarem antes de gerar o relatório.");
       return;
     }
     setExporting(true);
@@ -303,7 +309,7 @@ export function CoilsPanel({
       coilRows,
       activeReportMonth,
       availableMonths,
-      onNotify
+      onNotify,
     )
       .then((preview) => {
         if (preview) setPdfPreview(preview);
@@ -322,38 +328,38 @@ export function CoilsPanel({
           role="tablist"
         >
           <button
-            aria-selected={mobileView === 'list'}
-            className={`mobile-view-btn${mobileView === 'list' ? ' active' : ''}`}
+            aria-selected={mobileView === "list"}
+            className={`mobile-view-btn${mobileView === "list" ? " active" : ""}`}
             role="tab"
             type="button"
-            onClick={() => setMobileView('list')}
+            onClick={() => setMobileView("list")}
           >
             Bobinas ({filteredCoils.length})
           </button>
           <button
-            aria-selected={mobileView === 'form'}
-            className={`mobile-view-btn${mobileView === 'form' ? ' active' : ''}`}
+            aria-selected={mobileView === "form"}
+            className={`mobile-view-btn${mobileView === "form" ? " active" : ""}`}
             role="tab"
             type="button"
-            onClick={() => setMobileView('form')}
+            onClick={() => setMobileView("form")}
           >
-            {editRequest ? 'Editar' : 'Cadastrar'}
+            {editRequest ? "Editar" : "Cadastrar"}
           </button>
         </div>
       )}
 
       {isAdmin && (
         <CoilForm
-          key={editRequest ? `edit-${editRequest.seq}` : 'create'}
+          key={editRequest ? `edit-${editRequest.seq}` : "create"}
           desktopHidden={!formOpen && !editRequest}
           editRequest={editRequest}
           recentManufacturers={recentManufacturers}
           todayStr={todayStr}
-          visible={mobileView === 'form'}
+          visible={mobileView === "form"}
           onCancelEdit={() => {
             setEditRequest(null);
             setFormOpen(false);
-            setMobileView('list');
+            setMobileView("list");
           }}
           onCloseForm={() => setFormOpen(false)}
           onCreateCoil={async (payload) => {
@@ -363,13 +369,13 @@ export function CoilsPanel({
           }}
           onNotify={onNotify}
           onRequestUpdateCoil={(coil, payload) =>
-            setPendingAction({ type: 'edit', coil, payload })
+            setPendingAction({ type: "edit", coil, payload })
           }
         />
       )}
 
       <section
-        className={`card${isAdmin && mobileView !== 'list' ? ' mobile-pane-hidden' : ''}`}
+        className={`card${isAdmin && mobileView !== "list" ? " mobile-pane-hidden" : ""}`}
       >
         <div className="sectionhead">
           <h2>Bobinas salvas por dia</h2>
@@ -389,7 +395,9 @@ export function CoilsPanel({
                   }
                 }}
               >
-                {formOpen || editRequest ? 'Ocultar cadastro' : '+ Cadastrar bobina'}
+                {formOpen || editRequest
+                  ? "Ocultar cadastro"
+                  : "+ Cadastrar bobina"}
               </button>
             )}
             <select
@@ -436,110 +444,52 @@ export function CoilsPanel({
         </div>
 
         {coilsLoaded && !coilsLoading && !coilsError && (
-          <div aria-label="Bobinas em uso por máquina" className="machine-status-grid">
+          <div
+            aria-label="Bobinas em uso por máquina"
+            className="machine-status-grid"
+          >
             {activeByMachine.map(({ machineNumber, coil }) => (
-              <div
+              <button
                 key={machineNumber}
-                className={`machine-status-card${coil ? ' has-coil' : ''}`}
+                aria-label={`Máquina ${machineNumber}, ${coil ? `em uso: bobina ${coil.gauge} mm ${coil.manufacturer}` : "livre"}. Abrir opções`}
+                className={`machine-status-card machine-status-card-button${coil ? " has-coil" : ""}`}
+                disabled={!isAdmin}
+                type="button"
+                onClick={() => {
+                  setSelectedCoilId("");
+                  setFinishCurrentCoil(false);
+                  setMachineDialog({ machineNumber, coil });
+                }}
               >
                 <div className="machine-status-head">
-                  <span className="machine-status-title">Máquina {machineNumber}</span>
+                  <span className="machine-status-title">
+                    Máquina {machineNumber}
+                  </span>
                   <span className="machine-status-state">
-                    {coil ? 'Em uso' : 'Livre'}
+                    {coil ? "Em uso" : "Livre"}
                   </span>
                 </div>
                 {coil ? (
-                  <>
-                    <div className="machine-status-body">
-                      <strong className={gaugeTextClass(coil.gauge)}>
-                        {coil.gauge} mm
-                      </strong>
-                      <span className="machine-status-maker" title={coil.manufacturer}>
-                        {coil.manufacturer}
-                      </span>
-                    </div>
-                    {isAdmin && (
-                      <button
-                        className="btn secondary small machine-status-action"
-                        type="button"
-                        onClick={() => requestFinish(coil)}
-                      >
-                        Confirmar que acabou
-                      </button>
-                    )}
-                  </>
+                  <div className="machine-status-body">
+                    <strong className={gaugeTextClass(coil.gauge)}>
+                      {coil.gauge} mm
+                    </strong>
+                    <span
+                      className="machine-status-maker"
+                      title={coil.manufacturer}
+                    >
+                      {coil.manufacturer}
+                    </span>
+                  </div>
                 ) : (
-                  <>
-                    <div className="machine-status-empty">Sem bobina em uso</div>
-                    {isAdmin &&
-                      (selectingMachine === machineNumber ? (
-                        <div className="machine-assign-controls">
-                          <select
-                            aria-label={`Material para máquina ${machineNumber}`}
-                            className="machine-assign-select"
-                            value={selectedCoilId}
-                            onChange={(event) => setSelectedCoilId(event.target.value)}
-                          >
-                            <option value="">Selecione um material cadastrado</option>
-                            {unassignedCoils.map((availableCoil) => (
-                              <option
-                                key={availableCoil.id}
-                                value={String(availableCoil.id)}
-                              >
-                                {availableCoil.gauge} mm · {availableCoil.manufacturer}
-                                {availableCoil.invoice_number
-                                  ? ` · NF ${availableCoil.invoice_number}`
-                                  : ''}
-                              </option>
-                            ))}
-                          </select>
-                          <div className="machine-assign-buttons">
-                            <button
-                              className="btn secondary small"
-                              type="button"
-                              onClick={() => {
-                                setSelectingMachine(null);
-                                setSelectedCoilId('');
-                              }}
-                            >
-                              Cancelar
-                            </button>
-                            <button
-                              className="btn primary small"
-                              disabled={!selectedCoilId}
-                              type="button"
-                              onClick={() => {
-                                const selectedCoil = unassignedCoils.find(
-                                  (item) => String(item.id) === selectedCoilId
-                                );
-                                if (selectedCoil) {
-                                  setPendingAction({
-                                    type: 'assign',
-                                    coil: selectedCoil,
-                                    machineNumber,
-                                  });
-                                }
-                              }}
-                            >
-                              Colocar na máquina
-                            </button>
-                          </div>
-                        </div>
-                      ) : (
-                        <button
-                          className="btn secondary small machine-status-action"
-                          disabled={!unassignedCoils.length}
-                          type="button"
-                          onClick={() => setSelectingMachine(machineNumber)}
-                        >
-                          {unassignedCoils.length
-                            ? 'Selecionar material'
-                            : 'Nenhum material disponível'}
-                        </button>
-                      ))}
-                  </>
+                  <div className="machine-status-empty">Sem bobina em uso</div>
                 )}
-              </div>
+                {isAdmin && (
+                  <span className="machine-status-hint">
+                    Toque para trocar material
+                  </span>
+                )}
+              </button>
             ))}
           </div>
         )}
@@ -568,15 +518,15 @@ export function CoilsPanel({
           >
             {(
               [
-                { value: 'all', label: 'Todas' },
-                { value: 'active', label: 'Em uso' },
-                { value: 'finished', label: 'Finalizadas' },
+                { value: "all", label: "Todas" },
+                { value: "active", label: "Em uso" },
+                { value: "finished", label: "Finalizadas" },
               ] as const
             ).map((opt) => (
               <button
                 key={opt.value}
                 aria-pressed={coilStatusFilter === opt.value}
-                className={`period-filter-btn${coilStatusFilter === opt.value ? ' active' : ''}`}
+                className={`period-filter-btn${coilStatusFilter === opt.value ? " active" : ""}`}
                 type="button"
                 onClick={() => {
                   setCoilStatusFilter(opt.value);
@@ -628,7 +578,7 @@ export function CoilsPanel({
           <div className="groups" id="coilsRecords">
             {shownDayGroups.map((group) => {
               const dateLabel =
-                group.date === 'Sem data' ? 'Sem data' : fmtDate(group.date);
+                group.date === "Sem data" ? "Sem data" : fmtDate(group.date);
               const isExpanded = hasSearch
                 ? searchExpandedDays[group.date] !== false
                 : !!expandedDays[group.date];
@@ -656,12 +606,12 @@ export function CoilsPanel({
                     <span className="presence-name">
                       <span className="operator-btn-label">{dateLabel}</span>
                       <span aria-hidden="true" className="operator-chevron">
-                        {isExpanded ? '▾' : '▸'}
+                        {isExpanded ? "▾" : "▸"}
                       </span>
                     </span>
                     <span className="count">
-                      {group.coils.length}{' '}
-                      {group.coils.length === 1 ? 'bobina' : 'bobinas'} •{' '}
+                      {group.coils.length}{" "}
+                      {group.coils.length === 1 ? "bobina" : "bobinas"} •{" "}
                       {fmtKg(group.totalKg)}
                     </span>
                   </button>
@@ -688,19 +638,21 @@ export function CoilsPanel({
                           <tbody>
                             {group.coils.map((c) => (
                               <tr key={c.id}>
-                                <td>{c.machine_number || '—'}</td>
+                                <td>{c.machine_number || "—"}</td>
                                 <td>
                                   {c.installed_on
                                     ? fmtDate(c.installed_on)
-                                    : 'Não informado'}
+                                    : "Não informado"}
                                 </td>
-                                <td>{c.finished_on ? fmtDate(c.finished_on) : '—'}</td>
+                                <td>
+                                  {c.finished_on ? fmtDate(c.finished_on) : "—"}
+                                </td>
                                 <td>
                                   {c.is_finalized === undefined
-                                    ? 'Não informado'
+                                    ? "Não informado"
                                     : c.is_finalized
-                                      ? 'Finalizada'
-                                      : 'Em uso'}
+                                      ? "Finalizada"
+                                      : "Em uso"}
                                 </td>
                                 <td>
                                   <strong className={gaugeTextClass(c.gauge)}>
@@ -708,10 +660,12 @@ export function CoilsPanel({
                                   </strong>
                                 </td>
                                 <td>{c.manufacturer}</td>
-                                <td>{c.invoice_number || '—'}</td>
-                                <td>{c.invoice_series || '—'}</td>
+                                <td>{c.invoice_number || "—"}</td>
+                                <td>{c.invoice_series || "—"}</td>
                                 <td className="num">{formatCoilWeights(c)}</td>
-                                <td>{formatWeightSourceLabel(c.weight_source)}</td>
+                                <td>
+                                  {formatWeightSourceLabel(c.weight_source)}
+                                </td>
                                 {isAdmin && (
                                   <td className="saved-actions">
                                     {!c.is_finalized && (
@@ -742,9 +696,9 @@ export function CoilsPanel({
                           <article key={c.id} className="mobile-record-card">
                             <div
                               className={
-                                c.weight_source === 'AMBOS'
-                                  ? 'mobile-record-top mobile-coil-both'
-                                  : 'mobile-record-top'
+                                c.weight_source === "AMBOS"
+                                  ? "mobile-record-top mobile-coil-both"
+                                  : "mobile-record-top"
                               }
                             >
                               <div className="mobile-record-main">
@@ -767,31 +721,34 @@ export function CoilsPanel({
                             <div className="mobile-record-bottom">
                               <div className="mobile-record-meta">
                                 <strong>
-                                  Máquina {c.machine_number || '—'} ·{' '}
+                                  Máquina {c.machine_number || "—"} ·{" "}
                                   {c.is_finalized === undefined
-                                    ? 'Não informado'
+                                    ? "Não informado"
                                     : c.is_finalized
-                                      ? 'Finalizada'
-                                      : 'Em uso'}
+                                      ? "Finalizada"
+                                      : "Em uso"}
                                 </strong>
                                 <span>
-                                  Colocada:{' '}
+                                  Colocada:{" "}
                                   {c.installed_on
                                     ? fmtDate(c.installed_on)
-                                    : 'Não informado'}
+                                    : "Não informado"}
                                 </span>
                                 <span>
-                                  Acabou: {c.finished_on ? fmtDate(c.finished_on) : '—'}
+                                  Acabou:{" "}
+                                  {c.finished_on ? fmtDate(c.finished_on) : "—"}
                                 </span>
-                                <span>NF {c.invoice_number || '—'}</span>
+                                <span>NF {c.invoice_number || "—"}</span>
                                 <span aria-hidden="true" className="meta-sep">
                                   ·
                                 </span>
-                                <span>Série {c.invoice_series || '—'}</span>
+                                <span>Série {c.invoice_series || "—"}</span>
                                 <span aria-hidden="true" className="meta-sep">
                                   ·
                                 </span>
-                                <span>{formatWeightSourceLabel(c.weight_source)}</span>
+                                <span>
+                                  {formatWeightSourceLabel(c.weight_source)}
+                                </span>
                               </div>
                               {isAdmin && (
                                 <div className="mobile-record-actions">
@@ -838,17 +795,17 @@ export function CoilsPanel({
       <PdfPreviewDialog
         preview={pdfPreview}
         selectedMonth={
-          pdfPreview?.type === 'coils-monthly' ? activeReportMonth : undefined
+          pdfPreview?.type === "coils-monthly" ? activeReportMonth : undefined
         }
         onChangeMonth={
-          pdfPreview?.type === 'coils-monthly'
+          pdfPreview?.type === "coils-monthly"
             ? (nextMonth) => {
                 setReportMonth(nextMonth);
                 void createCoilsMonthlyPdfPreview(
                   coilRows,
                   nextMonth,
                   availableMonths,
-                  onNotify
+                  onNotify,
                 ).then((nextPreview) => {
                   if (nextPreview) setPdfPreview(nextPreview);
                 });
@@ -859,30 +816,159 @@ export function CoilsPanel({
         onNotify={onNotify}
       />
 
+      {machineDialog && isAdmin && (
+        <dialog
+          ref={machineDialogRef}
+          aria-labelledby="machineDialogTitle"
+          className="confirm-dialog machine-change-dialog"
+          onCancel={(event) => {
+            event.preventDefault();
+            setMachineDialog(null);
+          }}
+          onClose={() => {
+            if (machineDialog) setMachineDialog(null);
+          }}
+        >
+          <h2 id="machineDialogTitle">
+            Máquina {machineDialog.machineNumber} ·{" "}
+            {machineDialog.coil ? "trocar material" : "colocar material"}
+          </h2>
+          {machineDialog.coil && (
+            <p>
+              Em uso:{" "}
+              <strong>
+                {machineDialog.coil.gauge} mm ·{" "}
+                {machineDialog.coil.manufacturer}
+              </strong>
+            </p>
+          )}
+          {machineDialog.coil && (
+            <fieldset className="machine-change-options">
+              <legend>O material atual acabou?</legend>
+              <label>
+                <input
+                  checked={!finishCurrentCoil}
+                  name="finishCurrentCoil"
+                  type="radio"
+                  onChange={() => setFinishCurrentCoil(false)}
+                />
+                Não, vou trocar antes de acabar
+              </label>
+              <label>
+                <input
+                  checked={finishCurrentCoil}
+                  name="finishCurrentCoil"
+                  type="radio"
+                  onChange={() => setFinishCurrentCoil(true)}
+                />
+                Sim, acabou
+              </label>
+            </fieldset>
+          )}
+          <label className="machine-change-label" htmlFor="machineCoilSelect">
+            {machineDialog.coil
+              ? "Material que vai entrar"
+              : "Material para colocar"}
+          </label>
+          <select
+            autoFocus
+            className="machine-assign-select"
+            id="machineCoilSelect"
+            value={selectedCoilId}
+            onChange={(event) => setSelectedCoilId(event.target.value)}
+          >
+            <option value="">Selecione um material cadastrado</option>
+            {unassignedCoils.map((availableCoil) => (
+              <option key={availableCoil.id} value={String(availableCoil.id)}>
+                {availableCoil.gauge} mm · {availableCoil.manufacturer}
+                {availableCoil.invoice_number
+                  ? ` · NF ${availableCoil.invoice_number}`
+                  : ""}
+              </option>
+            ))}
+          </select>
+          {!unassignedCoils.length && (
+            <p className="machine-change-note">
+              Não há outro material sem máquina atribuída.
+            </p>
+          )}
+          <div className="confirm-actions">
+            <button
+              className="btn secondary"
+              type="button"
+              onClick={() => setMachineDialog(null)}
+            >
+              Cancelar
+            </button>
+            <button
+              className="btn primary"
+              disabled={!selectedCoilId}
+              type="button"
+              onClick={() => {
+                const nextCoil = unassignedCoils.find(
+                  (item) => String(item.id) === selectedCoilId,
+                );
+                if (!nextCoil || !machineDialog) return;
+                void (async () => {
+                  const currentCoil = machineDialog.coil;
+                  if (currentCoil) {
+                    const currentOk = finishCurrentCoil
+                      ? await onUpdateCoil(currentCoil.id, {
+                          is_finalized: true,
+                          finished_on: todayStr,
+                        })
+                      : await onUpdateCoil(currentCoil.id, {
+                          machine_number: null,
+                        });
+                    if (!currentOk) return;
+                  }
+                  const nextOk = await onUpdateCoil(nextCoil.id, {
+                    machine_number: machineDialog.machineNumber,
+                    installed_on: todayStr,
+                    is_finalized: false,
+                    finished_on: null,
+                  });
+                  if (!nextOk) {
+                    onNotify(
+                      currentCoil
+                        ? finishCurrentCoil
+                          ? "O material atual foi finalizado, mas não foi possível colocar o próximo."
+                          : "O material anterior foi liberado, mas não foi possível colocar o próximo."
+                        : "Não foi possível colocar o material na máquina.",
+                    );
+                    return;
+                  }
+                  onNotify(
+                    `Material colocado na máquina ${machineDialog.machineNumber}`,
+                  );
+                  setMachineDialog(null);
+                  setSelectedCoilId("");
+                  setFinishCurrentCoil(false);
+                })();
+              }}
+            >
+              Confirmar troca
+            </button>
+          </div>
+        </dialog>
+      )}
+
       <ConfirmDialog
         acceptLabel={
-          pendingAction?.type === 'edit'
-            ? 'Sim, salvar'
-            : pendingAction?.type === 'assign'
-              ? 'Sim, colocar'
-              : 'Sim, acabou'
+          pendingAction?.type === "edit" ? "Sim, salvar" : "Sim, acabou"
         }
         message={
-          pendingAction?.type === 'assign'
-            ? `Confirma colocar a bobina ${pendingAction.coil.gauge} mm ${pendingAction.coil.manufacturer} na máquina ${pendingAction.machineNumber}? A data de instalação será hoje.`
-            : pendingAction?.type === 'edit'
-              ? `Confirma a edição? Máquina ${pendingAction.payload.machine_number}, bobina ${pendingAction.payload.gauge} mm, ${pendingAction.payload.manufacturer}, NF ${pendingAction.payload.invoice_number}, colocada em ${fmtDate(pendingAction.payload.installed_on || '')}, ${pendingAction.payload.is_finalized ? `finalizada em ${fmtDate(pendingAction.payload.finished_on || '')}` : 'em uso'}.`
-              : pendingAction?.type === 'finish'
-                ? `Confirma que a bobina da máquina ${pendingAction.coil.machine_number || '—'} acabou? A data de hoje será registrada.`
-                : ''
+          pendingAction?.type === "edit"
+            ? `Confirma a edição? Máquina ${pendingAction.payload.machine_number}, bobina ${pendingAction.payload.gauge} mm, ${pendingAction.payload.manufacturer}, NF ${pendingAction.payload.invoice_number}, colocada em ${fmtDate(pendingAction.payload.installed_on || "")}, ${pendingAction.payload.is_finalized ? `finalizada em ${fmtDate(pendingAction.payload.finished_on || "")}` : "em uso"}.`
+            : pendingAction?.type === "finish"
+              ? `Confirma que a bobina da máquina ${pendingAction.coil.machine_number || "—"} acabou? A data de hoje será registrada.`
+              : ""
         }
         open={!!pendingAction}
         title={
-          pendingAction?.type === 'edit'
-            ? 'Confirmar edição'
-            : pendingAction?.type === 'assign'
-              ? 'Confirmar material na máquina'
-              : 'Confirmar encerramento'
+          pendingAction?.type === "edit"
+            ? "Confirmar edição"
+            : "Confirmar encerramento"
         }
         onCancel={() => setPendingAction(null)}
         onConfirm={() => void confirmPendingAction()}
