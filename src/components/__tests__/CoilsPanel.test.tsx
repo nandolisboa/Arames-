@@ -83,6 +83,14 @@ describe('CoilsPanel', () => {
     expect(screen.getByLabelText('Sim, acabou')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
 
+    // The dated list stays hidden until the user chooses to view it.
+    expect(screen.queryByRole('button', { name: /15\/11\/2026/ })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Ver lista por data' }));
+    expect(screen.getByRole('button', { name: /15\/11\/2026/ })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Ocultar lista por data' }));
+    expect(screen.queryByRole('button', { name: /15\/11\/2026/ })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Ver lista por data' }));
+
     // Filter to active ("Em uso")
     const filterGroup = screen.getByRole('group', {
       name: 'Filtrar bobinas por status',
