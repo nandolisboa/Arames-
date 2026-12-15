@@ -156,7 +156,9 @@ export function CoilsPanel({
       return {
         machineNumber,
         coil: activeCoil ?? null,
-        isActive: status?.is_active === true,
+        // Do not label an unknown/missing shared status as stopped. The admin
+        // controls remain disabled until all five seeded rows are present.
+        isActive: status?.is_active !== false,
       };
     });
   }, [coilRows, machineStatuses]);
