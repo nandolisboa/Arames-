@@ -119,6 +119,7 @@ export function CoilsPanel({
   >('active');
   const [reportMonth, setReportMonth] = useState<string>(() => currentMonth);
   const [page, setPage] = useState(0);
+  const [showDateList, setShowDateList] = useState(false);
   const [expandedDays, setExpandedDays] = useState<Record<string, boolean>>({});
   const [searchExpandedDays, setSearchExpandedDays] = useState<Record<string, boolean>>(
     {}
@@ -560,6 +561,20 @@ export function CoilsPanel({
           </select>
         </div>
 
+        {coilsLoaded && !coilsLoading && !coilsError && coilRows.length > 0 && (
+          <div className="coil-date-list-toggle-wrap">
+            <button
+              aria-controls="coilsRecords"
+              aria-expanded={showDateList}
+              className="btn secondary small coil-date-list-toggle"
+              type="button"
+              onClick={() => setShowDateList((visible) => !visible)}
+            >
+              {showDateList ? 'Ocultar lista por data' : 'Ver lista por data'}
+            </button>
+          </div>
+        )}
+
         {coilsLoading ? (
           <div className="empty" id="coilsRecords">
             Carregando bobinas…
@@ -576,7 +591,7 @@ export function CoilsPanel({
           <div className="empty" id="coilsRecords">
             Nenhuma bobina encontrada para essa busca.
           </div>
-        ) : (
+        ) : showDateList ? (
           <div className="groups" id="coilsRecords">
             {shownDayGroups.map((group) => {
               const dateLabel =
