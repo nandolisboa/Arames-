@@ -3264,3 +3264,23 @@ select.coil-month-filter {
     font-size: 13px;
   }
 }
+
+/* Keep machine labels readable on narrow phone cards. */
+@media (max-width: 520px) {
+  .machine-status-head {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 3px;
+  }
+
+  .machine-status-title,
+  .machine-status-state {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .machine-status-state {
+    line-height: 1.25;
+  }
+}
