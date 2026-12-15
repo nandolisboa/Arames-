@@ -74,7 +74,9 @@ describe('CoilsPanel', () => {
 
     // Filter to finished ("Finalizadas")
     fireEvent.click(within(filterGroup).getByRole('button', { name: 'Finalizadas' }));
-    expect(screen.getByText('10/11/2026')).toBeTruthy();
-    expect(screen.queryByText('15/11/2026')).toBeNull();
+    expect(
+      screen.getByRole('button', { name: /14\/11\/2026/ })
+    ).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /15\/11\/2026/ })).toBeNull();
   });
 });

@@ -2954,6 +2954,35 @@ select.coil-month-filter {
   color: var(--muted);
 }
 
+.machine-status-action {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.machine-assign-controls {
+  display: grid;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.machine-assign-select {
+  width: 100%;
+  min-width: 0;
+  padding: 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+}
+
+.machine-assign-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 @media (max-width: 1023px) {
   .machine-status-grid {
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));

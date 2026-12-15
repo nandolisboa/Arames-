@@ -90,9 +90,12 @@ export function CoilsPanel({
   const [editRequest, setEditRequest] = useState<EditCoilRequest | null>(null);
   const [pendingAction, setPendingAction] = useState<
     | { type: 'finish'; coil: CoilRow }
+    | { type: 'assign'; coil: CoilRow; machineNumber: number }
     | { type: 'edit'; coil: CoilRow; payload: CoilUpdatePayload }
     | null
   >(null);
+  const [selectingMachine, setSelectingMachine] = useState<number | null>(null);
+  const [selectedCoilId, setSelectedCoilId] = useState('');
   const [coilSearch, setCoilSearch] = useState('');
   const [coilMonthFilter, setCoilMonthFilter] = useState<string>('all');
   const [coilStatusFilter, setCoilStatusFilter] = useState<
@@ -134,6 +137,13 @@ export function CoilsPanel({
       return { machineNumber, coil: activeCoil ?? null };
     });
   }, [coilRows]);
+  const unassignedCoils = useMemo(
+    () =>
+      coilRows.filter(
+        (coil) => coil.is_finalized === false && coil.machine_number == null
+      ),
+    [coilRows]
+  );
 
   const availableMonths = useMemo(() => {
     const months = new Set<string>([currentMonth]);
@@ -219,6 +229,20 @@ export function CoilsPanel({
         finished_on: todayStr,
       });
       if (ok) onNotify('Bobina marcada como finalizada');
+      return;
+    }
+    if (action.type === 'assign') {
+      const ok = await onUpdateCoil(action.coil.id, {
+        machine_number: action.machineNumber,
+        installed_on: todayStr,
+        is_finalized: false,
+        finished_on: null,
+      });
+      if (ok) {
+        onNotify(`Bobina colocada na máquina ${action.machineNumber}`);
+        setSelectingMachine(null);
+        setSelectedCoilId('');
+      }
       return;
     }
     const ok = await onUpdateCoil(action.coil.id, action.payload);
@@ -425,16 +449,89 @@ export function CoilsPanel({
                   </span>
                 </div>
                 {coil ? (
-                  <div className="machine-status-body">
-                    <strong className={gaugeTextClass(coil.gauge)}>
-                      {coil.gauge} mm
-                    </strong>
-                    <span className="machine-status-maker" title={coil.manufacturer}>
-                      {coil.manufacturer}
-                    </span>
-                  </div>
+                  <>
+                    <div className="machine-status-body">
+                      <strong className={gaugeTextClass(coil.gauge)}>
+                        {coil.gauge} mm
+                      </strong>
+                      <span className="machine-status-maker" title={coil.manufacturer}>
+                        {coil.manufacturer}
+                      </span>
+                    </div>
+                    {isAdmin && (
+                      <button
+                        className="btn secondary small machine-status-action"
+                        type="button"
+                        onClick={() => requestFinish(coil)}
+                      >
+                        Confirmar que acabou
+                      </button>
+                    )}
+                  </>
                 ) : (
-                  <div className="machine-status-empty">Sem bobina em uso</div>
+                  <>
+                    <div className="machine-status-empty">Sem bobina em uso</div>
+                    {isAdmin && (
+                      selectingMachine === machineNumber ? (
+                        <div className="machine-assign-controls">
+                          <select
+                            aria-label={`Material para máquina ${machineNumber}`}
+                            className="machine-assign-select"
+                            value={selectedCoilId}
+                            onChange={(event) => setSelectedCoilId(event.target.value)}
+                          >
+                            <option value="">Selecione um material cadastrado</option>
+                            {unassignedCoils.map((availableCoil) => (
+                              <option key={availableCoil.id} value={String(availableCoil.id)}>
+                                {availableCoil.gauge} mm · {availableCoil.manufacturer}
+                                {availableCoil.invoice_number ? ` · NF ${availableCoil.invoice_number}` : ''}
+                              </option>
+                            ))}
+                          </select>
+                          <div className="machine-assign-buttons">
+                            <button
+                              className="btn secondary small"
+                              type="button"
+                              onClick={() => {
+                                setSelectingMachine(null);
+                                setSelectedCoilId('');
+                              }}
+                            >
+                              Cancelar
+                            </button>
+                            <button
+                              className="btn primary small"
+                              disabled={!selectedCoilId}
+                              type="button"
+                              onClick={() => {
+                                const selectedCoil = unassignedCoils.find(
+                                  (item) => String(item.id) === selectedCoilId
+                                );
+                                if (selectedCoil) {
+                                  setPendingAction({
+                                    type: 'assign',
+                                    coil: selectedCoil,
+                                    machineNumber,
+                                  });
+                                }
+                              }}
+                            >
+                              Colocar na máquina
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <button
+                          className="btn secondary small machine-status-action"
+                          disabled={!unassignedCoils.length}
+                          type="button"
+                          onClick={() => setSelectingMachine(machineNumber)}
+                        >
+                          {unassignedCoils.length ? 'Selecionar material' : 'Nenhum material disponível'}
+                        </button>
+                      )
+                    )}
+                  </>
                 )}
               </div>
             ))}
@@ -757,9 +854,17 @@ export function CoilsPanel({
       />
 
       <ConfirmDialog
-        acceptLabel={pendingAction?.type === 'edit' ? 'Sim, salvar' : 'Sim, acabou'}
-        message={
+        acceptLabel={
           pendingAction?.type === 'edit'
+            ? 'Sim, salvar'
+            : pendingAction?.type === 'assign'
+              ? 'Sim, colocar'
+              : 'Sim, acabou'
+        }
+        message={
+          pendingAction?.type === 'assign'
+            ? `Confirma colocar a bobina ${pendingAction.coil.gauge} mm ${pendingAction.coil.manufacturer} na máquina ${pendingAction.machineNumber}? A data de instalação será hoje.`
+            : pendingAction?.type === 'edit'
             ? `Confirma a edição? Máquina ${pendingAction.payload.machine_number}, bobina ${pendingAction.payload.gauge} mm, ${pendingAction.payload.manufacturer}, NF ${pendingAction.payload.invoice_number}, colocada em ${fmtDate(pendingAction.payload.installed_on || '')}, ${pendingAction.payload.is_finalized ? `finalizada em ${fmtDate(pendingAction.payload.finished_on || '')}` : 'em uso'}.`
             : pendingAction?.type === 'finish'
               ? `Confirma que a bobina da máquina ${pendingAction.coil.machine_number || '—'} acabou? A data de hoje será registrada.`
@@ -767,7 +872,11 @@ export function CoilsPanel({
         }
         open={!!pendingAction}
         title={
-          pendingAction?.type === 'edit' ? 'Confirmar edição' : 'Confirmar encerramento'
+          pendingAction?.type === 'edit'
+            ? 'Confirmar edição'
+            : pendingAction?.type === 'assign'
+              ? 'Confirmar material na máquina'
+              : 'Confirmar encerramento'
         }
         onCancel={() => setPendingAction(null)}
         onConfirm={() => void confirmPendingAction()}
