@@ -897,6 +897,9 @@ export function CoilsPanel({
                           machine_number: null,
                         });
                     if (!currentOk) return;
+                    setMachineDialog((previous) =>
+                      previous ? { ...previous, coil: null } : previous
+                    );
                   }
                   const nextOk = await onUpdateCoil(nextCoil.id, {
                     machine_number: machineDialog.machineNumber,
