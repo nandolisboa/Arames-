@@ -144,8 +144,13 @@ export function CoilsPanel({
   useEffect(() => {
     const dialog = machineDialogRef.current;
     if (!dialog) return;
-    if (machineDialog && !dialog.open) dialog.showModal();
-    else if (!machineDialog && dialog.open) dialog.close();
+    if (machineDialog && !dialog.open) {
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+    } else if (!machineDialog && dialog.open) {
+      if (typeof dialog.close === 'function') dialog.close();
+      else dialog.removeAttribute('open');
+    }
   }, [machineDialog]);
 
   const unassignedCoils = useMemo(
