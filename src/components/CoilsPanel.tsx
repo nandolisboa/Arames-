@@ -38,6 +38,10 @@ interface CoilsPanelProps {
   onNotify: (msg: string) => void;
 }
 
+function coilListDate(c: CoilRow): string {
+  return c.is_finalized && c.finished_on ? c.finished_on : coilReferenceDate(c);
+}
+
 function formatMobileCoilWeight(c: CoilRow): ReactNode {
   if (
     c.weight_source === 'AMBOS' &&
@@ -134,7 +138,7 @@ export function CoilsPanel({
   const availableMonths = useMemo(() => {
     const months = new Set<string>([currentMonth]);
     for (const c of coilRows) {
-      const ym = coilReferenceDate(c).slice(0, 7);
+      const ym = coilListDate(c).slice(0, 7);
       if (/^\d{4}-\d{2}$/.test(ym)) months.add(ym);
     }
     return Array.from(months).sort((a, b) => b.localeCompare(a));
@@ -148,7 +152,7 @@ export function CoilsPanel({
     const byMonth =
       coilMonthFilter === 'all'
         ? coilRows
-        : coilRows.filter((c) => coilReferenceDate(c).slice(0, 7) === coilMonthFilter);
+        : coilRows.filter((c) => coilListDate(c).slice(0, 7) === coilMonthFilter);
     const byStatus =
       coilStatusFilter === 'active'
         ? byMonth.filter((c) => c.is_finalized === false)
@@ -161,7 +165,7 @@ export function CoilsPanel({
   const dayGroups = useMemo(() => {
     const map = new Map<string, CoilRow[]>();
     for (const c of filteredCoils) {
-      const day = coilReferenceDate(c) || 'Sem data';
+      const day = coilListDate(c) || 'Sem data';
       const list = map.get(day);
       if (list) list.push(c);
       else map.set(day, [c]);
