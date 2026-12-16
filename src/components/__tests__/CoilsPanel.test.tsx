@@ -79,6 +79,16 @@ describe('CoilsPanel', () => {
     expect(
       screen.getByRole('heading', { name: /Máquina 1 · trocar material/ })
     ).toBeTruthy();
+    expect(
+      screen.queryByRole('combobox', { name: /Material que vai entrar/ })
+    ).toBeNull();
+    fireEvent.click(
+      screen.getByRole('button', { name: /Selecione um material cadastrado/ })
+    );
+    expect(
+      screen.getByRole('listbox', { name: 'Material que vai entrar' })
+    ).toBeTruthy();
+    expect(screen.getByText('Não há material livre cadastrado.')).toBeTruthy();
     expect(screen.getByText('Não, vou trocar antes de acabar')).toBeTruthy();
     expect(screen.getByLabelText('Sim, acabou')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
