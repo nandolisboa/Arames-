@@ -3445,3 +3445,13 @@ select.coil-month-filter {
 .machine-material-empty {
   padding: 10px;
 }
+
+/* Keep native date/calendar controls aligned with Arames light/dark theme. */
+input[type='date'] {
+  color-scheme: light;
+  accent-color: var(--accent);
+}
+
+:root.dark input[type='date'] {
+  color-scheme: dark;
+}
