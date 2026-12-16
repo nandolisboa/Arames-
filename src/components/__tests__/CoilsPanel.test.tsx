@@ -94,11 +94,13 @@ describe('CoilsPanel', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
 
     // The dated list stays hidden until the user chooses to view it.
-    expect(screen.queryByRole('button', { name: /15\/11\/2026/ })).toBeNull();
+    expect(document.querySelector('.operator-toggle')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Ver lista por data' }));
-    expect(screen.getByRole('button', { name: /15\/11\/2026/ })).toBeTruthy();
+    expect(document.querySelector('.operator-toggle')?.textContent).toContain(
+      '15/11/2026'
+    );
     fireEvent.click(screen.getByRole('button', { name: 'Ocultar lista por data' }));
-    expect(screen.queryByRole('button', { name: /15\/11\/2026/ })).toBeNull();
+    expect(document.querySelector('.operator-toggle')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Ver lista por data' }));
 
     // Filter to active ("Em uso")
@@ -106,12 +108,20 @@ describe('CoilsPanel', () => {
       name: 'Filtrar bobinas por status',
     });
     fireEvent.click(within(filterGroup).getByRole('button', { name: 'Em uso' }));
-    expect(screen.getByText('15/11/2026')).toBeTruthy();
-    expect(screen.queryByText('10/11/2026')).toBeNull();
+    expect(document.querySelector('.operator-toggle')?.textContent).toContain(
+      '15/11/2026'
+    );
+    expect(document.querySelector('.operator-toggle')?.textContent).not.toContain(
+      '10/11/2026'
+    );
 
     // Filter to finished ("Finalizadas")
     fireEvent.click(within(filterGroup).getByRole('button', { name: 'Finalizadas' }));
-    expect(screen.getByRole('button', { name: /14\/11\/2026/ })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /15\/11\/2026/ })).toBeNull();
+    expect(document.querySelector('.operator-toggle')?.textContent).toContain(
+      '14/11/2026'
+    );
+    expect(document.querySelector('.operator-toggle')?.textContent).not.toContain(
+      '15/11/2026'
+    );
   });
 });
