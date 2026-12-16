@@ -19,6 +19,7 @@ import {
   validateProductionForm,
   type ProductionFieldId,
 } from '../lib/validation';
+import { CalendarPicker } from './CalendarPicker';
 import type {
   AppProfile,
   GaugeType,
@@ -114,7 +115,7 @@ export function ProductionForm({
 
   const [confirmModalOpen, setConfirmModalOpen] = useState(false);
 
-  const dateRef = useRef<HTMLInputElement>(null);
+  const dateRef = useRef<HTMLButtonElement>(null);
   const operatorRef = useRef<HTMLButtonElement>(null);
   const kindRef = useRef<HTMLButtonElement>(null);
   const beforeSpecialKindRef = useRef<{
@@ -413,22 +414,19 @@ export function ProductionForm({
               data-label="Data"
               data-error={fieldErrors.date || undefined}
             >
-              <input
-                ref={dateRef}
-                aria-invalid={fieldErrors.date ? 'true' : undefined}
-                aria-label="Data"
-                aria-required="true"
+              <CalendarPicker
+                buttonRef={dateRef}
+                invalid={!!fieldErrors.date}
                 id="date"
-                required
-                type="date"
+                label="Data"
                 value={effectiveDate}
                 onBlur={() => {
                   if (effectiveDate) checkField('date');
                 }}
-                onChange={(e) => {
-                  setDate(e.target.value);
+                onChange={(value) => {
+                  setDate(value);
                   setDateTouched(true);
-                  checkField('date', { date: e.target.value });
+                  checkField('date', { date: value });
                 }}
                 onKeyDown={(e) => handleFieldEnter('date', e)}
               />
