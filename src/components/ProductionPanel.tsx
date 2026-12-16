@@ -531,6 +531,9 @@ export function ProductionPanel({
             ))}
           </div>
           <div className="production-day-picker">
+            <label className="field-label" htmlFor="productionDayPicker">
+              Ver produção do dia
+            </label>
             <CalendarPicker
               id="productionDayPicker"
               label="Ver produção do dia"
@@ -547,7 +550,13 @@ export function ProductionPanel({
             {selectedDay && (
               <div className="production-day-summary" aria-live="polite">
                 <strong>Produção de {selectedDayLabel}</strong>
-                <span>{selectedDayTotal.toLocaleString('pt-BR')} peças no total</span>
+                <span>
+                  {selectedDay.slice(0, 7) !== currentMonth && historyLoading
+                    ? 'Carregando produção…'
+                    : selectedDay.slice(0, 7) !== currentMonth && historyLoadError
+                      ? 'Histórico indisponível'
+                      : `${selectedDayTotal.toLocaleString('pt-BR')} peças no total`}
+                </span>
                 <button
                   className="btn secondary small"
                   type="button"
