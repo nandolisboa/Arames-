@@ -110,6 +110,7 @@ export function CoilsPanel({
     coil: CoilRow | null;
   } | null>(null);
   const [selectedCoilId, setSelectedCoilId] = useState('');
+  const [materialOptionsOpen, setMaterialOptionsOpen] = useState(false);
   const [finishCurrentCoil, setFinishCurrentCoil] = useState(false);
   const machineDialogRef = useRef<HTMLDialogElement>(null);
   const [coilSearch, setCoilSearch] = useState('');
@@ -470,6 +471,7 @@ export function CoilsPanel({
                 type="button"
                 onClick={() => {
                   setSelectedCoilId('');
+                  setMaterialOptionsOpen(false);
                   setFinishCurrentCoil(false);
                   setMachineDialog({ machineNumber, coil });
                 }}
@@ -905,26 +907,65 @@ export function CoilsPanel({
               </label>
             </fieldset>
           )}
-          <label className="machine-change-label" htmlFor="machineCoilSelect">
+          <span className="machine-change-label" id="machineCoilSelectLabel">
             {machineDialog.coil ? 'Material que vai entrar' : 'Material para colocar'}
-          </label>
-          <select
-            autoFocus
-            className="machine-assign-select"
-            id="machineCoilSelect"
-            value={selectedCoilId}
-            onChange={(event) => setSelectedCoilId(event.target.value)}
-          >
-            <option value="">Selecione um material cadastrado</option>
-            {unassignedCoils.map((availableCoil) => (
-              <option key={availableCoil.id} value={String(availableCoil.id)}>
-                {availableCoil.gauge} mm · {availableCoil.manufacturer}
-                {availableCoil.invoice_number
-                  ? ` · NF ${availableCoil.invoice_number}`
-                  : ''}
-              </option>
-            ))}
-          </select>
+          </span>
+          <div className="machine-material-picker">
+            <button
+              aria-controls="machineCoilOptions"
+              aria-expanded={materialOptionsOpen}
+              aria-labelledby="machineCoilSelectLabel machineCoilSelectedLabel"
+              className="machine-assign-select machine-material-picker-trigger"
+              id="machineCoilSelect"
+              type="button"
+              onClick={() => setMaterialOptionsOpen((open) => !open)}
+            >
+              <span id="machineCoilSelectedLabel">
+                {unassignedCoils.find((coil) => String(coil.id) === selectedCoilId)
+                  ? `${unassignedCoils.find((coil) => String(coil.id) === selectedCoilId)?.gauge} mm · ${unassignedCoils.find((coil) => String(coil.id) === selectedCoilId)?.manufacturer}`
+                  : 'Selecione um material cadastrado'}
+              </span>
+              <span aria-hidden="true" className="machine-material-chevron">
+                {materialOptionsOpen ? '▴' : '▾'}
+              </span>
+            </button>
+            {materialOptionsOpen && (
+              <div
+                className="machine-material-options"
+                id="machineCoilOptions"
+                role="listbox"
+                aria-labelledby="machineCoilSelectLabel"
+              >
+                {unassignedCoils.map((availableCoil) => {
+                  const optionId = String(availableCoil.id);
+                  const label = `${availableCoil.gauge} mm · ${availableCoil.manufacturer}${availableCoil.invoice_number ? ` · NF ${availableCoil.invoice_number}` : ''}`;
+                  return (
+                    <button
+                      key={availableCoil.id}
+                      aria-selected={selectedCoilId === optionId}
+                      className="machine-material-option"
+                      role="option"
+                      type="button"
+                      onClick={() => {
+                        setSelectedCoilId(optionId);
+                        setMaterialOptionsOpen(false);
+                      }}
+                    >
+                      <span>{label}</span>
+                      <span aria-hidden="true" className="machine-material-option-mark">
+                        {selectedCoilId === optionId ? '✓' : ''}
+                      </span>
+                    </button>
+                  );
+                })}
+                {!unassignedCoils.length && (
+                  <p className="machine-change-note machine-material-empty">
+                    Não há material livre cadastrado.
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
           {!unassignedCoils.length && (
             <p className="machine-change-note">
               Não há outro material sem máquina atribuída.
