@@ -353,6 +353,11 @@ export default function App() {
             onRetryLoad={() => {
               void loadCurrentRows().catch(() => undefined);
             }}
+            onLoadHistory={() => {
+              void loadHistoryRows(true);
+            }}
+            historyLoading={loadingHistoryRows}
+            historyLoadError={historyLoadError}
             onSaveProduction={handleSaveProduction}
           />
         </div>
