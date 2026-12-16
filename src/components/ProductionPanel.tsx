@@ -27,6 +27,7 @@ import { PdfPreviewDialog } from './PdfPreviewDialog';
 import { ProductionForm, type EditProductionRequest } from './ProductionForm';
 import { ProductionRecordsList } from './ProductionRecordsList';
 import { ProductionSummaryDialog } from './ProductionSummaryDialog';
+import { CalendarPicker } from './CalendarPicker';
 
 interface ProductionPanelProps {
   visible: boolean;
@@ -39,6 +40,9 @@ interface ProductionPanelProps {
   loadingRows: boolean;
   loadError: string;
   onRetryLoad: () => void;
+  onLoadHistory: () => void;
+  historyLoading: boolean;
+  historyLoadError: string;
   allRows: ProductionRow[];
   onlineOperators: Set<string>;
   onSaveProduction: (
@@ -64,6 +68,9 @@ export function ProductionPanel({
   loadingRows,
   loadError,
   onRetryLoad,
+  onLoadHistory,
+  historyLoading,
+  historyLoadError,
   allRows,
   onlineOperators,
   onSaveProduction,
@@ -77,6 +84,7 @@ export function ProductionPanel({
   );
 
   const [dateFilter, setDateFilter] = useState<DateFilter>('month');
+  const [selectedDay, setSelectedDay] = useState('');
   const [productionSearch, setProductionSearch] = useState('');
   const [pages, setPages] = useState<Record<string, number>>({});
   const [expandedOperators, setExpandedOperators] = useState<Record<string, boolean>>(
@@ -141,11 +149,23 @@ export function ProductionPanel({
     activeGoalTarget > 0 ? Math.round((totalMonthPieces / activeGoalTarget) * 100) : 0;
 
   const periodRows = useMemo(() => {
+    if (selectedDay) {
+      return allRows.filter((r) => rowDate(r.production_date) === selectedDay);
+    }
     if (dateFilter === 'today') {
       return currentMonthRows.filter((r) => rowDate(r.production_date) === todayStr);
     }
     return currentMonthRows;
-  }, [currentMonthRows, dateFilter, todayStr]);
+  }, [allRows, currentMonthRows, dateFilter, selectedDay, todayStr]);
+
+  const selectedDayTotal = useMemo(
+    () => periodRows.reduce((sum, row) => sum + (Number(row.total_pieces) || 0), 0),
+    [periodRows]
+  );
+
+  const selectedDayLabel = selectedDay
+    ? selectedDay.split('-').reverse().join('/')
+    : '';
 
   const filteredRows = useMemo(
     () => filterProductionRowsBySearch(periodRows, productionSearch),
@@ -153,12 +173,14 @@ export function ProductionPanel({
   );
 
   const activeFilterNote = useMemo(() => {
-    const parts: string[] = [`Mês: ${currentMonthLabel}`];
-    if (dateFilter === 'today') parts.push('Período: Hoje');
+    const parts: string[] = [
+      selectedDay ? `Data: ${selectedDayLabel}` : `Mês: ${currentMonthLabel}`,
+    ];
+    if (!selectedDay && dateFilter === 'today') parts.push('Período: Hoje');
     const trimmedSearch = productionSearch.trim();
     if (trimmedSearch) parts.push(`Busca: "${trimmedSearch}"`);
     return parts.join(' • ');
-  }, [currentMonthLabel, dateFilter, productionSearch]);
+  }, [currentMonthLabel, dateFilter, productionSearch, selectedDay, selectedDayLabel]);
 
   const productionPdfOptions = useMemo(
     () => ({
@@ -194,7 +216,8 @@ export function ProductionPanel({
       : [];
   const isSingleOperator = !readAll && opsToRender.length === 1;
 
-  const hasActiveFilter = dateFilter !== 'month' || productionSearch.trim().length > 0;
+  const hasActiveFilter =
+    !!selectedDay || dateFilter !== 'month' || productionSearch.trim().length > 0;
 
   return (
     <section
@@ -498,6 +521,7 @@ export function ProductionPanel({
                 type="button"
                 onClick={() => {
                   setDateFilter(opt.value);
+                  setSelectedDay('');
                   setPages({});
                   setSearchExpandedOperators({});
                 }}
@@ -505,6 +529,38 @@ export function ProductionPanel({
                 {opt.label}
               </button>
             ))}
+          </div>
+          <div className="production-day-picker">
+            <CalendarPicker
+              id="productionDayPicker"
+              label="Ver produção do dia"
+              max={todayStr}
+              value={selectedDay}
+              onChange={(date) => {
+                setSelectedDay(date);
+                setDateFilter('month');
+                setPages({});
+                setSearchExpandedOperators({});
+                if (date.slice(0, 7) !== currentMonth) onLoadHistory();
+              }}
+            />
+            {selectedDay && (
+              <div className="production-day-summary" aria-live="polite">
+                <strong>Produção de {selectedDayLabel}</strong>
+                <span>{selectedDayTotal.toLocaleString('pt-BR')} peças no total</span>
+                <button
+                  className="btn secondary small"
+                  type="button"
+                  onClick={() => {
+                    setSelectedDay('');
+                    setPages({});
+                    setSearchExpandedOperators({});
+                  }}
+                >
+                  Limpar data
+                </button>
+              </div>
+            )}
           </div>
         </div>
 
@@ -522,7 +578,26 @@ export function ProductionPanel({
                 Tentar novamente
               </button>
             </div>
-          ) : !currentMonthRows.length ? (
+          ) : selectedDay &&
+            selectedDay.slice(0, 7) !== currentMonth &&
+            historyLoadError ? (
+            <div className="empty load-error" role="alert">
+              <p>
+                Não foi possível carregar o histórico dessa data: {historyLoadError}
+              </p>
+              <button
+                className="btn secondary small"
+                type="button"
+                onClick={onLoadHistory}
+              >
+                Tentar novamente
+              </button>
+            </div>
+          ) : selectedDay &&
+            selectedDay.slice(0, 7) !== currentMonth &&
+            historyLoading ? (
+            <div className="empty">Carregando produção de {selectedDayLabel}…</div>
+          ) : !selectedDay && !currentMonthRows.length ? (
             <div className="empty">
               Nenhuma produção registrada em {currentMonthLabel}.
               {allRows.length > 0 && (
@@ -534,7 +609,9 @@ export function ProductionPanel({
             </div>
           ) : !filteredRows.length ? (
             <div className="empty">
-              Nenhuma produção encontrada para os filtros selecionados.
+              {selectedDay
+                ? `Nenhuma produção registrada em ${selectedDayLabel}.`
+                : 'Nenhuma produção encontrada para os filtros selecionados.'}
             </div>
           ) : (
             opsToRender.map((op) => {
