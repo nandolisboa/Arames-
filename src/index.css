@@ -3591,7 +3591,6 @@ select.coil-month-filter {
   }
 }
 
-
 .production-day-picker {
   display: grid;
   grid-template-columns: minmax(190px, 240px) minmax(0, 1fr);
@@ -3608,7 +3607,12 @@ select.coil-month-filter {
   color: var(--muted);
   font-size: 12px;
 }
-.production-day-summary strong { color: var(--ink); }
+.production-day-summary strong {
+  color: var(--ink);
+}
 @media (max-width: 520px) {
-  .production-day-picker { grid-template-columns: minmax(0, 1fr); width: 100%; }
+  .production-day-picker {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
 }
