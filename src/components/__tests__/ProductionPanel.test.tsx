@@ -94,9 +94,9 @@ describe('ProductionPanel', () => {
     expect(lastRepeatBtn).toBeDefined();
     if (lastRepeatBtn) fireEvent.click(lastRepeatBtn);
 
-    expect((screen.getByLabelText('Data') as HTMLInputElement).value).toBe(
-      '2026-11-15'
-    );
+    expect(
+      screen.getByRole('button', { name: 'Data: 15/11/2026. Abrir calendário' })
+    ).toBeTruthy();
     expect((screen.getByLabelText('ESTRIBO') as HTMLInputElement).value).toBe('15x25');
     expect(
       (screen.getByLabelText('QUANTIDADE DE ESTRIBOS') as HTMLInputElement).value
