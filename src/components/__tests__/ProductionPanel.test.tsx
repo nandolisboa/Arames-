@@ -49,6 +49,9 @@ describe('ProductionPanel', () => {
         onDeleteProduction={vi.fn(async () => {})}
         onNotify={vi.fn()}
         onRetryLoad={vi.fn()}
+        onLoadHistory={vi.fn()}
+        historyLoading={false}
+        historyLoadError=""
         onSaveProduction={vi.fn(async () => ({ ok: true }))}
       />
     );
@@ -65,6 +68,43 @@ describe('ProductionPanel', () => {
 
     const toggle = screen.getByRole('button', { name: /Fernando/i });
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('shows selected day productions with per-operator and daily totals', () => {
+    const onLoadHistory = vi.fn();
+    render(
+      <ProductionPanel
+        allRows={SAMPLE_ROWS}
+        currentMonth="2026-11"
+        goalTargets={DEFAULT_GOALS}
+        isAdmin={false}
+        loadError=""
+        loadingRows={false}
+        onlineOperators={new Set()}
+        profile={{ display_name: 'Fernando', role: 'operator' }}
+        readAll={false}
+        todayStr="2026-11-15"
+        visible
+        onDeleteProduction={vi.fn(async () => {})}
+        onNotify={vi.fn()}
+        onRetryLoad={vi.fn()}
+        onLoadHistory={onLoadHistory}
+        historyLoading={false}
+        historyLoadError=""
+        onSaveProduction={vi.fn(async () => ({ ok: true }))}
+      />
+    );
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Ver produção do dia: Selecione a data. Abrir calendário',
+      })
+    );
+    fireEvent.click(screen.getByRole('gridcell', { name: '14 novembro 2026' }));
+    expect(screen.getByText('Produção de 14/11/2026')).toBeTruthy();
+    expect(screen.getByText('500 peças no total')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Fernando/i }).textContent).toContain(
+      '500 peças'
+    );
   });
 
   it('prefills form without editing id when clicking Repetir on a record', () => {
@@ -85,6 +125,9 @@ describe('ProductionPanel', () => {
         onDeleteProduction={vi.fn(async () => {})}
         onNotify={onNotify}
         onRetryLoad={vi.fn()}
+        onLoadHistory={vi.fn()}
+        historyLoading={false}
+        historyLoadError=""
         onSaveProduction={vi.fn(async () => ({ ok: true }))}
       />
     );
