@@ -67,7 +67,7 @@ export function CalendarPicker({
 }: CalendarPickerProps) {
   const [open, setOpen] = useState(false);
   const [visibleMonth, setVisibleMonth] = useState(() => {
-    const parsed = parseIso(value);
+    const parsed = parseIso(value) || parseIso(max || '');
     return parsed
       ? new Date(parsed.getFullYear(), parsed.getMonth(), 1)
       : new Date(new Date().getFullYear(), new Date().getMonth(), 1);
