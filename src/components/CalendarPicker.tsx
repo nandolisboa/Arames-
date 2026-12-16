@@ -73,7 +73,6 @@ export function CalendarPicker({
       : new Date(new Date().getFullYear(), new Date().getMonth(), 1);
   });
   const rootRef = useRef<HTMLDivElement>(null);
-  const selected = parseIso(value);
   const minValue = min || '';
   const maxValue = max || '';
 
