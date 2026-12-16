@@ -3446,12 +3446,147 @@ select.coil-month-filter {
   padding: 10px;
 }
 
-/* Keep native date/calendar controls aligned with Arames light/dark theme. */
-input[type='date'] {
-  color-scheme: light;
-  accent-color: var(--accent);
+/* Calendário próprio no tema do Arames, sem seletor nativo do Android. */
+.arames-calendar-picker {
+  position: relative;
+  width: 100%;
+  min-width: 0;
 }
 
-:root.dark input[type='date'] {
-  color-scheme: dark;
+.arames-calendar-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  background: var(--input-bg);
+  color: var(--ink);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.arames-calendar-trigger.is-invalid {
+  border-color: var(--invalid-border);
+  background: var(--invalid-bg);
+}
+
+.arames-calendar-icon {
+  flex: 0 0 19px;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.arames-calendar-popover {
+  position: absolute;
+  z-index: 70;
+  top: calc(100% + 6px);
+  left: 0;
+  width: min(320px, calc(100vw - 48px));
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.2);
+}
+
+.arames-calendar-header {
+  display: grid;
+  grid-template-columns: 38px 1fr 38px;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.arames-calendar-nav {
+  min-height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-size: 23px;
+  line-height: 1;
+}
+
+.arames-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.arames-calendar-weekday,
+.arames-calendar-empty,
+.arames-calendar-day {
+  display: grid;
+  min-width: 0;
+  min-height: 36px;
+  place-items: center;
+}
+
+.arames-calendar-weekday {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.arames-calendar-day {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.arames-calendar-day:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  background: var(--surface-subtle);
+}
+
+.arames-calendar-day.today {
+  border-color: var(--accent);
+}
+
+.arames-calendar-day.selected {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.arames-calendar-day:disabled {
+  color: var(--muted);
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.arames-calendar-trigger:focus-visible,
+.arames-calendar-nav:focus-visible,
+.arames-calendar-day:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .arames-calendar-popover {
+    width: min(320px, calc(100vw - 36px));
+    padding: 10px;
+  }
+
+  .arames-calendar-day,
+  .arames-calendar-weekday,
+  .arames-calendar-empty {
+    min-height: 38px;
+  }
 }
