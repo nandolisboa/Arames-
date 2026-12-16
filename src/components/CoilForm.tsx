@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { CalendarPicker } from './CalendarPicker';
 import {
   GAUGES,
   MESSAGES,
@@ -132,8 +133,8 @@ export function CoilForm({
   const invoiceNumberRef = useRef<HTMLInputElement>(null);
   const invoiceSeriesRef = useRef<HTMLInputElement>(null);
   const machineRef = useRef<HTMLSelectElement>(null);
-  const installedOnRef = useRef<HTMLInputElement>(null);
-  const finishedOnRef = useRef<HTMLInputElement>(null);
+  const installedOnRef = useRef<HTMLButtonElement>(null);
+  const finishedOnRef = useRef<HTMLButtonElement>(null);
 
   const resetForm = (nextToday = todayStr) => {
     setEditingCoil(null);
@@ -491,15 +492,14 @@ export function CoilForm({
           data-error={fieldErrors.installedOn || undefined}
         >
           <label htmlFor="coilInstalledOn">Dia em que foi colocada</label>
-          <input
-            ref={installedOnRef}
-            aria-invalid={fieldErrors.installedOn ? 'true' : undefined}
+          <CalendarPicker
+            buttonRef={installedOnRef}
+            invalid={!!fieldErrors.installedOn}
             id="coilInstalledOn"
+            label="Dia em que foi colocada"
             max={todayStr}
-            type="date"
             value={effectiveInstalledOn}
-            onChange={(e) => {
-              const val = e.target.value;
+            onChange={(val) => {
               setInstalledOn(val);
               setInstalledOnTouched(true);
               checkField('installedOn', { installedOn: val });
@@ -540,16 +540,15 @@ export function CoilForm({
             data-error={fieldErrors.finishedOn || undefined}
           >
             <label htmlFor="coilFinishedOn">Dia em que acabou</label>
-            <input
-              ref={finishedOnRef}
-              aria-invalid={fieldErrors.finishedOn ? 'true' : undefined}
+            <CalendarPicker
+              buttonRef={finishedOnRef}
+              invalid={!!fieldErrors.finishedOn}
               id="coilFinishedOn"
+              label="Dia em que acabou"
               max={todayStr}
               min={effectiveInstalledOn || undefined}
-              type="date"
               value={finishedOn}
-              onChange={(e) => {
-                const val = e.target.value;
+              onChange={(val) => {
                 setFinishedOn(val);
                 checkField('finishedOn', { finishedOn: val });
               }}
