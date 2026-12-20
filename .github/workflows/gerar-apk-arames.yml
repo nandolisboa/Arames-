@@ -1,1 +1,89 @@
-bmFtZTogR2VyYXIgQVBLIGRvIEFyYW1lcyAoQW5kcm9pZCkKCidvbic6CiAgd29ya2Zsb3dfZGlzcGF0Y2g6CiAgcHVzaDoKICAgIGJyYW5jaGVzOiBbbWFpbl0KICAgIHBhdGhzOgogICAgICAtICcuZ2l0aHViL3dvcmtmbG93cy9nZXJhci1hcGstYXJhbWVzLnltbCcKICAgICAgLSAnYXBrLyoqJwoKcGVybWlzc2lvbnM6CiAgY29udGVudHM6IHJlYWQKICBwYWdlczogd3JpdGUKICBpZC10b2tlbjogd3JpdGUKCmNvbmN1cnJlbmN5OgogIGdyb3VwOiBwYWdlcwogIGNhbmNlbC1pbi1wcm9ncmVzczogZmFsc2UKCmpvYnM6CiAgYXBrOgogICAgbmFtZTogTW9udGFyIEFQSyByZWxlYXNlIGFzc2luYWRvCiAgICBydW5zLW9uOiB1YnVudHUtbGF0ZXN0CiAgICB0aW1lb3V0LW1pbnV0ZXM6IDI1CiAgICBzdGVwczoKICAgICAgLSB1c2VzOiBhY3Rpb25zL2NoZWNrb3V0QHY0CiAgICAgIC0gbmFtZTogUHJlcGFyYXIgSmF2YSAxNwogICAgICAgIHVzZXM6IGFjdGlvbnMvc2V0dXAtamF2YUB2NAogICAgICAgIHdpdGg6CiAgICAgICAgICBkaXN0cmlidXRpb246IHRlbXVyaW4KICAgICAgICAgIGphdmEtdmVyc2lvbjogJzE3JwogICAgICAtIG5hbWU6IFByZXBhcmFyIEFuZHJvaWQgU0RLCiAgICAgICAgdXNlczogYW5kcm9pZC1hY3Rpb25zL3NldHVwLWFuZHJvaWRAdjMKICAgICAgLSBuYW1lOiBJbnN0YWxhciBTREsgMzUKICAgICAgICBydW46IHwKICAgICAgICAgIHNka21hbmFnZXIgInBsYXRmb3JtczthbmRyb2lkLTM1IiAiYnVpbGQtdG9vbHM7MzUuMC4wIiAicGxhdGZvcm0tdG9vbHMiCiAgICAgICAgICB5ZXMgfCBzZGttYW5hZ2VyIC0tbGljZW5zZXMgPi9kZXYvbnVsbCB8fCB0cnVlCiAgICAgIC0gbmFtZTogQ29uZmlndXJhciBHcmFkbGUKICAgICAgICB1c2VzOiBncmFkbGUvYWN0aW9ucy9zZXR1cC1ncmFkbGVAdjQKICAgICAgLSBuYW1lOiBHZXJhciBHcmFkbGUgV3JhcHBlcgogICAgICAgIHdvcmtpbmctZGlyZWN0b3J5OiBhcGsKICAgICAgICBydW46IGdyYWRsZSB3cmFwcGVyIC0tZ3JhZGxlLXZlcnNpb24gOC45IC0tZGlzdHJpYnV0aW9uLXR5cGUgYmluCiAgICAgIC0gbmFtZTogTW9udGFyIEFQSyByZWxlYXNlCiAgICAgICAgd29ya2luZy1kaXJlY3Rvcnk6IGFwawogICAgICAgIHJ1bjogfAogICAgICAgICAgY2htb2QgK3ggZ3JhZGxldwogICAgICAgICAgLi9ncmFkbGV3IC0tbm8tZGFlbW9uIDphcHA6YXNzZW1ibGVSZWxlYXNlCiAgICAgICAgICBscyAtbGggYXBwL2J1aWxkL291dHB1dHMvYXBrL3JlbGVhc2UvCiAgICAgIC0gbmFtZTogVmFsaWRhciBhc3NpbmF0dXJhIGNvbSBhcGtzaWduZXIKICAgICAgICBydW46IHwKICAgICAgICAgIEFQSz0kKGxzIGFway9hcHAvYnVpbGQvb3V0cHV0cy9hcGsvcmVsZWFzZS8qLmFwayB8IGhlYWQgLW4xKQogICAgICAgICAgZWNobyAiQVBLPSRBUEsiCiAgICAgICAgICAiJEFORFJPSURfSE9NRS9idWlsZC10b29scy8zNS4wLjAvYXBrc2lnbmVyIiB2ZXJpZnkgLS12ZXJib3NlIC0tcHJpbnQtY2VydHMgIiRBUEsiCiAgICAgICAgICBjcCAiJEFQSyIgYXJhbWVzLWJyYXNpbC1vZmZpY2lhbC1yZWxlYXNlLmFwawogICAgICAgICAgc2hhMjU2c3VtIGFyYW1lcy1icmFzaWwtb2ZmaWNpYWwtcmVsZWFzZS5hcGsKICAgICAgLSBuYW1lOiBHdWFyZGFyIEFQSyBjb21vIGFydGVmYXRvCiAgICAgICAgdXNlczogYWN0aW9ucy91cGxvYWQtYXJ0aWZhY3RAdjQKICAgICAgICB3aXRoOgogICAgICAgICAgbmFtZTogYXJhbWVzLWJyYXNpbC1yZWxlYXNlLWFwawogICAgICAgICAgcGF0aDogYXJhbWVzLWJyYXNpbC1vZmZpY2lhbC1yZWxlYXNlLmFwawogICAgICAgICAgaWYtbm8tZmlsZXMtZm91bmQ6IGVycm9yCiAgcHVibGljYXI6CiAgICBuYW1lOiBQdWJsaWNhciBzaXRlIGNvbSBBUEsgZW1idXRpZG8KICAgIG5lZWRzOiBhcGsKICAgIHJ1bnMtb246IHVidW50dS1sYXRlc3QKICAgIHRpbWVvdXQtbWludXRlczogMTUKICAgIHN0ZXBzOgogICAgICAtIHVzZXM6IGFjdGlvbnMvY2hlY2tvdXRAdjQKICAgICAgLSB1c2VzOiBvdmVuLXNoL3NldHVwLWJ1bkB2MgogICAgICAgIHdpdGg6CiAgICAgICAgICBidW4tdmVyc2lvbjogbGF0ZXN0CiAgICAgIC0gbmFtZTogQmFpeGFyIEFQSyB2YWxpZGFkbwogICAgICAgIHVzZXM6IGFjdGlvbnMvZG93bmxvYWQtYXJ0aWZhY3RAdjQKICAgICAgICB3aXRoOgogICAgICAgICAgbmFtZTogYXJhbWVzLWJyYXNpbC1yZWxlYXNlLWFwawogICAgICAtIG5hbWU6IENvbXBpbGFyIHNpdGUgZSBjb2xvY2FyIEFQSyBkZW50cm8KICAgICAgICBydW46IHwKICAgICAgICAgIGJ1biBpbnN0YWxsIC0tZnJvemVuLWxvY2tmaWxlCiAgICAgICAgICBidW4gcnVuIGJ1aWxkIC0tYmFzZSAvQXJhbWVzLS8KICAgICAgICAgIGNwIGFyYW1lcy1icmFzaWwtb2ZmaWNpYWwtcmVsZWFzZS5hcGsgZGlzdC9hcmFtZXMtYnJhc2lsLW9mZmljaWFsLXJlbGVhc2UuYXBrCiAgICAgICAgICBscyAtbGggZGlzdC9hcmFtZXMtYnJhc2lsLW9mZmljaWFsLXJlbGVhc2UuYXBrCiAgICAgICAgICBzaGEyNTZzdW0gZGlzdC9hcmFtZXMtYnJhc2lsLW9mZmljaWFsLXJlbGVhc2UuYXBrCiAgICAgIC0gdXNlczogYWN0aW9ucy9jb25maWd1cmUtcGFnZXNAdjUKICAgICAgLSB1c2VzOiBhY3Rpb25zL3VwbG9hZC1wYWdlcy1hcnRpZmFjdEB2MwogICAgICAgIHdpdGg6CiAgICAgICAgICBwYXRoOiBkaXN0CiAgICAgIC0gbmFtZTogUHVibGljYXIgbm8gR2l0SHViIFBhZ2VzCiAgICAgICAgaWQ6IGRlcGxveW1lbnQKICAgICAgICB1c2VzOiBhY3Rpb25zL2RlcGxveS1wYWdlc0B2NAo=
+name: Gerar APK do Arames (Android)
+
+'on':
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/gerar-apk-arames.yml'
+      - 'apk/**'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    name: Montar APK release assinado
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Preparar Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Instalar SDK 35
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+          yes | sdkmanager --licenses >/dev/null || true
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Gerar Gradle Wrapper
+        working-directory: apk
+        run: gradle wrapper --gradle-version 8.9 --distribution-type bin
+      - name: Montar APK release
+        working-directory: apk
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleRelease
+          ls -lh app/build/outputs/apk/release/
+      - name: Validar assinatura com apksigner
+        run: |
+          APK=$(ls apk/app/build/outputs/apk/release/*.apk | head -n1)
+          echo "APK=$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK"
+          cp "$APK" arames-brasil-official-release.apk
+          sha256sum arames-brasil-official-release.apk
+      - name: Guardar APK como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: arames-brasil-release-apk
+          path: arames-brasil-official-release.apk
+          if-no-files-found: error
+  publicar:
+    name: Publicar site com APK embutido
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Baixar APK validado
+        uses: actions/download-artifact@v4
+        with:
+          name: arames-brasil-release-apk
+      - name: Compilar site e colocar APK dentro
+        run: |
+          bun install --frozen-lockfile
+          bun run build --base /Arames-/
+          cp arames-brasil-official-release.apk dist/arames-brasil-official-release.apk
+          ls -lh dist/arames-brasil-official-release.apk
+          sha256sum dist/arames-brasil-official-release.apk
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,1 +1,171 @@
-cGFja2FnZSBici5jb20uYXJhbWVzYnJhc2lsLmFyYW1lcwoKaW1wb3J0IGFuZHJvaWQuYW5ub3RhdGlvbi5TdXBwcmVzc0xpbnQKaW1wb3J0IGFuZHJvaWQuY29udGVudC5JbnRlbnQKaW1wb3J0IGFuZHJvaWQuZ3JhcGhpY3MuQml0bWFwCmltcG9ydCBhbmRyb2lkLm5ldC5VcmkKaW1wb3J0IGFuZHJvaWQub3MuQnVuZGxlCmltcG9ydCBhbmRyb2lkLnByaW50LlByaW50QXR0cmlidXRlcwppbXBvcnQgYW5kcm9pZC5wcmludC5QcmludERvY3VtZW50QWRhcHRlcgppbXBvcnQgYW5kcm9pZC5wcmludC5QcmludEpvYgppbXBvcnQgYW5kcm9pZC5wcmludC5QcmludE1hbmFnZXIKaW1wb3J0IGFuZHJvaWQudmlldy5WaWV3CmltcG9ydCBhbmRyb2lkLndlYmtpdC5Db29raWVNYW5hZ2VyCmltcG9ydCBhbmRyb2lkLndlYmtpdC5XZWJDaHJvbWVDbGllbnQKaW1wb3J0IGFuZHJvaWQud2Via2l0LldlYlJlc291cmNlRXJyb3IKaW1wb3J0IGFuZHJvaWQud2Via2l0LldlYlJlc291cmNlUmVxdWVzdAppbXBvcnQgYW5kcm9pZC53ZWJraXQuV2ViU2V0dGluZ3MKaW1wb3J0IGFuZHJvaWQud2Via2l0LldlYlZpZXcKaW1wb3J0IGFuZHJvaWQud2Via2l0LldlYlZpZXdDbGllbnQKaW1wb3J0IGFuZHJvaWQud2lkZ2V0LlByb2dyZXNzQmFyCmltcG9ydCBhbmRyb2lkeC5hcHBjb21wYXQuYXBwLkFwcENvbXBhdEFjdGl2aXR5CmltcG9ydCBhbmRyb2lkeC5jb3JlLnZpZXcuV2luZG93Q29tcGF0CgpjbGFzcyBNYWluQWN0aXZpdHkgOiBBcHBDb21wYXRBY3Rpdml0eSgpIHsKCiAgICBwcml2YXRlIGxhdGVpbml0IHZhciB3ZWJWaWV3OiBXZWJWaWV3CiAgICBwcml2YXRlIGxhdGVpbml0IHZhciBwcm9ncmVzc0JhcjogUHJvZ3Jlc3NCYXIKCiAgICBjb21wYW5pb24gb2JqZWN0IHsKICAgICAgICBwcml2YXRlIGNvbnN0IHZhbCBIT01FX1VSTCA9ICJodHRwczovL25hbmRvbGlzYm9hLmdpdGh1Yi5pby9BcmFtZXMtLyIKICAgIH0KCiAgICBAU3VwcHJlc3NMaW50KCJTZXRKYXZhU2NyaXB0RW5hYmxlZCIpCiAgICBvdmVycmlkZSBmdW4gb25DcmVhdGUoc2F2ZWRJbnN0YW5jZVN0YXRlOiBCdW5kbGU/KSB7CiAgICAgICAgc3VwZXIub25DcmVhdGUoc2F2ZWRJbnN0YW5jZVN0YXRlKQogICAgICAgIFdpbmRvd0NvbXBhdC5zZXREZWNvckZpdHNTeXN0ZW1XaW5kb3dzKHdpbmRvdywgZmFsc2UpCgogICAgICAgIHZhbCByb290ID0gYW5kcm9pZC53aWRnZXQuRnJhbWVMYXlvdXQodGhpcykKICAgICAgICByb290LnNldEJhY2tncm91bmRDb2xvcihhbmRyb2lkLmdyYXBoaWNzLkNvbG9yLnBhcnNlQ29sb3IoIiNmMWY0ZjgiKSkKCiAgICAgICAgd2ViVmlldyA9IFdlYlZpZXcodGhpcykuYXBwbHkgewogICAgICAgICAgICBsYXlvdXRQYXJhbXMgPSBhbmRyb2lkLndpZGdldC5GcmFtZUxheW91dC5MYXlvdXRQYXJhbXMoCiAgICAgICAgICAgICAgICBhbmRyb2lkLndpZGdldC5GcmFtZUxheW91dC5MYXlvdXRQYXJhbXMuTUFUQ0hfUEFSRU5ULAogICAgICAgICAgICAgICAgYW5kcm9pZC53aWRnZXQuRnJhbWVMYXlvdXQuTGF5b3V0UGFyYW1zLk1BVENIX1BBUkVOVAogICAgICAgICAgICApCiAgICAgICAgfQogICAgICAgIHByb2dyZXNzQmFyID0gUHJvZ3Jlc3NCYXIodGhpcykuYXBwbHkgewogICAgICAgICAgICB2aXNpYmlsaXR5ID0gVmlldy5WSVNJQkxFCiAgICAgICAgICAgIGlzSW5kZXRlcm1pbmF0ZSA9IHRydWUKICAgICAgICB9CiAgICAgICAgdmFsIGxwID0gYW5kcm9pZC53aWRnZXQuRnJhbWVMYXlvdXQuTGF5b3V0UGFyYW1zKAogICAgICAgICAgICBhbmRyb2lkLndpZGdldC5GcmFtZUxheW91dC5MYXlvdXRQYXJhbXMuV1JBUF9DT05URU5ULAogICAgICAgICAgICBhbmRyb2lkLndpZGdldC5GcmFtZUxheW91dC5MYXlvdXRQYXJhbXMuV1JBUF9DT05URU5ULAogICAgICAgICAgICBhbmRyb2lkLnZpZXcuR3Jhdml0eS5DRU5URVIKICAgICAgICApCiAgICAgICAgcm9vdC5hZGRWaWV3KHdlYlZpZXcpCiAgICAgICAgcm9vdC5hZGRWaWV3KHByb2dyZXNzQmFyLCBscCkKICAgICAgICBzZXRDb250ZW50Vmlldyhyb290KQoKICAgICAgICBjb25maWd1cmVXZWJWaWV3KCkKICAgICAgICBpZiAoc2F2ZWRJbnN0YW5jZVN0YXRlID09IG51bGwpIHsKICAgICAgICAgICAgd2ViVmlldy5sb2FkVXJsKEhPTUVfVVJMKQogICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgIHdlYlZpZXcucmVzdG9yZVN0YXRlKHNhdmVkSW5zdGFuY2VTdGF0ZSkKICAgICAgICB9CiAgICB9CgogICAgQFN1cHByZXNzTGludCgiU2V0SmF2YVNjcmlwdEVuYWJsZWQiKQogICAgcHJpdmF0ZSBmdW4gY29uZmlndXJlV2ViVmlldygpIHsKICAgICAgICB3ZWJWaWV3LnNldHRpbmdzLmFwcGx5IHsKICAgICAgICAgICAgamF2YVNjcmlwdEVuYWJsZWQgPSB0cnVlCiAgICAgICAgICAgIGRvbVN0b3JhZ2VFbmFibGVkID0gdHJ1ZQogICAgICAgICAgICBkYXRhYmFzZUVuYWJsZWQgPSB0cnVlCiAgICAgICAgICAgIGNhY2hlTW9kZSA9IFdlYlNldHRpbmdzLkxPQURfREVGQVVMVAogICAgICAgICAgICBtaXhlZENvbnRlbnRNb2RlID0gV2ViU2V0dGluZ3MuTUlYRURfQ09OVEVOVF9ORVZFUl9BTExPVwogICAgICAgICAgICBhbGxvd0ZpbGVBY2Nlc3MgPSBmYWxzZQogICAgICAgICAgICBhbGxvd0NvbnRlbnRBY2Nlc3MgPSBmYWxzZQogICAgICAgICAgICBidWlsdEluWm9vbUNvbnRyb2xzID0gdHJ1ZQogICAgICAgICAgICBkaXNwbGF5Wm9vbUNvbnRyb2xzID0gZmFsc2UKICAgICAgICAgICAgc2V0U3VwcG9ydE11bHRpcGxlV2luZG93cyhmYWxzZSkKICAgICAgICAgICAgbWVkaWFQbGF5YmFja1JlcXVpcmVzVXNlckdlc3R1cmUgPSBmYWxzZQogICAgICAgICAgICB1c2VyQWdlbnRTdHJpbmcgPSB1c2VyQWdlbnRTdHJpbmcgKyAiIEFyYW1lc0JyYXNpbEFwcC8xLjAiCiAgICAgICAgfQogICAgICAgIENvb2tpZU1hbmFnZXIuZ2V0SW5zdGFuY2UoKS5hcHBseSB7CiAgICAgICAgICAgIHNldEFjY2VwdENvb2tpZSh0cnVlKQogICAgICAgICAgICBzZXRBY2NlcHRUaGlyZFBhcnR5Q29va2llcyh3ZWJWaWV3LCB0cnVlKQogICAgICAgICAgICBmbHVzaCgpCiAgICAgICAgfQogICAgICAgIC8vIFBvbnRlIGRlIGltcHJlc3NhbzogYSBwYWdpbmEgY2hhbWEgQW5kcm9pZFByaW50LnByaW50KCkgZSBhYnJlIGEgZm9saGEgZG8gQW5kcm9pZC4KICAgICAgICB3ZWJWaWV3LmFkZEphdmFzY3JpcHRJbnRlcmZhY2UoUHJpbnRCcmlkZ2UodGhpcyksICJBbmRyb2lkUHJpbnQiKQoKICAgICAgICB3ZWJWaWV3LndlYkNocm9tZUNsaWVudCA9IG9iamVjdCA6IFdlYkNocm9tZUNsaWVudCgpIHsKICAgICAgICAgICAgb3ZlcnJpZGUgZnVuIG9uUHJvZ3Jlc3NDaGFuZ2VkKHZpZXc6IFdlYlZpZXc/LCBuZXdQcm9ncmVzczogSW50KSB7CiAgICAgICAgICAgICAgICBwcm9ncmVzc0Jhci52aXNpYmlsaXR5ID0gaWYgKG5ld1Byb2dyZXNzID49IDEwMCkgVmlldy5HT05FIGVsc2UgVmlldy5WSVNJQkxFCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgd2ViVmlldy53ZWJWaWV3Q2xpZW50ID0gb2JqZWN0IDogV2ViVmlld0NsaWVudCgpIHsKICAgICAgICAgICAgb3ZlcnJpZGUgZnVuIG9uUGFnZVN0YXJ0ZWQodmlldzogV2ViVmlldz8sIHVybDogU3RyaW5nPywgZmF2aWNvbjogQml0bWFwPykgewogICAgICAgICAgICAgICAgcHJvZ3Jlc3NCYXIudmlzaWJpbGl0eSA9IFZpZXcuVklTSUJMRQogICAgICAgICAgICAgICAgc3VwZXIub25QYWdlU3RhcnRlZCh2aWV3LCB1cmwsIGZhdmljb24pCiAgICAgICAgICAgIH0KICAgICAgICAgICAgb3ZlcnJpZGUgZnVuIG9uUGFnZUZpbmlzaGVkKHZpZXc6IFdlYlZpZXc/LCB1cmw6IFN0cmluZz8pIHsKICAgICAgICAgICAgICAgIHByb2dyZXNzQmFyLnZpc2liaWxpdHkgPSBWaWV3LkdPTkUKICAgICAgICAgICAgICAgIHN1cGVyLm9uUGFnZUZpbmlzaGVkKHZpZXcsIHVybCkKICAgICAgICAgICAgfQogICAgICAgICAgICBvdmVycmlkZSBmdW4gb25SZWNlaXZlZEVycm9yKHZpZXc6IFdlYlZpZXc/LCByZXF1ZXN0OiBXZWJSZXNvdXJjZVJlcXVlc3Q/LCBlcnJvcjogV2ViUmVzb3VyY2VFcnJvcj8pIHsKICAgICAgICAgICAgICAgIGlmIChyZXF1ZXN0Py5pc0Zvck1haW5GcmFtZSA9PSB0cnVlKSB7CiAgICAgICAgICAgICAgICAgICAgcHJvZ3Jlc3NCYXIudmlzaWJpbGl0eSA9IFZpZXcuR09ORQogICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgc3VwZXIub25SZWNlaXZlZEVycm9yKHZpZXcsIHJlcXVlc3QsIGVycm9yKQogICAgICAgICAgICB9CiAgICAgICAgICAgIG92ZXJyaWRlIGZ1biBzaG91bGRPdmVycmlkZVVybExvYWRpbmcodmlldzogV2ViVmlldz8sIHJlcXVlc3Q6IFdlYlJlc291cmNlUmVxdWVzdD8pOiBCb29sZWFuIHsKICAgICAgICAgICAgICAgIHZhbCB1cmkgPSByZXF1ZXN0Py51cmwgPzogcmV0dXJuIGZhbHNlCiAgICAgICAgICAgICAgICB2YWwgaG9zdCA9IHVyaS5ob3N0ID86ICIiCiAgICAgICAgICAgICAgICAvLyBNYW50ZW0gZGVudHJvIGRvIGFwcCB0dWRvIGRvIHNpdGUgb2ZpY2lhbCBlIGRvcyBzZXJ2aWNvcyB1c2Fkb3MgcG9yIGVsZS4KICAgICAgICAgICAgICAgIHZhbCBhbGxvd2VkID0gaG9zdC5lbmRzV2l0aCgibmFuZG9saXNib2EuZ2l0aHViLmlvIikgfHwKICAgICAgICAgICAgICAgICAgICBob3N0LmVuZHNXaXRoKCJzdXBhYmFzZS5jbyIpIHx8CiAgICAgICAgICAgICAgICAgICAgaG9zdC5lbmRzV2l0aCgiZ29vZ2xlYXBpcy5jb20iKSB8fAogICAgICAgICAgICAgICAgICAgIGhvc3QuZW5kc1dpdGgoImdzdGF0aWMuY29tIikgfHwKICAgICAgICAgICAgICAgICAgICBob3N0LmVuZHNXaXRoKCJmaXJlYmFzZWFwcC5jb20iKSB8fAogICAgICAgICAgICAgICAgICAgIGhvc3QuZW5kc1dpdGgoImdvb2dsZS5jb20iKQogICAgICAgICAgICAgICAgaWYgKCFhbGxvd2VkKSB7CiAgICAgICAgICAgICAgICAgICAgdHJ5IHsKICAgICAgICAgICAgICAgICAgICAgICAgdmFsIGludGVudCA9IEludGVudChJbnRlbnQuQUNUSU9OX1ZJRVcsIHVyaSkKICAgICAgICAgICAgICAgICAgICAgICAgc3RhcnRBY3Rpdml0eShpbnRlbnQpCiAgICAgICAgICAgICAgICAgICAgfSBjYXRjaCAoXzogRXhjZXB0aW9uKSB7CiAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgICAgIHJldHVybiB0cnVlCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICByZXR1cm4gZmFsc2UKICAgICAgICAgICAgfQogICAgICAgIH0KICAgIH0KCiAgICBjbGFzcyBQcmludEJyaWRnZShwcml2YXRlIHZhbCBhY3Rpdml0eTogTWFpbkFjdGl2aXR5KSB7CiAgICAgICAgQGFuZHJvaWQud2Via2l0LkphdmFzY3JpcHRJbnRlcmZhY2UKICAgICAgICBmdW4gcHJpbnQoKSB7CiAgICAgICAgICAgIGFjdGl2aXR5LnJ1bk9uVWlUaHJlYWQgeyBhY3Rpdml0eS5wcmludFdlYlZpZXcoKSB9CiAgICAgICAgfQogICAgfQoKICAgIGZ1biBwcmludFdlYlZpZXcoKSB7CiAgICAgICAgdmFsIG1hbmFnZXIgPSBnZXRTeXN0ZW1TZXJ2aWNlKFBSSU5UX1NFUlZJQ0UpIGFzPyBQcmludE1hbmFnZXIgPzogcmV0dXJuCiAgICAgICAgdmFsIGpvYk5hbWUgPSBnZXRTdHJpbmcoUi5zdHJpbmcuYXBwX25hbWUpICsgIiAtIGRvY3VtZW50byIKICAgICAgICB2YWwgYWRhcHRlcjogUHJpbnREb2N1bWVudEFkYXB0ZXIgPSB3ZWJWaWV3LmNyZWF0ZVByaW50RG9jdW1lbnRBZGFwdGVyKGpvYk5hbWUpCiAgICAgICAgdmFsIGF0dHJzID0gUHJpbnRBdHRyaWJ1dGVzLkJ1aWxkZXIoKQogICAgICAgICAgICAuc2V0TWVkaWFTaXplKFByaW50QXR0cmlidXRlcy5NZWRpYVNpemUuSVNPX0E0KQogICAgICAgICAgICAuc2V0TWluTWFyZ2lucyhQcmludEF0dHJpYnV0ZXMuTWFyZ2lucy5OT19NQVJHSU5TKQogICAgICAgICAgICAuYnVpbGQoKQogICAgICAgIHZhbCBqb2I6IFByaW50Sm9iID0gbWFuYWdlci5wcmludChqb2JOYW1lLCBhZGFwdGVyLCBhdHRycykKICAgICAgICBqb2IKICAgIH0KCiAgICBvdmVycmlkZSBmdW4gb25TYXZlSW5zdGFuY2VTdGF0ZShvdXRTdGF0ZTogQnVuZGxlKSB7CiAgICAgICAgc3VwZXIub25TYXZlSW5zdGFuY2VTdGF0ZShvdXRTdGF0ZSkKICAgICAgICB3ZWJWaWV3LnNhdmVTdGF0ZShvdXRTdGF0ZSkKICAgIH0KCiAgICBvdmVycmlkZSBmdW4gb25CYWNrUHJlc3NlZCgpIHsKICAgICAgICBpZiAod2ViVmlldy5jYW5Hb0JhY2soKSkgewogICAgICAgICAgICB3ZWJWaWV3LmdvQmFjaygpCiAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgc3VwZXIub25CYWNrUHJlc3NlZCgpCiAgICAgICAgfQogICAgfQoKICAgIG92ZXJyaWRlIGZ1biBvbkRlc3Ryb3koKSB7CiAgICAgICAgdHJ5IHsgd2ViVmlldy5kZXN0cm95KCkgfSBjYXRjaCAoXzogRXhjZXB0aW9uKSB7fQogICAgICAgIHN1cGVyLm9uRGVzdHJveSgpCiAgICB9Cn0K
+package br.com.aramesbrasil.arames
+
+import android.annotation.SuppressLint
+import android.content.Intent
+import android.graphics.Bitmap
+import android.net.Uri
+import android.os.Bundle
+import android.print.PrintAttributes
+import android.print.PrintDocumentAdapter
+import android.print.PrintJob
+import android.print.PrintManager
+import android.view.View
+import android.webkit.CookieManager
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
+import android.webkit.WebResourceRequest
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.ProgressBar
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var webView: WebView
+    private lateinit var progressBar: ProgressBar
+
+    companion object {
+        private const val HOME_URL = "https://nandolisboa.github.io/Arames-/"
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+
+        val root = android.widget.FrameLayout(this)
+        root.setBackgroundColor(android.graphics.Color.parseColor("#f1f4f8"))
+
+        webView = WebView(this).apply {
+            layoutParams = android.widget.FrameLayout.LayoutParams(
+                android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+                android.widget.FrameLayout.LayoutParams.MATCH_PARENT
+            )
+        }
+        progressBar = ProgressBar(this).apply {
+            visibility = View.VISIBLE
+            isIndeterminate = true
+        }
+        val lp = android.widget.FrameLayout.LayoutParams(
+            android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+            android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+            android.view.Gravity.CENTER
+        )
+        root.addView(webView)
+        root.addView(progressBar, lp)
+        setContentView(root)
+
+        configureWebView()
+        if (savedInstanceState == null) {
+            webView.loadUrl(HOME_URL)
+        } else {
+            webView.restoreState(savedInstanceState)
+        }
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private fun configureWebView() {
+        webView.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+            databaseEnabled = true
+            cacheMode = WebSettings.LOAD_DEFAULT
+            mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+            allowFileAccess = false
+            allowContentAccess = false
+            builtInZoomControls = true
+            displayZoomControls = false
+            setSupportMultipleWindows(false)
+            mediaPlaybackRequiresUserGesture = false
+            userAgentString = userAgentString + " AramesBrasilApp/1.0"
+        }
+        CookieManager.getInstance().apply {
+            setAcceptCookie(true)
+            setAcceptThirdPartyCookies(webView, true)
+            flush()
+        }
+        // Ponte de impressao: a pagina chama AndroidPrint.print() e abre a folha do Android.
+        webView.addJavascriptInterface(PrintBridge(this), "AndroidPrint")
+
+        webView.webChromeClient = object : WebChromeClient() {
+            override fun onProgressChanged(view: WebView?, newProgress: Int) {
+                progressBar.visibility = if (newProgress >= 100) View.GONE else View.VISIBLE
+            }
+        }
+        webView.webViewClient = object : WebViewClient() {
+            override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
+                progressBar.visibility = View.VISIBLE
+                super.onPageStarted(view, url, favicon)
+            }
+            override fun onPageFinished(view: WebView?, url: String?) {
+                progressBar.visibility = View.GONE
+                super.onPageFinished(view, url)
+            }
+            override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
+                if (request?.isForMainFrame == true) {
+                    progressBar.visibility = View.GONE
+                }
+                super.onReceivedError(view, request, error)
+            }
+            override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
+                val uri = request?.url ?: return false
+                val host = uri.host ?: ""
+                // Mantem dentro do app tudo do site oficial e dos servicos usados por ele.
+                val allowed = host.endsWith("nandolisboa.github.io") ||
+                    host.endsWith("supabase.co") ||
+                    host.endsWith("googleapis.com") ||
+                    host.endsWith("gstatic.com") ||
+                    host.endsWith("firebaseapp.com") ||
+                    host.endsWith("google.com")
+                if (!allowed) {
+                    try {
+                        val intent = Intent(Intent.ACTION_VIEW, uri)
+                        startActivity(intent)
+                    } catch (_: Exception) {
+                    }
+                    return true
+                }
+                return false
+            }
+        }
+    }
+
+    class PrintBridge(private val activity: MainActivity) {
+        @android.webkit.JavascriptInterface
+        fun print() {
+            activity.runOnUiThread { activity.printWebView() }
+        }
+    }
+
+    fun printWebView() {
+        val manager = getSystemService(PRINT_SERVICE) as? PrintManager ?: return
+        val jobName = getString(R.string.app_name) + " - documento"
+        val adapter: PrintDocumentAdapter = webView.createPrintDocumentAdapter(jobName)
+        val attrs = PrintAttributes.Builder()
+            .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
+            .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
+            .build()
+        val job: PrintJob = manager.print(jobName, adapter, attrs)
+        job
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        webView.saveState(outState)
+    }
+
+    override fun onBackPressed() {
+        if (webView.canGoBack()) {
+            webView.goBack()
+        } else {
+            super.onBackPressed()
+        }
+    }
+
+    override fun onDestroy() {
+        try { webView.destroy() } catch (_: Exception) {}
+        super.onDestroy()
+    }
+}
