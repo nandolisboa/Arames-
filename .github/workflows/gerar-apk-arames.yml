@@ -49,7 +49,9 @@ jobs:
         run: |
           APK=$(ls apk/app/build/outputs/apk/release/*.apk | head -n1)
           echo "APK=$APK"
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK"
+          APKSIGNER="$(find "${ANDROID_HOME:-$ANDROID_SDK_ROOT}" -name apksigner -type f | head -n1)"
+          echo "apksigner=$APKSIGNER"
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
           cp "$APK" arames-brasil-official-release.apk
           sha256sum arames-brasil-official-release.apk
       - name: Guardar APK como artefato
