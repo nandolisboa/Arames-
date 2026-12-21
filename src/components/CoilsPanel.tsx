@@ -4,7 +4,6 @@ import {
   COILS_PAGE_SIZE,
   coilReferenceDate,
   fmtDate,
-  fmtKg,
   fmtMonthYear,
   gaugeTextClass,
 } from '../constants';
@@ -45,10 +44,6 @@ interface CoilsPanelProps {
   onSaveCoil: (payload: CoilCreatePayload) => Promise<boolean>;
   onUpdateCoil: (id: RecordId, payload: CoilUpdatePayload) => Promise<boolean>;
   onNotify: (msg: string) => void;
-}
-
-function coilListDate(c: CoilRow): string {
-  return c.is_finalized && c.finished_on ? c.finished_on : coilReferenceDate(c);
 }
 
 function formatMobileCoilWeight(c: CoilRow): ReactNode {
@@ -120,11 +115,6 @@ export function CoilsPanel({
   >('active');
   const [reportMonth, setReportMonth] = useState<string>(() => currentMonth);
   const [page, setPage] = useState(0);
-  const [showDateList, setShowDateList] = useState(false);
-  const [expandedDays, setExpandedDays] = useState<Record<string, boolean>>({});
-  const [searchExpandedDays, setSearchExpandedDays] = useState<Record<string, boolean>>(
-    {}
-  );
   const [mobileView, setMobileView] = useState<'form' | 'list'>('list');
   const [formOpen, setFormOpen] = useState(false);
   const [exporting, setExporting] = useState(false);
@@ -187,7 +177,7 @@ export function CoilsPanel({
   const availableMonths = useMemo(() => {
     const months = new Set<string>([currentMonth]);
     for (const c of coilRows) {
-      const ym = coilListDate(c).slice(0, 7);
+      const ym = coilReferenceDate(c).slice(0, 7);
       if (/^\d{4}-\d{2}$/.test(ym)) months.add(ym);
     }
     return Array.from(months).sort((a, b) => b.localeCompare(a));
@@ -201,7 +191,7 @@ export function CoilsPanel({
     const byMonth =
       coilMonthFilter === 'all'
         ? coilRows
-        : coilRows.filter((c) => coilListDate(c).slice(0, 7) === coilMonthFilter);
+        : coilRows.filter((c) => coilReferenceDate(c).slice(0, 7) === coilMonthFilter);
     const byStatus =
       coilStatusFilter === 'active'
         ? byMonth.filter((c) => c.is_finalized === false)
@@ -211,35 +201,32 @@ export function CoilsPanel({
     return filterCoilsBySearch(byStatus, coilSearch);
   }, [coilRows, coilSearch, coilMonthFilter, coilStatusFilter]);
 
-  const dayGroups = useMemo(() => {
-    const map = new Map<string, CoilRow[]>();
-    for (const c of filteredCoils) {
-      const day = coilListDate(c) || 'Sem data';
-      const list = map.get(day);
-      if (list) list.push(c);
-      else map.set(day, [c]);
-    }
-    return Array.from(map.entries())
-      .sort(([a], [b]) => b.localeCompare(a))
-      .map(([date, coils]) => ({
-        date,
-        coils,
-        totalKg: coils.reduce((sum, c) => sum + Number(c.weight_kg || 0), 0),
-      }));
-  }, [filteredCoils]);
-
-  const pageCount = Math.max(1, Math.ceil(dayGroups.length / COILS_PAGE_SIZE));
-  const currentPage = Math.min(page, pageCount - 1);
-  const shownDayGroups = useMemo(
+  // Lista corrida em sequência (mais recente primeiro), sem agrupar por dia.
+  // Cada bobina mostra quando foi colocada e, se já acabou, quando acabou.
+  const sequentialCoils = useMemo(
     () =>
-      dayGroups.slice(
+      [...filteredCoils].sort((a, b) => {
+        const byDate = coilReferenceDate(b).localeCompare(coilReferenceDate(a));
+        if (byDate !== 0) return byDate;
+        const byCreated = String(b.created_at || '').localeCompare(
+          String(a.created_at || '')
+        );
+        if (byCreated !== 0) return byCreated;
+        return String(b.id).localeCompare(String(a.id));
+      }),
+    [filteredCoils]
+  );
+
+  const pageCount = Math.max(1, Math.ceil(sequentialCoils.length / COILS_PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount - 1);
+  const shownCoils = useMemo(
+    () =>
+      sequentialCoils.slice(
         currentPage * COILS_PAGE_SIZE,
         (currentPage + 1) * COILS_PAGE_SIZE
       ),
-    [dayGroups, currentPage]
+    [sequentialCoils, currentPage]
   );
-
-  const hasSearch = coilSearch.trim().length > 0;
 
   const requestFinish = (coil: CoilRow) => {
     if (!coil.installed_on) {
@@ -397,7 +384,7 @@ export function CoilsPanel({
         className={`card${isAdmin && mobileView !== 'list' ? ' mobile-pane-hidden' : ''}`}
       >
         <div className="sectionhead">
-          <h2>Bobinas salvas por dia</h2>
+          <h2>Bobinas</h2>
           <div className="tools">
             {isAdmin && (
               <button
@@ -512,7 +499,6 @@ export function CoilsPanel({
               onChange={(e) => {
                 setCoilSearch(e.target.value);
                 setPage(0);
-                setSearchExpandedDays({});
               }}
             />
           </div>
@@ -536,7 +522,6 @@ export function CoilsPanel({
                 onClick={() => {
                   setCoilStatusFilter(opt.value);
                   setPage(0);
-                  setSearchExpandedDays({});
                 }}
               >
                 {opt.label}
@@ -551,7 +536,6 @@ export function CoilsPanel({
             onChange={(e) => {
               setCoilMonthFilter(e.target.value);
               setPage(0);
-              setSearchExpandedDays({});
             }}
           >
             <option value="all">Todos os meses</option>
@@ -562,20 +546,6 @@ export function CoilsPanel({
             ))}
           </select>
         </div>
-
-        {coilsLoaded && !coilsLoading && !coilsError && coilRows.length > 0 && (
-          <div className="coil-date-list-toggle-wrap">
-            <button
-              aria-controls="coilsRecords"
-              aria-expanded={showDateList}
-              className="btn secondary small coil-date-list-toggle"
-              type="button"
-              onClick={() => setShowDateList((visible) => !visible)}
-            >
-              {showDateList ? 'Ocultar lista por data' : 'Ver lista por data'}
-            </button>
-          </div>
-        )}
 
         {coilsLoading ? (
           <div className="empty" id="coilsRecords">
@@ -593,215 +563,162 @@ export function CoilsPanel({
           <div className="empty" id="coilsRecords">
             Nenhuma bobina encontrada para essa busca.
           </div>
-        ) : showDateList ? (
-          <div className="groups" id="coilsRecords">
-            {shownDayGroups.map((group) => {
-              const dateLabel =
-                group.date === 'Sem data' ? 'Sem data' : fmtDate(group.date);
-              const isExpanded = hasSearch
-                ? searchExpandedDays[group.date] !== false
-                : !!expandedDays[group.date];
-
-              return (
-                <section key={group.date} className="operator">
-                  <button
-                    aria-expanded={isExpanded}
-                    className="operator-title operator-toggle"
-                    type="button"
-                    onClick={() => {
-                      if (hasSearch) {
-                        setSearchExpandedDays((prev) => ({
-                          ...prev,
-                          [group.date]: prev[group.date] === false,
-                        }));
-                      } else {
-                        setExpandedDays((prev) => ({
-                          ...prev,
-                          [group.date]: !prev[group.date],
-                        }));
-                      }
-                    }}
-                  >
-                    <span className="presence-name">
-                      <span className="operator-btn-label">{dateLabel}</span>
-                      <span aria-hidden="true" className="operator-chevron">
-                        {isExpanded ? '▾' : '▸'}
-                      </span>
-                    </span>
-                    <span className="count">
-                      {group.coils.length}{' '}
-                      {group.coils.length === 1 ? 'bobina' : 'bobinas'} •{' '}
-                      {fmtKg(group.totalKg)}
-                    </span>
-                  </button>
-
-                  {isExpanded && (
-                    <>
-                      <div className="coils-table-wrap">
-                        <table className="coils-table">
-                          <thead>
-                            <tr>
-                              <th>Máquina</th>
-                              <th>Instalada em</th>
-                              <th>Acabou em</th>
-                              <th>Status</th>
-                              <th>Bobina</th>
-                              <th>Fabricante</th>
-                              <th>NF</th>
-                              <th>Série</th>
-                              <th className="num">Peso (kg)</th>
-                              <th>Origem do peso</th>
-                              {isAdmin && <th />}
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {group.coils.map((c) => (
-                              <tr key={c.id}>
-                                <td>{c.machine_number || '—'}</td>
-                                <td>
-                                  {c.installed_on
-                                    ? fmtDate(c.installed_on)
-                                    : 'Não informado'}
-                                </td>
-                                <td>{c.finished_on ? fmtDate(c.finished_on) : '—'}</td>
-                                <td>
-                                  {c.is_finalized === undefined
-                                    ? 'Não informado'
-                                    : c.is_finalized
-                                      ? 'Finalizada'
-                                      : 'Em uso'}
-                                </td>
-                                <td>
-                                  <strong className={gaugeTextClass(c.gauge)}>
-                                    {c.gauge} mm
-                                  </strong>
-                                </td>
-                                <td>{c.manufacturer}</td>
-                                <td>{c.invoice_number || '—'}</td>
-                                <td>{c.invoice_series || '—'}</td>
-                                <td className="num">{formatCoilWeights(c)}</td>
-                                <td>{formatWeightSourceLabel(c.weight_source)}</td>
-                                {isAdmin && (
-                                  <td className="saved-actions">
-                                    {!c.is_finalized && (
-                                      <button
-                                        className="btn secondary small"
-                                        type="button"
-                                        onClick={() => requestFinish(c)}
-                                      >
-                                        Confirmar que acabou
-                                      </button>
-                                    )}
-                                    <button
-                                      className="btn secondary small"
-                                      type="button"
-                                      onClick={() => startEdit(c)}
-                                    >
-                                      Editar
-                                    </button>
-                                  </td>
-                                )}
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                      <div className="mobile-record-list">
-                        {group.coils.map((c) => (
-                          <article key={c.id} className="mobile-record-card">
-                            <div
-                              className={
-                                c.weight_source === 'AMBOS'
-                                  ? 'mobile-record-top mobile-coil-both'
-                                  : 'mobile-record-top'
-                              }
+        ) : (
+          <div id="coilsRecords">
+            <div className="coils-table-wrap">
+              <table className="coils-table">
+                <thead>
+                  <tr>
+                    <th>Máquina</th>
+                    <th>Colocada em</th>
+                    <th>Acabou em</th>
+                    <th>Status</th>
+                    <th>Bobina</th>
+                    <th>Fabricante</th>
+                    <th>NF</th>
+                    <th>Série</th>
+                    <th className="num">Peso (kg)</th>
+                    <th>Origem do peso</th>
+                    {isAdmin && <th />}
+                  </tr>
+                </thead>
+                <tbody>
+                  {shownCoils.map((c) => (
+                    <tr key={c.id}>
+                      <td>{c.machine_number || '—'}</td>
+                      <td>
+                        {c.installed_on ? fmtDate(c.installed_on) : 'Não informado'}
+                      </td>
+                      <td>{c.finished_on ? fmtDate(c.finished_on) : '—'}</td>
+                      <td>
+                        {c.is_finalized === undefined
+                          ? 'Não informado'
+                          : c.is_finalized
+                            ? 'Finalizada'
+                            : 'Em uso'}
+                      </td>
+                      <td>
+                        <strong className={gaugeTextClass(c.gauge)}>
+                          {c.gauge} mm
+                        </strong>
+                      </td>
+                      <td>{c.manufacturer}</td>
+                      <td>{c.invoice_number || '—'}</td>
+                      <td>{c.invoice_series || '—'}</td>
+                      <td className="num">{formatCoilWeights(c)}</td>
+                      <td>{formatWeightSourceLabel(c.weight_source)}</td>
+                      {isAdmin && (
+                        <td className="saved-actions">
+                          {!c.is_finalized && (
+                            <button
+                              className="btn secondary small"
+                              type="button"
+                              onClick={() => requestFinish(c)}
                             >
-                              <div className="mobile-record-main">
-                                <strong
-                                  className={`mobile-record-gauge ${gaugeTextClass(c.gauge)}`}
-                                >
-                                  {c.gauge} mm
-                                </strong>
-                                <span aria-hidden="true" className="meta-sep">
-                                  ·
-                                </span>
-                                <span className="mobile-record-measure">
-                                  {c.manufacturer}
-                                </span>
-                              </div>
-                              <div className="mobile-record-total">
-                                {formatMobileCoilWeight(c)}
-                              </div>
-                            </div>
-                            <div className="mobile-record-bottom">
-                              <div className="mobile-record-meta">
-                                <strong>
-                                  Máquina {c.machine_number || '—'} ·{' '}
-                                  {c.is_finalized === undefined
-                                    ? 'Não informado'
-                                    : c.is_finalized
-                                      ? 'Finalizada'
-                                      : 'Em uso'}
-                                </strong>
-                                <span>
-                                  Colocada:{' '}
-                                  {c.installed_on
-                                    ? fmtDate(c.installed_on)
-                                    : 'Não informado'}
-                                </span>
-                                <span>
-                                  Acabou: {c.finished_on ? fmtDate(c.finished_on) : '—'}
-                                </span>
-                                <span>NF {c.invoice_number || '—'}</span>
-                                <span aria-hidden="true" className="meta-sep">
-                                  ·
-                                </span>
-                                <span>Série {c.invoice_series || '—'}</span>
-                                <span aria-hidden="true" className="meta-sep">
-                                  ·
-                                </span>
-                                <span>{formatWeightSourceLabel(c.weight_source)}</span>
-                              </div>
-                              {isAdmin && (
-                                <div className="mobile-record-actions">
-                                  {!c.is_finalized && (
-                                    <button
-                                      className="btn secondary small"
-                                      type="button"
-                                      onClick={() => requestFinish(c)}
-                                    >
-                                      Confirmar que acabou
-                                    </button>
-                                  )}
-                                  <button
-                                    className="btn secondary small"
-                                    type="button"
-                                    onClick={() => startEdit(c)}
-                                  >
-                                    Editar
-                                  </button>
-                                </div>
-                              )}
-                            </div>
-                          </article>
-                        ))}
+                              Confirmar que acabou
+                            </button>
+                          )}
+                          <button
+                            className="btn secondary small"
+                            type="button"
+                            onClick={() => startEdit(c)}
+                          >
+                            Editar
+                          </button>
+                        </td>
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="mobile-record-list">
+              {shownCoils.map((c) => (
+                <article key={c.id} className="mobile-record-card">
+                  <div
+                    className={
+                      c.weight_source === 'AMBOS'
+                        ? 'mobile-record-top mobile-coil-both'
+                        : 'mobile-record-top'
+                    }
+                  >
+                    <div className="mobile-record-main">
+                      <strong
+                        className={`mobile-record-gauge ${gaugeTextClass(c.gauge)}`}
+                      >
+                        {c.gauge} mm
+                      </strong>
+                      <span aria-hidden="true" className="meta-sep">
+                        ·
+                      </span>
+                      <span className="mobile-record-measure">{c.manufacturer}</span>
+                    </div>
+                    <div className="mobile-record-total">
+                      {formatMobileCoilWeight(c)}
+                    </div>
+                  </div>
+                  <div className="mobile-record-bottom">
+                    <div className="mobile-record-meta">
+                      <strong>
+                        Máquina {c.machine_number || '—'} ·{' '}
+                        {c.is_finalized === undefined
+                          ? 'Não informado'
+                          : c.is_finalized
+                            ? 'Finalizada'
+                            : 'Em uso'}
+                      </strong>
+                      <span>
+                        Colocada:{' '}
+                        {c.installed_on ? fmtDate(c.installed_on) : 'Não informado'}
+                      </span>
+                      <span>
+                        Acabou: {c.finished_on ? fmtDate(c.finished_on) : '—'}
+                      </span>
+                      <span>NF {c.invoice_number || '—'}</span>
+                      <span aria-hidden="true" className="meta-sep">
+                        ·
+                      </span>
+                      <span>Série {c.invoice_series || '—'}</span>
+                      <span aria-hidden="true" className="meta-sep">
+                        ·
+                      </span>
+                      <span>{formatWeightSourceLabel(c.weight_source)}</span>
+                    </div>
+                    {isAdmin && (
+                      <div className="mobile-record-actions">
+                        {!c.is_finalized && (
+                          <button
+                            className="btn secondary small"
+                            type="button"
+                            onClick={() => requestFinish(c)}
+                          >
+                            Confirmar que acabou
+                          </button>
+                        )}
+                        <button
+                          className="btn secondary small"
+                          type="button"
+                          onClick={() => startEdit(c)}
+                        >
+                          Editar
+                        </button>
                       </div>
-                    </>
-                  )}
-                </section>
-              );
-            })}
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
 
             <PaginationBar
               currentPage={currentPage}
-              itemUnit="dias"
+              itemUnit="bobinas"
               pageCount={pageCount}
               pageSize={COILS_PAGE_SIZE}
-              totalItems={dayGroups.length}
+              totalItems={sequentialCoils.length}
               onPageChange={setPage}
             />
           </div>
-        ) : null}
+        )}
       </section>
 
       <PdfPreviewDialog
