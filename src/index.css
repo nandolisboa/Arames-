@@ -68,6 +68,8 @@
   --operator-fernando: #15803d;
   --operator-angelo: #1d4ed8;
   --operator-denerval: #111827;
+  --coil-date-accent-bg: #fff1f2;
+  --coil-date-finished-bg: #ecfdf5;
 }
 
 :root.dark {
@@ -134,6 +136,8 @@
   --operator-fernando: #4ade80;
   --operator-angelo: #60a5fa;
   --operator-denerval: #f1f5f9;
+  --coil-date-accent-bg: #33151a;
+  --coil-date-finished-bg: #122c22;
 }
 
 * {
@@ -1011,6 +1015,26 @@ select.coil-month-filter {
   font-weight: 700;
 }
 
+.coil-date-heading {
+  color: var(--ink) !important;
+}
+.coils-table td.coil-date-cell {
+  background: var(--coil-date-accent-bg);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.coils-table td.coil-date-finished {
+  background: var(--coil-date-finished-bg);
+}
+.coils-table td.coil-date-empty {
+  color: var(--muted);
+}
+.coils-table td.coil-date-cell strong {
+  font-size: 14px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
 .coil-form {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1947,6 +1971,35 @@ select.coil-month-filter {
     margin-left: auto;
   }
 
+.mobile-coil-dates {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-basis: 100%;
+}
+.mobile-coil-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--coil-date-accent-bg);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.mobile-coil-date strong {
+  font-weight: 800;
+}
+.mobile-coil-date-finished {
+  background: var(--coil-date-finished-bg);
+}
+.mobile-coil-date-empty {
+  color: var(--muted);
+}
   .mobile-record-actions .btn {
     min-height: 38px;
     padding: 6px 12px;

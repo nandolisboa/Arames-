@@ -570,8 +570,8 @@ export function CoilsPanel({
                 <thead>
                   <tr>
                     <th>Máquina</th>
-                    <th>Colocada em</th>
-                    <th>Acabou em</th>
+                    <th className="coil-date-heading">Colocada em</th>
+                    <th className="coil-date-heading">Acabou em</th>
                     <th>Status</th>
                     <th>Bobina</th>
                     <th>Fabricante</th>
@@ -586,10 +586,22 @@ export function CoilsPanel({
                   {shownCoils.map((c) => (
                     <tr key={c.id}>
                       <td>{c.machine_number || '—'}</td>
-                      <td>
-                        {c.installed_on ? fmtDate(c.installed_on) : 'Não informado'}
+                      <td className="coil-date-cell">
+                        <strong>
+                          {c.installed_on ? fmtDate(c.installed_on) : 'Não informado'}
+                        </strong>
                       </td>
-                      <td>{c.finished_on ? fmtDate(c.finished_on) : '—'}</td>
+                      <td
+                        className={
+                          c.finished_on
+                            ? 'coil-date-cell coil-date-finished'
+                            : 'coil-date-cell coil-date-empty'
+                        }
+                      >
+                        <strong>
+                          {c.finished_on ? fmtDate(c.finished_on) : '—'}
+                        </strong>
+                      </td>
                       <td>
                         {c.is_finalized === undefined
                           ? 'Não informado'
@@ -667,12 +679,21 @@ export function CoilsPanel({
                             ? 'Finalizada'
                             : 'Em uso'}
                       </strong>
-                      <span>
-                        Colocada:{' '}
-                        {c.installed_on ? fmtDate(c.installed_on) : 'Não informado'}
-                      </span>
-                      <span>
-                        Acabou: {c.finished_on ? fmtDate(c.finished_on) : '—'}
+                      <span className="mobile-coil-dates">
+                        <span className="mobile-coil-date">
+                          <strong>Colocada:</strong>{' '}
+                          {c.installed_on ? fmtDate(c.installed_on) : 'Não informado'}
+                        </span>
+                        <span
+                          className={
+                            c.finished_on
+                              ? 'mobile-coil-date mobile-coil-date-finished'
+                              : 'mobile-coil-date mobile-coil-date-empty'
+                          }
+                        >
+                          <strong>Acabou:</strong>{' '}
+                          {c.finished_on ? fmtDate(c.finished_on) : '—'}
+                        </span>
                       </span>
                       <span>NF {c.invoice_number || '—'}</span>
                       <span aria-hidden="true" className="meta-sep">
