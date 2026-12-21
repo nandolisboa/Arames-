@@ -93,35 +93,24 @@ describe('CoilsPanel', () => {
     expect(screen.getByLabelText('Sim, acabou')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
 
-    // The dated list stays hidden until the user chooses to view it.
+    // Lista corrida em sequência, sem agrupar por dia e sem botão de data.
     expect(document.querySelector('.operator-toggle')).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Ver lista por data' }));
-    expect(document.querySelector('.operator-toggle')?.textContent).toContain(
-      '15/11/2026'
-    );
-    fireEvent.click(screen.getByRole('button', { name: 'Ocultar lista por data' }));
-    expect(document.querySelector('.operator-toggle')).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Ver lista por data' }));
+    expect(screen.queryByRole('button', { name: /lista por data/ })).toBeNull();
+    // Default filter is active: c1 (colocada 15/11) aparece; c2 finalizada não.
+    expect(screen.getAllByText(/15\/11\/2026/).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/14\/11\/2026/)).toBeNull();
 
     // Filter to active ("Em uso")
     const filterGroup = screen.getByRole('group', {
       name: 'Filtrar bobinas por status',
     });
     fireEvent.click(within(filterGroup).getByRole('button', { name: 'Em uso' }));
-    expect(document.querySelector('.operator-toggle')?.textContent).toContain(
-      '15/11/2026'
-    );
-    expect(document.querySelector('.operator-toggle')?.textContent).not.toContain(
-      '10/11/2026'
-    );
+    expect(screen.getAllByText(/15\/11\/2026/).length).toBeGreaterThan(0);
 
-    // Filter to finished ("Finalizadas")
+    // Filter to finished ("Finalizadas"): mostra colocada e quando acabou.
     fireEvent.click(within(filterGroup).getByRole('button', { name: 'Finalizadas' }));
-    expect(document.querySelector('.operator-toggle')?.textContent).toContain(
-      '14/11/2026'
-    );
-    expect(document.querySelector('.operator-toggle')?.textContent).not.toContain(
-      '15/11/2026'
-    );
+    expect(screen.getAllByText(/10\/11\/2026/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/14\/11\/2026/).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/15\/11\/2026/)).toBeNull();
   });
 });
