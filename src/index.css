@@ -1971,35 +1971,35 @@ select.coil-month-filter {
     margin-left: auto;
   }
 
-.mobile-coil-dates {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  flex-basis: 100%;
-}
-.mobile-coil-date {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 8px;
-  border-radius: 999px;
-  background: var(--coil-date-accent-bg);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.mobile-coil-date strong {
-  font-weight: 800;
-}
-.mobile-coil-date-finished {
-  background: var(--coil-date-finished-bg);
-}
-.mobile-coil-date-empty {
-  color: var(--muted);
-}
+  .mobile-coil-dates {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex-basis: 100%;
+  }
+  .mobile-coil-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: var(--coil-date-accent-bg);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .mobile-coil-date strong {
+    font-weight: 800;
+  }
+  .mobile-coil-date-finished {
+    background: var(--coil-date-finished-bg);
+  }
+  .mobile-coil-date-empty {
+    color: var(--muted);
+  }
   .mobile-record-actions .btn {
     min-height: 38px;
     padding: 6px 12px;

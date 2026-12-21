@@ -598,9 +598,7 @@ export function CoilsPanel({
                             : 'coil-date-cell coil-date-empty'
                         }
                       >
-                        <strong>
-                          {c.finished_on ? fmtDate(c.finished_on) : '—'}
-                        </strong>
+                        <strong>{c.finished_on ? fmtDate(c.finished_on) : '—'}</strong>
                       </td>
                       <td>
                         {c.is_finalized === undefined
