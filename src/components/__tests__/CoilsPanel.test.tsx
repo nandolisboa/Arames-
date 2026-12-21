@@ -96,21 +96,24 @@ describe('CoilsPanel', () => {
     // Lista corrida em sequência, sem agrupar por dia e sem botão de data.
     expect(document.querySelector('.operator-toggle')).toBeNull();
     expect(screen.queryByRole('button', { name: /lista por data/ })).toBeNull();
-    // Default filter is active: c1 (colocada 15/11) aparece; c2 finalizada não.
-    expect(screen.getAllByText(/15\/11\/2026/).length).toBeGreaterThan(0);
-    expect(screen.queryByText(/14\/11\/2026/)).toBeNull();
+    // Verify the list independently from the persistent machine status cards.
+    const records = document.getElementById('coilsRecords');
+    expect(records).not.toBeNull();
+    const list = within(records!);
+    expect(list.getAllByText(/15\/11\/2026/).length).toBeGreaterThan(0);
+    expect(list.queryByText(/14\/11\/2026/)).toBeNull();
 
     // Filter to active ("Em uso")
     const filterGroup = screen.getByRole('group', {
       name: 'Filtrar bobinas por status',
     });
     fireEvent.click(within(filterGroup).getByRole('button', { name: 'Em uso' }));
-    expect(screen.getAllByText(/15\/11\/2026/).length).toBeGreaterThan(0);
+    expect(list.getAllByText(/15\/11\/2026/).length).toBeGreaterThan(0);
 
     // Filter to finished ("Finalizadas"): mostra colocada e quando acabou.
     fireEvent.click(within(filterGroup).getByRole('button', { name: 'Finalizadas' }));
-    expect(screen.getAllByText(/10\/11\/2026/).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/14\/11\/2026/).length).toBeGreaterThan(0);
-    expect(screen.queryByText(/15\/11\/2026/)).toBeNull();
+    expect(list.getAllByText(/10\/11\/2026/).length).toBeGreaterThan(0);
+    expect(list.getAllByText(/14\/11\/2026/).length).toBeGreaterThan(0);
+    expect(list.queryByText(/15\/11\/2026/)).toBeNull();
   });
 });
