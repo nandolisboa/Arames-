@@ -3669,3 +3669,39 @@ select.coil-month-filter {
     width: 100%;
   }
 }
+
+/* Arames app (APK/WebView) + small phones: full-bleed, safe areas, readable tap targets */
+@media (max-width: 760px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  .wrap {
+    padding-top: calc(10px + env(safe-area-inset-top));
+  }
+  .card {
+    border-radius: 14px;
+  }
+  input:not([type='checkbox']),
+  select,
+  textarea {
+    font-size: 16px;
+  } /* stops Android/iOS auto-zoom on focus */
+  .btn {
+    min-height: 44px;
+  }
+  .login-shell {
+    min-height: 100dvh;
+    align-items: flex-start;
+    padding-top: calc(28px + env(safe-area-inset-top));
+  }
+}
+.arames-app-mode .login-shell {
+  padding-top: calc(20px + env(safe-area-inset-top));
+}
+.arames-app-mode .wrap {
+  padding-top: calc(12px + env(safe-area-inset-top));
+}

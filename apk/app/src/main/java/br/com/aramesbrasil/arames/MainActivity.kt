@@ -19,7 +19,11 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.ProgressBar
 import androidx.appcompat.app.AppCompatActivity
+import android.view.ViewGroup
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updateLayoutParams
 
 class MainActivity : AppCompatActivity() {
 
@@ -56,6 +60,12 @@ class MainActivity : AppCompatActivity() {
         root.addView(webView)
         root.addView(progressBar, lp)
         setContentView(root)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            insets
+        }
+        ViewCompat.requestApplyInsets(root)
 
         configureWebView()
         if (savedInstanceState == null) {
@@ -77,6 +87,9 @@ class MainActivity : AppCompatActivity() {
             allowContentAccess = false
             builtInZoomControls = true
             displayZoomControls = false
+            useWideViewPort = true
+            loadWithOverviewMode = true
+            textZoom = 100
             setSupportMultipleWindows(false)
             mediaPlaybackRequiresUserGesture = false
             userAgentString = userAgentString + " AramesBrasilApp/1.0"
