@@ -1,1 +1,127 @@
-aW1wb3J0IHsgZmlyZUV2ZW50LCByZW5kZXIsIHNjcmVlbiwgd2l0aGluIH0gZnJvbSAnQHRlc3RpbmctbGlicmFyeS9yZWFjdCc7CmltcG9ydCB7IGRlc2NyaWJlLCBleHBlY3QsIGl0LCB2aSB9IGZyb20gJ3ZpdGVzdCc7CmltcG9ydCB0eXBlIHsgQ29pbFJvdyB9IGZyb20gJy4uLy4uL3R5cGVzJzsKaW1wb3J0IHsgQ29pbHNQYW5lbCB9IGZyb20gJy4uL0NvaWxzUGFuZWwnOwoKY29uc3QgU0FNUExFX0NPSUxTOiBDb2lsUm93W10gPSBbCiAgewogICAgaWQ6ICdjMScsCiAgICBtYWNoaW5lX251bWJlcjogMSwKICAgIGluc3RhbGxlZF9vbjogJzIwMjYtMTEtMTUnLAogICAgZmluaXNoZWRfb246IG51bGwsCiAgICBpc19maW5hbGl6ZWQ6IGZhbHNlLAogICAgZ2F1Z2U6ICc0LDInLAogICAgbWFudWZhY3R1cmVyOiAnR2VyZGF1JywKICAgIGludm9pY2VfbnVtYmVyOiAnMTAwMScsCiAgICBpbnZvaWNlX3NlcmllczogJzEnLAogICAgd2VpZ2h0X2tnOiAxMjAwLAogICAgd2VpZ2h0X3NvdXJjZTogJ0VUSVFVRVRBJywKICAgIHdlaWdodF9sYWJlbF9rZzogMTIwMCwKICAgIHdlaWdodF9zY2FsZV9rZzogbnVsbCwKICAgIGNyZWF0ZWRfYXQ6ICcyMDI2LTExLTE1VDA4OjAwOjAwWicsCiAgfSwKICB7CiAgICBpZDogJ2MyJywKICAgIG1hY2hpbmVfbnVtYmVyOiAzLAogICAgaW5zdGFsbGVkX29uOiAnMjAyNi0xMS0xMCcsCiAgICBmaW5pc2hlZF9vbjogJzIwMjYtMTEtMTQnLAogICAgaXNfZmluYWxpemVkOiB0cnVlLAogICAgZ2F1Z2U6ICc1LDAnLAogICAgbWFudWZhY3R1cmVyOiAnQmVsZ28nLAogICAgaW52b2ljZV9udW1iZXI6ICc5OTgnLAogICAgaW52b2ljZV9zZXJpZXM6ICcxJywKICAgIHdlaWdodF9rZzogMTEwMCwKICAgIHdlaWdodF9zb3VyY2U6ICdCQUxBTkNBJywKICAgIHdlaWdodF9sYWJlbF9rZzogbnVsbCwKICAgIHdlaWdodF9zY2FsZV9rZzogMTEwMCwKICAgIGNyZWF0ZWRfYXQ6ICcyMDI2LTExLTEwVDA4OjAwOjAwWicsCiAgfSwKXTsKCmRlc2NyaWJlKCdDb2lsc1BhbmVsJywgKCkgPT4gewogIGl0KCdkaXNwbGF5cyBhY3RpdmUgY29pbCBzdGF0dXMgZm9yIE1hY2hpbmVzIDEtNSBhbmQgZmlsdGVycyBjb2lscyBieSBzdGF0dXMnLCAoKSA9PiB7CiAgICByZW5kZXIoCiAgICAgIDxDb2lsc1BhbmVsCiAgICAgICAgY2FuU2VlQ29pbHMKICAgICAgICBjb2lsUm93cz17U0FNUExFX0NPSUxTfQogICAgICAgIG1hY2hpbmVTdGF0dXNlcz17WzEsIDIsIDMsIDQsIDVdLm1hcCgobWFjaGluZV9udW1iZXIpID0+ICh7CiAgICAgICAgICBtYWNoaW5lX251bWJlciwKICAgICAgICAgIGlzX2FjdGl2ZTogdHJ1ZSwKICAgICAgICB9KSl9CiAgICAgICAgbWFjaGluZVN0YXR1c0Vycm9yPSIiCiAgICAgICAgb25VcGRhdGVNYWNoaW5lU3RhdHVzPXt2aS5mbihhc3luYyAoKSA9PiB0cnVlKX0KICAgICAgICBjb2lsc0Vycm9yPSIiCiAgICAgICAgY29pbHNMb2FkZWQKICAgICAgICBjb2lsc0xvYWRpbmc9e2ZhbHNlfQogICAgICAgIGN1cnJlbnRNb250aD0iMjAyNi0xMSIKICAgICAgICBpc0FkbWluCiAgICAgICAgdG9kYXlTdHI9IjIwMjYtMTEtMTUiCiAgICAgICAgdmlzaWJsZQogICAgICAgIG9uTm90aWZ5PXt2aS5mbigpfQogICAgICAgIG9uU2F2ZUNvaWw9e3ZpLmZuKGFzeW5jICgpID0+IHRydWUpfQogICAgICAgIG9uVXBkYXRlQ29pbD17dmkuZm4oYXN5bmMgKCkgPT4gdHJ1ZSl9CiAgICAgIC8+CiAgICApOwoKICAgIGNvbnN0IHN0YXR1c0dyaWQgPSBzY3JlZW4uZ2V0QnlMYWJlbFRleHQoJ0JvYmluYXMgZW0gdXNvIHBvciBtw6FxdWluYScpOwogICAgZXhwZWN0KHdpdGhpbihzdGF0dXNHcmlkKS5nZXRCeVRleHQoJ03DoXF1aW5hIDEnKSkudG9CZVRydXRoeSgpOwogICAgZXhwZWN0KHdpdGhpbihzdGF0dXNHcmlkKS5nZXRCeVRleHQoJzQsMiBtbScpKS50b0JlVHJ1dGh5KCk7CiAgICBleHBlY3Qod2l0aGluKHN0YXR1c0dyaWQpLmdldEJ5VGV4dCgnR2VyZGF1JykpLnRvQmVUcnV0aHkoKTsKICAgIGV4cGVjdCh3aXRoaW4oc3RhdHVzR3JpZCkuZ2V0QnlUZXh0KCdNw6FxdWluYSAyJykpLnRvQmVUcnV0aHkoKTsKICAgIGV4cGVjdCh3aXRoaW4oc3RhdHVzR3JpZCkuZ2V0QWxsQnlUZXh0KCdTZW0gYm9iaW5hIGVtIHVzbycpKS50b0hhdmVMZW5ndGgoNCk7CgogICAgLy8gVGhlIGNvbXBsZXRlIG1hY2hpbmUgY2FyZCBvcGVucyB0aGUgbWF0ZXJpYWwtY2hhbmdlIHNjcmVlbi4KICAgIGZpcmVFdmVudC5jbGljaygKICAgICAgd2l0aGluKHN0YXR1c0dyaWQpLmdldEJ5Um9sZSgnYnV0dG9uJywgewogICAgICAgIG5hbWU6IC9Nw6FxdWluYSAxLCBlbSBmdW5jaW9uYW1lbnRvLCBlbSB1c28vLAogICAgICB9KQogICAgKTsKICAgIGV4cGVjdCgKICAgICAgc2NyZWVuLmdldEJ5Um9sZSgnaGVhZGluZycsIHsgbmFtZTogL03DoXF1aW5hIDEgwrcgdHJvY2FyIG1hdGVyaWFsLyB9KQogICAgKS50b0JlVHJ1dGh5KCk7CiAgICBleHBlY3QoCiAgICAgIHNjcmVlbi5xdWVyeUJ5Um9sZSgnY29tYm9ib3gnLCB7IG5hbWU6IC9NYXRlcmlhbCBxdWUgdmFpIGVudHJhci8gfSkKICAgICkudG9CZU51bGwoKTsKICAgIGZpcmVFdmVudC5jbGljaygKICAgICAgc2NyZWVuLmdldEJ5Um9sZSgnYnV0dG9uJywgeyBuYW1lOiAvU2VsZWNpb25lIHVtIG1hdGVyaWFsIGNhZGFzdHJhZG8vIH0pCiAgICApOwogICAgZXhwZWN0KAogICAgICBzY3JlZW4uZ2V0QnlSb2xlKCdsaXN0Ym94JywgeyBuYW1lOiAnTWF0ZXJpYWwgcXVlIHZhaSBlbnRyYXInIH0pCiAgICApLnRvQmVUcnV0aHkoKTsKICAgIGV4cGVjdChzY3JlZW4uZ2V0QnlUZXh0KCdOw6NvIGjDoSBtYXRlcmlhbCBsaXZyZSBjYWRhc3RyYWRvLicpKS50b0JlVHJ1dGh5KCk7CiAgICBleHBlY3Qoc2NyZWVuLmdldEJ5VGV4dCgnTsOjbywgdm91IHRyb2NhciBhbnRlcyBkZSBhY2FiYXInKSkudG9CZVRydXRoeSgpOwogICAgZXhwZWN0KHNjcmVlbi5nZXRCeUxhYmVsVGV4dCgnU2ltLCBhY2Fib3UnKSkudG9CZVRydXRoeSgpOwogICAgZmlyZUV2ZW50LmNsaWNrKHNjcmVlbi5nZXRCeVJvbGUoJ2J1dHRvbicsIHsgbmFtZTogJ0NhbmNlbGFyJyB9KSk7CgogICAgLy8gTGlzdGEgY29ycmlkYSBlbSBzZXF1w6puY2lhLCBzZW0gYWdydXBhciBwb3IgZGlhIGUgc2VtIGJvdMOjbyBkZSBkYXRhLgogICAgZXhwZWN0KGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoJy5vcGVyYXRvci10b2dnbGUnKSkudG9CZU51bGwoKTsKICAgIGV4cGVjdChzY3JlZW4ucXVlcnlCeVJvbGUoJ2J1dHRvbicsIHsgbmFtZTogL2xpc3RhIHBvciBkYXRhLyB9KSkudG9CZU51bGwoKTsKICAgIC8vIERlZmF1bHQgZmlsdGVyIGlzIGFjdGl2ZTogYzEgKGNvbG9jYWRhIDE1LzExKSBhcGFyZWNlOyBjMiBmaW5hbGl6YWRhIG7Do28uCiAgICBleHBlY3Qoc2NyZWVuLmdldEFsbEJ5VGV4dCgvMTVcLzExXC8yMDI2LykubGVuZ3RoKS50b0JlR3JlYXRlclRoYW4oMCk7CiAgICBleHBlY3Qoc2NyZWVuLnF1ZXJ5QnlUZXh0KC8xNFwvMTFcLzIwMjYvKSkudG9CZU51bGwoKTsKCiAgICAvLyBGaWx0ZXIgdG8gYWN0aXZlICgiRW0gdXNvIikKICAgIGNvbnN0IGZpbHRlckdyb3VwID0gc2NyZWVuLmdldEJ5Um9sZSgnZ3JvdXAnLCB7CiAgICAgIG5hbWU6ICdGaWx0cmFyIGJvYmluYXMgcG9yIHN0YXR1cycsCiAgICB9KTsKICAgIGZpcmVFdmVudC5jbGljayh3aXRoaW4oZmlsdGVyR3JvdXApLmdldEJ5Um9sZSgnYnV0dG9uJywgeyBuYW1lOiAnRW0gdXNvJyB9KSk7CiAgICBleHBlY3Qoc2NyZWVuLmdldEFsbEJ5VGV4dCgvMTVcLzExXC8yMDI2LykubGVuZ3RoKS50b0JlR3JlYXRlclRoYW4oMCk7CgogICAgLy8gRmlsdGVyIHRvIGZpbmlzaGVkICgiRmluYWxpemFkYXMiKTogbW9zdHJhIGNvbG9jYWRhIGUgcXVhbmRvIGFjYWJvdS4KICAgIGZpcmVFdmVudC5jbGljayh3aXRoaW4oZmlsdGVyR3JvdXApLmdldEJ5Um9sZSgnYnV0dG9uJywgeyBuYW1lOiAnRmluYWxpemFkYXMnIH0pKTsKICAgIGV4cGVjdChzY3JlZW4uZ2V0QWxsQnlUZXh0KC8xMFwvMTFcLzIwMjYvKS5sZW5ndGgpLnRvQmVHcmVhdGVyVGhhbigwKTsKICAgIGV4cGVjdChzY3JlZW4uZ2V0QWxsQnlUZXh0KC8xNFwvMTFcLzIwMjYvKS5sZW5ndGgpLnRvQmVHcmVhdGVyVGhhbigwKTsKICAgIGV4cGVjdChzY3JlZW4ucXVlcnlCeVRleHQoLzE1XC8xMVwvMjAyNi8pKS50b0JlTnVsbCgpOwogIH0pOwp9KTsKCg==
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import type { CoilRow } from '../../types';
+import { CoilsPanel } from '../CoilsPanel';
+
+const SAMPLE_COILS: CoilRow[] = [
+  {
+    id: 'c1',
+    machine_number: 1,
+    installed_on: '2026-11-15',
+    finished_on: null,
+    is_finalized: false,
+    gauge: '4,2',
+    manufacturer: 'Gerdau',
+    invoice_number: '1001',
+    invoice_series: '1',
+    weight_kg: 1200,
+    weight_source: 'ETIQUETA',
+    weight_label_kg: 1200,
+    weight_scale_kg: null,
+    created_at: '2026-11-15T08:00:00Z',
+  },
+  {
+    id: 'c2',
+    machine_number: 3,
+    installed_on: '2026-11-10',
+    finished_on: '2026-11-14',
+    is_finalized: true,
+    gauge: '5,0',
+    manufacturer: 'Belgo',
+    invoice_number: '998',
+    invoice_series: '1',
+    weight_kg: 1100,
+    weight_source: 'BALANCA',
+    weight_label_kg: null,
+    weight_scale_kg: 1100,
+    created_at: '2026-11-10T08:00:00Z',
+  },
+];
+
+describe('CoilsPanel', () => {
+  it('displays active coil status for Machines 1-5 and filters coils by status', () => {
+    render(
+      <CoilsPanel
+        canSeeCoils
+        coilRows={SAMPLE_COILS}
+        machineStatuses={[1, 2, 3, 4, 5].map((machine_number) => ({
+          machine_number,
+          is_active: true,
+        }))}
+        machineStatusError=""
+        onUpdateMachineStatus={vi.fn(async () => true)}
+        coilsError=""
+        coilsLoaded
+        coilsLoading={false}
+        currentMonth="2026-11"
+        isAdmin
+        todayStr="2026-11-15"
+        visible
+        onNotify={vi.fn()}
+        onSaveCoil={vi.fn(async () => true)}
+        onUpdateCoil={vi.fn(async () => true)}
+      />
+    );
+
+    const statusGrid = screen.getByLabelText('Bobinas em uso por máquina');
+    expect(within(statusGrid).getByText('Máquina 1')).toBeTruthy();
+    expect(within(statusGrid).getByText('4,2 mm')).toBeTruthy();
+    expect(within(statusGrid).getByText('Gerdau')).toBeTruthy();
+    expect(within(statusGrid).getByText('Máquina 2')).toBeTruthy();
+    expect(within(statusGrid).getAllByText('Sem bobina em uso')).toHaveLength(4);
+
+    // The complete machine card opens the material-change screen.
+    fireEvent.click(
+      within(statusGrid).getByRole('button', {
+        name: /Máquina 1, em funcionamento, em uso/,
+      })
+    );
+    expect(
+      screen.getByRole('heading', { name: /Máquina 1 · trocar material/ })
+    ).toBeTruthy();
+    expect(
+      screen.queryByRole('combobox', { name: /Material que vai entrar/ })
+    ).toBeNull();
+    fireEvent.click(
+      screen.getByRole('button', { name: /Selecione um material cadastrado/ })
+    );
+    expect(
+      screen.getByRole('listbox', { name: 'Material que vai entrar' })
+    ).toBeTruthy();
+    expect(screen.getByText('Não há material livre cadastrado.')).toBeTruthy();
+    expect(screen.getByText('Não, vou trocar antes de acabar')).toBeTruthy();
+    expect(screen.getByLabelText('Sim, acabou')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
+
+    // The dated list stays hidden until the user chooses to view it.
+    expect(document.querySelector('.operator-toggle')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Ver lista por data' }));
+    expect(document.querySelector('.operator-toggle')?.textContent).toContain(
+      '15/11/2026'
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Ocultar lista por data' }));
+    expect(document.querySelector('.operator-toggle')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Ver lista por data' }));
+
+    // Filter to active ("Em uso")
+    const filterGroup = screen.getByRole('group', {
+      name: 'Filtrar bobinas por status',
+    });
+    fireEvent.click(within(filterGroup).getByRole('button', { name: 'Em uso' }));
+    expect(document.querySelector('.operator-toggle')?.textContent).toContain(
+      '15/11/2026'
+    );
+    expect(document.querySelector('.operator-toggle')?.textContent).not.toContain(
+      '10/11/2026'
+    );
+
+    // Filter to finished ("Finalizadas")
+    fireEvent.click(within(filterGroup).getByRole('button', { name: 'Finalizadas' }));
+    expect(document.querySelector('.operator-toggle')?.textContent).toContain(
+      '14/11/2026'
+    );
+    expect(document.querySelector('.operator-toggle')?.textContent).not.toContain(
+      '15/11/2026'
+    );
+  });
+});
