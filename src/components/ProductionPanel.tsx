@@ -68,7 +68,10 @@ const fmtDayLabel = (iso: string): string => {
 };
 
 const weekKeyAndLabel = (iso: string): { key: string; label: string } => {
-  const [yStr, mStr, dStr] = iso.split('-').map(Number);
+  const parts = iso.split('-').map(Number);
+  const yStr = parts[0] ?? 0;
+  const mStr = parts[1] ?? 1;
+  const dStr = parts[2] ?? 1;
   const d = new Date(yStr, (mStr || 1) - 1, dStr || 1);
   if (Number.isNaN(d.getTime())) return { key: iso, label: iso };
   // Segunda-feira da semana (semana seg-dom)
