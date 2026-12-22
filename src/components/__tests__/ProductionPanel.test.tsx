@@ -107,23 +107,22 @@ describe('ProductionPanel', () => {
     );
   });
 
-  it('prefills form without editing id when clicking Repetir on a record', () => {
-    const onNotify = vi.fn();
-    render(
+  it('does not show Repetir button on records (Alterar/Apagar remain for admin)', () => {
+    const { container } = render(
       <ProductionPanel
         allRows={SAMPLE_ROWS}
         currentMonth="2026-11"
         goalTargets={DEFAULT_GOALS}
-        isAdmin={false}
+        isAdmin
         loadError=""
         loadingRows={false}
         onlineOperators={new Set(['Fernando'])}
-        profile={{ display_name: 'Fernando', role: 'operator' }}
+        profile={{ display_name: 'Fernando', role: 'master' }}
         readAll={false}
         todayStr="2026-11-15"
         visible
         onDeleteProduction={vi.fn(async () => {})}
-        onNotify={onNotify}
+        onNotify={vi.fn()}
         onRetryLoad={vi.fn()}
         onLoadHistory={vi.fn()}
         historyLoading={false}
@@ -131,25 +130,10 @@ describe('ProductionPanel', () => {
         onSaveProduction={vi.fn(async () => ({ ok: true }))}
       />
     );
-
-    const repeatButtons = screen.getAllByRole('button', { name: 'Repetir' });
-    const lastRepeatBtn = repeatButtons.at(-1);
-    expect(lastRepeatBtn).toBeDefined();
-    if (lastRepeatBtn) fireEvent.click(lastRepeatBtn);
-
-    expect(
-      screen.getByRole('button', { name: 'Data: 15/11/2026. Abrir calendário' })
-    ).toBeTruthy();
-    expect((screen.getByLabelText('ESTRIBO') as HTMLInputElement).value).toBe('15x25');
-    expect(
-      (screen.getByLabelText('QUANTIDADE DE ESTRIBOS') as HTMLInputElement).value
-    ).toBe('250');
-    expect(
-      (screen.getByLabelText('QUANTIDADE DE PACOTES') as HTMLInputElement).value
-    ).toBe('');
-    expect(screen.getByRole('button', { name: 'Limpar' })).toBeTruthy();
-    expect(onNotify).toHaveBeenCalledWith(
-      'Dados preenchidos — informe a quantidade de pacotes.'
-    );
+    expect(screen.queryAllByRole('button', { name: 'Repetir' })).toHaveLength(0);
+    expect(container.textContent).not.toContain('Repetir');
+    // Admin actions still present (desktop table and/or mobile cards)
+    expect(screen.getAllByRole('button', { name: 'Alterar' }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('button', { name: 'Apagar' }).length).toBeGreaterThan(0);
   });
 });
