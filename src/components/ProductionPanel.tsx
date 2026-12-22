@@ -52,10 +52,9 @@ interface ProductionPanelProps {
   onNotify: (msg: string) => void;
 }
 
-export type ProductionViewMode = 'operator' | 'day' | 'week' | 'production' | 'month';
+export type ProductionViewMode = 'day' | 'week' | 'production' | 'month';
 
 const VIEW_MODE_OPTIONS: { value: ProductionViewMode; label: string }[] = [
-  { value: 'operator', label: 'Por operador' },
   { value: 'day', label: 'Por dia' },
   { value: 'week', label: 'Por semana' },
   { value: 'production', label: 'Por produção' },
@@ -106,9 +105,8 @@ const groupLabel = (mode: ProductionViewMode, r: ProductionRow): string => {
       return fmtMonthYear(iso.slice(0, 7));
     case 'production':
       return `${r.measure || '—'} · ${r.gauge} mm · ${r.package_type}`;
-    case 'operator':
     default:
-      return String(r.operator || '—');
+      return fmtDayLabel(iso);
   }
 };
 
@@ -123,9 +121,8 @@ const groupKey = (mode: ProductionViewMode, r: ProductionRow): string => {
       return iso.slice(0, 7);
     case 'production':
       return `${r.measure}|${r.gauge}|${r.package_type}`;
-    case 'operator':
     default:
-      return String(r.operator || '—');
+      return iso;
   }
 };
 
@@ -149,7 +146,6 @@ export function ProductionPanel({
   historyLoading,
   historyLoadError,
   allRows,
-  onlineOperators,
   onSaveProduction,
   onDeleteProduction,
   onNotify,
@@ -161,17 +157,11 @@ export function ProductionPanel({
   );
 
   const [dateFilter, setDateFilter] = useState<DateFilter>('month');
-  const [viewMode, setViewMode] = useState<ProductionViewMode>('operator');
+  const [viewMode, setViewMode] = useState<ProductionViewMode>('day');
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   const [selectedDay, setSelectedDay] = useState('');
   const [productionSearch, setProductionSearch] = useState('');
   const [pages, setPages] = useState<Record<string, number>>({});
-  const [expandedOperators, setExpandedOperators] = useState<Record<string, boolean>>(
-    {}
-  );
-  const [searchExpandedOperators, setSearchExpandedOperators] = useState<
-    Record<string, boolean>
-  >({});
 
   const [printOperator, setPrintOperator] = useState<PrintOperatorFilter>('all');
   const [pdfPreview, setPdfPreview] = useState<PdfPreviewData | null>(null);
@@ -253,16 +243,7 @@ export function ProductionPanel({
 
   const productionGroups: ProductionGroup[] = useMemo(() => {
     const map = new Map<string, ProductionGroup>();
-    const allowedOps: string[] = readAll
-      ? [...OPERATORS]
-      : profile?.display_name
-        ? [profile.display_name]
-        : [];
-    const visibleRows =
-      viewMode === 'operator'
-        ? filteredRows.filter((r) => allowedOps.includes(String(r.operator)))
-        : filteredRows;
-    for (const r of visibleRows) {
+    for (const r of filteredRows) {
       const key = groupKey(viewMode, r);
       let g = map.get(key);
       if (!g) {
@@ -276,7 +257,7 @@ export function ProductionPanel({
     // Mais recente primeiro dentro do periodo; por producao, maior total primeiro.
     if (viewMode === 'production') {
       groups.sort((a, b) => b.total - a.total);
-    } else if (viewMode !== 'operator') {
+    } else {
       groups.sort((a, b) => (a.key < b.key ? 1 : a.key > b.key ? -1 : 0));
     }
     for (const g of groups) {
@@ -289,7 +270,7 @@ export function ProductionPanel({
       );
     }
     return groups;
-  }, [filteredRows, viewMode, readAll, profile?.display_name]);
+  }, [filteredRows, viewMode]);
 
   const activeFilterNote = useMemo(() => {
     const parts: string[] = [
@@ -320,18 +301,8 @@ export function ProductionPanel({
   if (!visible) return null;
 
   const isAdministration = profile?.role === 'administration';
-  const opsToRender = readAll
-    ? OPERATORS
-    : profile?.display_name
-      ? [profile.display_name]
-      : [];
-  const isSingleOperator = !readAll && opsToRender.length === 1;
-
   const hasActiveFilter =
-    !!selectedDay ||
-    dateFilter !== 'month' ||
-    viewMode !== 'operator' ||
-    productionSearch.trim().length > 0;
+    !!selectedDay || dateFilter !== 'month' || productionSearch.trim().length > 0;
 
   return (
     <section
@@ -409,7 +380,6 @@ export function ProductionPanel({
             }
             if (productionSearch) {
               setProductionSearch('');
-              setSearchExpandedOperators({});
             }
             const savedMonth = productionDate.slice(0, 7);
             if (savedMonth < currentMonth) {
@@ -617,7 +587,6 @@ export function ProductionPanel({
               onChange={(e) => {
                 setProductionSearch(e.target.value);
                 setPages({});
-                setSearchExpandedOperators({});
               }}
             />
           </div>
@@ -637,8 +606,7 @@ export function ProductionPanel({
                   setDateFilter(opt.value);
                   setSelectedDay('');
                   setPages({});
-                  setSearchExpandedOperators({});
-                }}
+                  }}
               >
                 {opt.label}
               </button>
@@ -678,7 +646,6 @@ export function ProductionPanel({
                 setSelectedDay(date);
                 setDateFilter('month');
                 setPages({});
-                setSearchExpandedOperators({});
                 if (date.slice(0, 7) !== currentMonth) onLoadHistory();
               }}
             />
@@ -698,8 +665,7 @@ export function ProductionPanel({
                   onClick={() => {
                     setSelectedDay('');
                     setPages({});
-                    setSearchExpandedOperators({});
-                  }}
+                      }}
                 >
                   Limpar data
                 </button>
@@ -760,21 +726,11 @@ export function ProductionPanel({
           ) : (
             productionGroups.map((group) => {
               const list = group.rows;
-              const isOperatorMode = viewMode === 'operator';
-              const groupId = isOperatorMode ? group.title : `${viewMode}-${group.key}`;
+              const groupId = `${viewMode}-${group.key}`;
               const currentPage = pages[groupId] || 0;
               const sum = group.total;
               const displayTitle = group.title;
-              const presenceOp = isOperatorMode ? group.title : '';
-              const isOnline = presenceOp ? onlineOperators.has(presenceOp) : false;
-              // Operador: comportamento atual. Outros modos: expandido por padrao.
-              const isExpanded = isOperatorMode
-                ? hasActiveFilter
-                  ? searchExpandedOperators[groupId] !== false
-                  : isSingleOperator
-                    ? expandedOperators[groupId] !== false
-                    : !!expandedOperators[groupId]
-                : collapsedGroups[groupId] !== true;
+              const isExpanded = collapsedGroups[groupId] !== true;
 
               return (
                 <section key={groupId} className="operator">
@@ -783,40 +739,13 @@ export function ProductionPanel({
                     className="operator-title operator-toggle"
                     type="button"
                     onClick={() => {
-                      if (isOperatorMode) {
-                        if (hasActiveFilter) {
-                          setSearchExpandedOperators((prev) => ({
-                            ...prev,
-                            [groupId]: prev[groupId] === false,
-                          }));
-                        } else if (isSingleOperator) {
-                          setExpandedOperators((prev) => ({
-                            ...prev,
-                            [groupId]: prev[groupId] === false,
-                          }));
-                        } else {
-                          setExpandedOperators((prev) => ({
-                            ...prev,
-                            [groupId]: !prev[groupId],
-                          }));
-                        }
-                      } else {
-                        setCollapsedGroups((prev) => ({
-                          ...prev,
-                          [groupId]: prev[groupId] !== true,
-                        }));
-                      }
+                      setCollapsedGroups((prev) => ({
+                        ...prev,
+                        [groupId]: prev[groupId] !== true,
+                      }));
                     }}
                   >
                     <span className="presence-name">
-                      {isOperatorMode && (
-                        <span
-                          aria-label={isOnline ? 'Online' : 'Offline'}
-                          className={`presence-dot${isOnline ? ' is-online' : ''}`}
-                          role="img"
-                          title={isOnline ? 'Online' : 'Offline'}
-                        />
-                      )}
                       <span className="operator-btn-label">{displayTitle}</span>
                       <span aria-hidden="true" className="operator-chevron">
                         {isExpanded ? '▾' : '▸'}
