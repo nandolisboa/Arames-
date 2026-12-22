@@ -301,9 +301,6 @@ export function ProductionPanel({
   if (!visible) return null;
 
   const isAdministration = profile?.role === 'administration';
-  const hasActiveFilter =
-    !!selectedDay || dateFilter !== 'month' || productionSearch.trim().length > 0;
-
   return (
     <section
       className={`production-workspace${isAdministration ? ' is-readonly' : ''}`}
