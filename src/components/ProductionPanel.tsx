@@ -198,7 +198,6 @@ export function ProductionPanel({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-
   if (!visible) return null;
 
   const isAdministration = profile?.role === 'administration';
