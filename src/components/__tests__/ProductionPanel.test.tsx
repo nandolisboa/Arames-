@@ -66,7 +66,7 @@ describe('ProductionPanel', () => {
     expect(within(summaryStrip).getByText('Meta do mês')).toBeTruthy();
     expect(within(summaryStrip).getByText('1% (800 / 100.000)')).toBeTruthy();
 
-    const toggle = screen.getByRole('button', { name: /Fernando/i });
+    const toggle = screen.getByRole('button', { name: /15\/11\/2026/ });
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
   });
 
@@ -102,7 +102,7 @@ describe('ProductionPanel', () => {
     fireEvent.click(screen.getByRole('gridcell', { name: '14 novembro 2026' }));
     expect(screen.getByText('Produção de 14/11/2026')).toBeTruthy();
     expect(screen.getByText('500 peças no total')).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Fernando/i }).textContent).toContain(
+    expect(screen.getByRole('button', { name: /14\/11\/2026/ }).textContent).toContain(
       '500 peças'
     );
   });
