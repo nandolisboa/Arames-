@@ -198,13 +198,6 @@ export function ProductionPanel({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const beginRepeat = (r: ProductionRow) => {
-    setEditRequest(null);
-    setRepeatRequest((prev) => ({ row: r, seq: (prev?.seq ?? 0) + 1 }));
-    setMobileView('form');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    onNotify('Dados preenchidos — informe a quantidade de pacotes.');
-  };
 
   if (!visible) return null;
 
@@ -684,7 +677,6 @@ export function ProductionPanel({
                       onPageChange={(nextPage) =>
                         setPages((prev) => ({ ...prev, [op]: nextPage }))
                       }
-                      onRepeat={!isAdministration ? beginRepeat : undefined}
                     />
                   )}
                 </section>

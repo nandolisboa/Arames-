@@ -9,7 +9,6 @@ interface ProductionRecordsListProps {
   onPageChange: (nextPage: number) => void;
   onEdit?: (row: ProductionRow) => void;
   onDelete?: (row: ProductionRow) => void;
-  onRepeat?: (row: ProductionRow) => void;
 }
 
 export function ProductionRecordsList({
@@ -19,13 +18,12 @@ export function ProductionRecordsList({
   onPageChange,
   onEdit,
   onDelete,
-  onRepeat,
 }: ProductionRecordsListProps) {
   const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
   const safePage = Math.min(currentPage, pageCount - 1);
   const shown = rows.slice(safePage * PAGE_SIZE, (safePage + 1) * PAGE_SIZE);
   const canMutate = isAdmin && !!onEdit && !!onDelete;
-  const hasActions = canMutate || !!onRepeat;
+  const hasActions = canMutate;
 
   return (
     <>
@@ -62,15 +60,6 @@ export function ProductionRecordsList({
                 </td>
                 {hasActions && (
                   <td className="saved-actions">
-                    {onRepeat && (
-                      <button
-                        className="btn secondary small"
-                        type="button"
-                        onClick={() => onRepeat(r)}
-                      >
-                        Repetir
-                      </button>
-                    )}
                     {canMutate && (
                       <>
                         <button
@@ -131,15 +120,6 @@ export function ProductionRecordsList({
               </div>
               {hasActions && (
                 <div className="mobile-record-actions">
-                  {onRepeat && (
-                    <button
-                      className="btn secondary small"
-                      type="button"
-                      onClick={() => onRepeat(r)}
-                    >
-                      Repetir
-                    </button>
-                  )}
                   {canMutate && (
                     <>
                       <button
