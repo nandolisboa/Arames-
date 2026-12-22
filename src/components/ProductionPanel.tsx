@@ -606,7 +606,7 @@ export function ProductionPanel({
                   setDateFilter(opt.value);
                   setSelectedDay('');
                   setPages({});
-                  }}
+                }}
               >
                 {opt.label}
               </button>
@@ -665,7 +665,7 @@ export function ProductionPanel({
                   onClick={() => {
                     setSelectedDay('');
                     setPages({});
-                      }}
+                  }}
                 >
                   Limpar data
                 </button>
