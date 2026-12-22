@@ -646,7 +646,7 @@ export function ProductionPanel({
           </div>
           <div
             aria-label="Estilo de visualização das produções"
-            className="period-filter-group"
+            className="period-filter-group view-mode-group"
             role="group"
           >
             {VIEW_MODE_OPTIONS.map((opt) => (
