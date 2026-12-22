@@ -107,7 +107,7 @@ describe('ProductionPanel', () => {
     );
   });
 
-  it('does not show Repetir button on records (Alterar/Apagar remain for admin)', () => {
+  it('does not show Repetir; Alterar/Apagar remain for admin', () => {
     const { container } = render(
       <ProductionPanel
         allRows={SAMPLE_ROWS}
@@ -133,7 +133,11 @@ describe('ProductionPanel', () => {
     expect(screen.queryAllByRole('button', { name: 'Repetir' })).toHaveLength(0);
     expect(container.textContent).not.toContain('Repetir');
     // Admin actions still present (desktop table and/or mobile cards)
-    expect(screen.getAllByRole('button', { name: 'Alterar' }).length).toBeGreaterThan(0);
-    expect(screen.getAllByRole('button', { name: 'Apagar' }).length).toBeGreaterThan(0);
+    expect(
+      screen.getAllByRole('button', { name: 'Alterar' }).length
+    ).toBeGreaterThan(0);
+    expect(
+      screen.getAllByRole('button', { name: 'Apagar' }).length
+    ).toBeGreaterThan(0);
   });
 });

@@ -77,10 +77,11 @@ const weekKeyAndLabel = (iso: string): { key: string; label: string } => {
   monday.setDate(d.getDate() - dow);
   const sunday = new Date(monday);
   sunday.setDate(monday.getDate() + 6);
+  const pad = (n: number) => String(n).padStart(2, '0');
   const f = (x: Date) =>
-    `${String(x.getDate()).padStart(2, '0')}/${String(x.getMonth() + 1).padStart(2, '0')}/${x.getFullYear()}`;
+    `${pad(x.getDate())}/${pad(x.getMonth() + 1)}/${x.getFullYear()}`;
   const mk = (x: Date) =>
-    `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+    `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`;
   return { key: mk(monday), label: `Semana de ${f(monday)} a ${f(sunday)}` };
 };
 
@@ -763,8 +764,7 @@ export function ProductionPanel({
               const displayTitle = group.title;
               const presenceOp = isOperatorMode ? group.title : '';
               const isOnline = presenceOp ? onlineOperators.has(presenceOp) : false;
-              // Operador: mantem comportamento atual (expande padrao p/ operador unico / filtro).
-              // Outros modos: expandido por padrao; clique recolhe.
+              // Operador: comportamento atual. Outros modos: expandido por padrao.
               const isExpanded = isOperatorMode
                 ? hasActiveFilter
                   ? searchExpandedOperators[groupId] !== false
