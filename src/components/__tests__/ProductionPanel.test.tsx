@@ -67,8 +67,9 @@ describe('ProductionPanel', () => {
     expect(within(summaryStrip).getByText('1% (800 / 100.000)')).toBeTruthy();
 
     const toggles = screen.getAllByRole('button', { name: /15\/11\/2026/ });
-    expect(toggles.length).toBeGreaterThan(0);
-    expect(toggles[0].getAttribute('aria-expanded')).toBe('true');
+    const toggle = toggles.at(-1);
+    expect(toggle).toBeDefined();
+    expect(toggle?.getAttribute('aria-expanded')).toBe('true');
   });
 
   it('shows selected day productions with daily total', () => {
